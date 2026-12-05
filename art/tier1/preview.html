@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tier 1 art preview: Celestial ritual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui/tier1-ui.css">
+<style>
+  html, body { margin: 0; background: var(--mmg-night); color: var(--mmg-text); font-family: var(--mmg-font-ui); }
+  body { background-image: url('bg/bg_stardust_tile.jpg'); background-size: 1024px; }
+  body.static header.top { position: static; }
+  header.top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 10px 16px; position: sticky; top: 0; z-index: 5; background: rgba(13, 11, 22, 0.88); border-bottom: 1px solid rgba(232, 196, 106, 0.3); }
+  header.top h1 { font: 600 18px var(--mmg-font-title); letter-spacing: .05em; color: var(--mmg-ivory); margin: 0 12px 0 0; }
+  header.top label { font-size: 13px; color: var(--mmg-muted); display: flex; gap: 6px; align-items: center; }
+  select { font: inherit; color: var(--mmg-text); background: var(--mmg-panel-solid); border: 1px solid var(--mmg-line); border-radius: 3px; padding: 3px 6px; }
+  section { padding: 18px 16px 8px; }
+  section > h2 { font: 600 16px var(--mmg-font-title); letter-spacing: .06em; color: var(--mmg-ivory); margin: 0 0 4px; }
+  section > p { margin: 0 0 12px; color: var(--mmg-muted); font-size: 13px; max-width: 900px; }
+  .frame { position: relative; width: 1280px; height: 800px; overflow: hidden; border: 1px solid rgba(107, 94, 138, .5); background: var(--mmg-night) url('bg/bg_stardust_tile.jpg') 0 0 / 1024px; }
+  .frame svg.tree { position: absolute; inset: 0; }
+  .frame .mmg-panel { position: absolute; top: 12px; right: 12px; bottom: 12px; width: 360px; box-sizing: border-box; }
+  .map { width: 100%; max-width: 1600px; aspect-ratio: 2035 / 1400; border: 1px solid rgba(107, 94, 138, .5); background: var(--mmg-night) url('bg/bg_stardust_tile.jpg') 0 0 / 512px; }
+  .label { font-family: var(--mmg-font-title); font-weight: 600; font-size: 11px; letter-spacing: .03em; fill: var(--mmg-ivory); paint-order: stroke; stroke: #0d0b16; stroke-width: 3px; stroke-linejoin: round; }
+  .label.muted { fill: #a59cc4; font-weight: 500; }
+  .sub { font-family: var(--mmg-font-ui); font-size: 11px; font-variant-numeric: tabular-nums; fill: #a59cc4; paint-order: stroke; stroke: #0d0b16; stroke-width: 3px; }
+  .sub.max { fill: var(--mmg-gold); }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; }
+  .slowpulse { animation: pulse 2.8s ease-in-out infinite; }
+  .spin { animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sheet { display: grid; grid-template-columns: 110px repeat(6, 92px); gap: 6px; align-items: center; font-size: 12px; }
+  .sheet .h { color: var(--mmg-muted); text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .sheet .t { font: 600 13px var(--mmg-font-title); color: var(--mmg-ivory); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; max-width: 1400px; }
+  .icons div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; background: rgba(28, 24, 48, .6); border: 1px solid rgba(107, 94, 138, .3); font-size: 11px; color: var(--mmg-muted); text-align: center; }
+  .icons .sm { display: flex; gap: 8px; align-items: center; }
+  .lines { display: grid; grid-template-columns: 120px 400px; gap: 10px; align-items: center; font-size: 13px; }
+  .row2 { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .vision-protan { filter: url(#cvd-protan); }
+  .vision-deutan { filter: url(#cvd-deutan); }
+  .vision-tritan { filter: url(#cvd-tritan); }
+  .vision-mono { filter: grayscale(1); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Tier 1 art · Celestial ritual</h1>
+  <label>Scenario <select id="scenario"><option value="new">New save (only The Vow)</option><option value="early">Early (after first click)</option><option value="mid" selected>Mid game</option><option value="late">Late (stones lit, Altar ready)</option></select></label>
+  <label>Colour vision <select id="vision"><option value="">Normal</option><option value="protan">Protanopia (approx.)</option><option value="deutan">Deuteranopia (approx.)</option><option value="tritan">Tritanopia (approx.)</option><option value="mono">Achromatopsia (greyscale)</option></select></label>
+  <label><input type="checkbox" id="motion" checked> Motion</label>
+</header>
+<main id="main">
+  <section>
+    <h2>Style frame · 100% zoom, one open window</h2>
+    <p>The tree as the player sees it: night-violet background with star dust (screen space), geometry rings (world space), lines of light, node shapes and icons, and a docked window. Node labels use Cinzel and numbers use Inter.</p>
+    <div class="frame" id="frame">
+      <svg class="tree" id="frameSvg" width="1280" height="800"></svg>
+      <aside class="mmg-panel mmg-branch-forge">
+        <div class="mmg-kind">Key node · Forge</div>
+        <h2 class="mmg-title">The Forge</h2>
+        <div class="mmg-divider"></div>
+        <p style="margin:6px 0 12px">Unlocks the ore cart, the smelter and the trade post. Smelt copper for coin and Insight.</p>
+        <div style="text-align:center;padding:4px 0 8px"><div class="mmg-amount">1,284</div><div class="mmg-kind" style="color:var(--mmg-muted)">coin</div></div>
+        <div class="mmg-row"><span>Copper ore</span><b class="mmg-num">46 / 100</b></div>
+        <div class="mmg-row"><span>Copper ingots</span><b class="mmg-num">212 / 300</b></div>
+        <div class="mmg-row"><span>Smelt speed</span><b class="mmg-num">+30%</b></div>
+        <div style="margin:14px 0 4px;font-size:12px;color:var(--mmg-muted)">Heat <span class="mmg-num" style="float:right">78%</span></div>
+        <div class="mmg-bar mmg-branch-forge"><div class="fill" style="width:78%"></div><div class="sweet" style="left:70%;width:20%"></div><div class="over" style="left:90%"></div></div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="mmg-button mmg-button--primary">Pump bellows</button><button class="mmg-button">Sell ingots</button><button class="mmg-button" disabled>Crucible</button></div>
+      </aside>
+    </div>
+  </section>
+  <section>
+    <h2>Whole Tier 1 tree</h2>
+    <p>All 60 nodes at their final positions (tree map v3), drawn with the same layers. Choose a scenario above.</p>
+    <svg class="map" id="mapSvg" viewBox="-940 -720 2035 1400"></svg>
+  </section>
+  <section>
+    <h2>Node shapes and states</h2>
+    <p>Five families: circle = stats and coin, rounded square = information, hexagon = unlocks, diamond = something you operate, standing stone = ritual. Each cell stacks base + glow + state layer + icon. The colour is the branch tint: hub, forge, automation, character. Dim always uses dusk lilac.</p>
+    <div class="row2"><div class="sheet" id="sheet"></div></div>
+  </section>
+  <section>
+    <h2>Icons</h2>
+    <p>One icon per node: 48 px (2x file), 24 px and 20 px on screen. White line art; the engine tints it. Ritual stones use carved rune versions.</p>
+    <div class="icons" id="icons"></div>
+  </section>
+  <section>
+    <h2>Connection lines</h2>
+    <p>32 x 8 tileable strips (64 x 16 files). Locked = dotted lilac. Open = a thin ivory line when one end is owned. Owned = a bright line in the branch colour. Flow = beads of light scrolled along owned lines.</p>
+    <div class="lines" id="lines"></div>
+  </section>
+</main>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="cvd-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.152 1.053 -0.205 0 0  0.115 0.786 0.099 0 0  -0.004 -0.048 1.052 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter>
+    <filter id="cvd-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.256 -0.077 -0.179 0 0  -0.078 0.931 0.148 0 0  0.005 0.691 0.304 0 0  0 0 0 1 0"/></filter>
+  </defs>
+</svg>
+<script type="module">
+const M = await (await fetch('manifest.json')).json();
+const TREE = await (await fetch('preview-tree.json')).json();
+const byId = new Map(TREE.map((n) => [n.id, n]));
+const CELL = M.cellPx;
+const NS = 'http://www.w3.org/2000/svg';
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const TINTS = { ...M.branchTint, dim: M.stateTint.dim, ivory: M.palette.ivory, muted: '#8C82AC', lilac: M.palette.lilac };
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+/** Tint filters: multiply, exactly like a Pixi sprite tint. */
+function defsFor(svg) {
+  const defs = el('defs', {}, svg);
+  for (const [k, c] of Object.entries(TINTS)) {
+    const [r, g, b] = hex(c);
+    const f = el('filter', { id: `t-${k}`, 'color-interpolation-filters': 'sRGB', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feColorMatrix', { type: 'matrix', values: `${r} 0 0 0 0 0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0` }, f);
+  }
+  for (const [k, l] of Object.entries(M.lines)) {
+    const w = (l.tilePx?.[0] ?? 64) / 2;
+    const p = el('pattern', { id: `p-${k}`, width: w, height: 8, patternUnits: 'userSpaceOnUse', y: -4 }, defs);
+    el('image', { href: l.svg, width: w, height: 8 }, p);
+    if (k === 'flow') el('animateTransform', { attributeName: 'patternTransform', type: 'translate', from: '0 0', to: `${w} 0`, dur: `${w / l.scrollPxPerSec}s`, repeatCount: 'indefinite' }, p);
+  }
+  return defs;
+}
+function img(parent, href, size, tint, extra = {}) {
+  return el('image', { href, x: -size / 2, y: -size / 2, width: size, height: size, filter: tint ? `url(#t-${tint})` : undefined, ...extra }, parent);
+}
+
+/** Draws one node at the current state. `s` = { vis: 'dim'|'full', level, canBuy, special } */
+function drawNode(parent, n, s, opts = {}) {
+  const t = M.nodeTypes[n.type];
+  const size = t.canvas / 2;
+  const g = el('g', { transform: `translate(${opts.x ?? n.pos.x * CELL} ${opts.y ?? n.pos.y * CELL})` }, parent);
+  const tint = n.branch;
+  const owned = s.level > 0;
+  const dim = s.vis === 'dim';
+  const maxed = owned && n.maxLevel > 1 && s.level >= n.maxLevel;
+  let state = dim ? 'dim' : owned ? 'owned' : s.canBuy ? 'canbuy' : 'locked';
+  if (n.type === 'ritual' && owned) state = 'lit';
+  if (n.type === 'altar') state = 'ready';
+  if (s.special && t.states[s.special]) state = s.special;
+  if (n.type === 'display' || n.type === 'utility') state = dim ? 'dim' : 'owned';
+  if (n.type === 'core') state = 'owned';
+  const stateFile = t.states[state] ?? t.states.owned;
+  img(g, t.base, size, null, { opacity: dim ? 0.6 : 1 });
+  const glowing = (!dim && s.canBuy && !owned) || state === 'lit' || state === 'working' || (n.type === 'core' && s.special === 'pulse') || n.type === 'altar' || state === 'ready';
+  if (glowing) img(g, t.glow, size, tint, { class: state === 'lit' || n.type === 'altar' ? 'slowpulse' : 'pulse' });
+  if (n.type === 'altar') img(g, t.states.rays, size, 'ivory', { class: 'slowpulse' });
+  if (state === 'working') { img(g, t.states.owned, size, tint); img(g, t.states.working, size, tint, { class: 'spin' }); }
+  else img(g, stateFile, size, dim ? 'dim' : tint);
+  if (maxed && t.states.maxed) img(g, t.states.maxed, size, null);
+  if (n.type === 'core' && s.special === 'pulse') img(g, t.states.pulse, size, 'ivory', { class: 'pulse' });
+  if (!dim) {
+    const iconTint = owned || n.type === 'core' || n.type === 'display' || n.type === 'utility' || n.type === 'altar' ? 'ivory' : s.canBuy ? tint : 'muted';
+    const iconHref = n.type === 'random' ? (owned ? M.extraIcons.glimmer : M.extraIcons.glimmer_veiled) : M.icons[n.id];
+    const ic = img(g, iconHref, t.iconSize / 2, iconTint);
+    ic.setAttribute('y', -t.iconSize / 4 + t.iconOffsetY / 2);
+  }
+  if (!dim && opts.labels !== false) {
+    const below = n.type === 'ritual' ? 30 : n.type === 'altar' ? 20 : t.body / 4 + (n.type === 'core' ? 12 : 3);
+    el('text', { x: 0, y: below + 15, 'text-anchor': 'middle', class: `label${owned || s.canBuy ? '' : ' muted'}` }, g).textContent = n.name;
+    const sub = n.maxLevel > 1 ? `${s.level}/${n.maxLevel}` : !owned && s.canBuy ? 'can buy' : '';
+    if (sub) el('text', { x: 0, y: below + 30, 'text-anchor': 'middle', class: `sub${maxed ? ' max' : ''}` }, g).textContent = sub;
+  }
+  return g;
+}
+
+// --- Scenarios ---
+const neighbours = new Map(TREE.map((n) => [n.id, new Set()]));
+for (const n of TREE) for (const m of n.connects) { neighbours.get(n.id).add(m); neighbours.get(m)?.add(n.id); }
+const SCEN = {
+  new: { own: { root: 1 }, buy: [], special: { root: 'pulse' }, onlyRoot: true },
+  early: { own: { root: 1, purse: 1, settings: 1, chronicle: 1, steady_hands: 2 }, buy: ['small_fortune', 'steady_hands'] },
+  mid: {
+    own: { root: 1, purse: 1, settings: 1, chronicle: 1, steady_hands: 5, small_fortune: 6, hm_east: 3, forge: 1, ore_cart: 1, smelter: 1, trade_post: 1, stockpile: 1, lens: 1, bigger_cart: 2, bigger_bins: 1, bellows: 5, hotter_coals: 3, haggler: 1, lodestar: 1, hm_north: 1, cm_path: 1, pilgrim: 1, wider_trade: 2 },
+    buy: ['constellation', 'second_hearth', 'banked_fire', 'merchant_bell', 'anvil', 'vitality', 'fm_a', 'small_fortune', 'hotter_coals', 'haggler'],
+    special: { smelter: 'working', ore_cart: 'working' },
+  },
+  late: { all: true, special: { smelter: 'working', blessed_fire: 'ready', crucible: 'working' } },
+};
+function stateOf(name) {
+  const sc = SCEN[name];
+  const own = sc.all ? Object.fromEntries(TREE.map((n) => [n.id, n.type === 'random' || n.maxLevel === 1 ? n.maxLevel : n.maxLevel])) : sc.own;
+  const vis = new Map();
+  if (sc.onlyRoot) vis.set('root', 'full');
+  else {
+    for (const id of Object.keys(own)) vis.set(id, 'full');
+    for (const id of Object.keys(own)) for (const m of neighbours.get(id)) if (!vis.has(m) && byId.get(m).type !== 'altar') vis.set(m, 'full');
+    for (const [id, v] of [...vis]) if (v === 'full' && !own[id]) for (const m of neighbours.get(id)) if (!vis.has(m) && byId.get(m).type !== 'altar') vis.set(m, 'dim');
+    const keys = { forge: 'stone_east', clockwork: 'stone_north', pilgrim: 'stone_west', lodestar: 'stone_south' };
+    for (const [k, st] of Object.entries(keys)) if (own[k] && !vis.has(st)) vis.set(st, 'dim');
+    if (sc.all) vis.set('altar', 'full');
+  }
+  return { own, vis, buy: new Set(sc.buy ?? []), special: sc.special ?? {} };
+}
+
+function drawTree(svg, scen, opts = {}) {
+  svg.replaceChildren();
+  defsFor(svg);
+  const world = el('g', { transform: opts.transform ?? '' }, svg);
+  const S = 12.6 * CELL;
+  el('image', { href: M.background.geometry, x: -S, y: -S, width: 2 * S, height: 2 * S }, world);
+  const st = stateOf(scen);
+  const lines = el('g', {}, world);
+  const done = new Set();
+  for (const n of TREE) {
+    if (!st.vis.has(n.id)) continue;
+    for (const m of neighbours.get(n.id)) {
+      const k = [n.id, m].sort().join('|');
+      if (done.has(k) || !st.vis.has(m)) continue;
+      done.add(k);
+      const o = byId.get(m);
+      const a = n.pos, b = o.pos;
+      const both = st.own[n.id] && st.own[m];
+      const one = st.own[n.id] || st.own[m];
+      const anyDim = st.vis.get(n.id) === 'dim' || st.vis.get(m) === 'dim';
+      const kind = both ? 'owned' : one && !anyDim ? 'open' : 'locked';
+      const len = Math.hypot(b.x - a.x, b.y - a.y) * CELL;
+      const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      const g = el('g', { transform: `translate(${a.x * CELL} ${a.y * CELL}) rotate(${ang})` }, lines);
+      const branch = n.branch === o.branch ? n.branch : n.type === 'core' ? o.branch : n.branch;
+      el('rect', { x: 0, y: -4, width: len, height: 8, fill: `url(#p-${kind})`, filter: `url(#t-${kind === 'owned' ? branch : kind === 'open' ? 'ivory' : 'lilac'})`, opacity: M.lines[kind].alpha }, g);
+      if (kind === 'owned') el('rect', { x: 0, y: -4, width: len, height: 8, fill: 'url(#p-flow)', filter: 'url(#t-ivory)', opacity: 0.8 }, g);
+    }
+  }
+  const nodes = el('g', {}, world);
+  for (const n of TREE) {
+    const v = st.vis.get(n.id);
+    if (!v) continue;
+    drawNode(nodes, n, { vis: v, level: st.own[n.id] ?? 0, canBuy: st.buy.has(n.id), special: st.special[n.id] });
+  }
+}
+
+function drawSheet() {
+  const sheet = document.getElementById('sheet');
+  sheet.replaceChildren();
+  const cols = ['dim', 'locked', 'canbuy', 'owned', 'maxed / special', 'owned · other branch'];
+  sheet.insertAdjacentHTML('beforeend', `<div></div>${cols.map((c) => `<div class="h">${c}</div>`).join('')}`);
+  const sample = { core: 'root', bonus: 'small_fortune', random: 'hm_east', display: 'purse', utility: 'settings', key: 'forge', unlock: 'second_hearth', station: 'bellows', ability: 'blessed_fire', ritual: 'stone_east', altar: 'altar' };
+  const other = { hub: 'char', forge: 'auto', auto: 'hub', char: 'forge' };
+  for (const [type, id] of Object.entries(sample)) {
+    const n = byId.get(id);
+    sheet.insertAdjacentHTML('beforeend', `<div class="t">${type}<div style="font:11px var(--mmg-font-ui);color:var(--mmg-muted)">${n.name}</div></div>`);
+    const cells = [
+      { vis: 'dim', level: 0 },
+      { vis: 'full', level: 0 },
+      { vis: 'full', level: 0, canBuy: true },
+      { vis: 'full', level: 1 },
+      type === 'core' ? { vis: 'full', level: 1, special: 'pulse' } : type === 'station' ? { vis: 'full', level: 5, special: 'working' } : type === 'ability' ? { vis: 'full', level: 1, special: 'cooldown' } : n.maxLevel > 1 ? { vis: 'full', level: n.maxLevel } : null,
+      { vis: 'full', level: n.maxLevel > 1 ? 2 : 1, other: true },
+    ];
+    for (const c of cells) {
+      const box = document.createElement('div');
+      box.style.cssText = 'width:92px;height:92px;background:rgba(13,11,22,.85);border:1px solid rgba(107,94,138,.25)';
+      sheet.appendChild(box);
+      if (!c) continue;
+      const skip = (type === 'core' && c.level === 0) || (type === 'altar' && c.level === 0) || ((type === 'display' || type === 'utility') && c.level === 0 && c.vis !== 'dim');
+      if (skip) continue;
+      const svg = el('svg', { width: 92, height: 92, viewBox: '-46 -46 92 92' }, box);
+      defsFor(svg);
+      const scale = type === 'core' ? 0.85 : 1;
+      const g = el('g', { transform: `scale(${scale})` }, svg);
+      drawNode(g, c.other ? { ...n, branch: other[n.branch] } : n, c, { x: 0, y: 0, labels: false });
+    }
+  }
+}
+
+function drawIcons() {
+  const box = document.getElementById('icons');
+  const seen = new Set();
+  const entries = [...Object.entries(M.icons), ...Object.entries(M.extraIcons)].filter(([, f]) => !seen.has(f) && seen.add(f));
+  box.innerHTML = entries.map(([id, f]) => {
+    const n = byId.get(id);
+    const name = n ? (n.type === 'random' ? 'Glimmer' : n.name) : id === 'glimmer_veiled' ? 'Glimmer (veiled)' : 'Glimmer';
+    return `<div><img src="${f}" width="48" height="48" alt=""><div class="sm"><img src="${f}" width="24" height="24" alt=""><img src="${f}" width="20" height="20" alt=""></div>${name}<code style="font-size:10px;opacity:.7">${f.replace('icons/', '')}</code></div>`;
+  }).join('');
+}
+
+function drawLines() {
+  const box = document.getElementById('lines');
+  box.innerHTML = '';
+  for (const [k, l] of Object.entries(M.lines)) {
+    box.insertAdjacentHTML('beforeend', `<div>${k}<div style="font-size:11px;color:var(--mmg-muted)">${l.svg.replace('lines/', '')}</div></div>`);
+    const svg = el('svg', { width: 400, height: 24, viewBox: '0 -12 400 24' });
+    defsFor(svg);
+    const tint = l.tint === 'branch' ? 'forge' : k === 'locked' ? 'lilac' : 'ivory';
+    el('rect', { x: 0, y: -4, width: 400, height: 8, fill: `url(#p-${k === 'flow' ? 'owned' : k})`, filter: `url(#t-${k === 'flow' ? 'forge' : tint})`, opacity: k === 'flow' ? 0.85 : l.alpha }, svg);
+    if (k === 'flow') el('rect', { x: 0, y: -4, width: 400, height: 8, fill: 'url(#p-flow)', filter: 'url(#t-ivory)' }, svg);
+    const wrap = document.createElement('div');
+    wrap.appendChild(svg);
+    box.appendChild(wrap);
+  }
+}
+
+function render() {
+  const scen = document.getElementById('scenario').value;
+  // 100% frame: centre on (2, 0) cells, leaving room for the 360 px window on the right.
+  drawTree(document.getElementById('frameSvg'), scen, { transform: `translate(${(1280 - 384) / 2 - 2 * CELL} 400)` });
+  drawTree(document.getElementById('mapSvg'), scen);
+}
+document.getElementById('scenario').onchange = render;
+document.getElementById('vision').onchange = (e) => { document.getElementById('main').className = e.target.value ? `vision-${e.target.value}` : ''; };
+document.getElementById('motion').onchange = (e) => {
+  document.body.style.setProperty('--play', e.target.checked ? 'running' : 'paused');
+  document.querySelectorAll('.pulse,.slowpulse,.spin').forEach((x) => (x.style.animationPlayState = e.target.checked ? 'running' : 'paused'));
+};
+const params = new URLSearchParams(location.search);
+if (params.has('static')) document.body.classList.add('static');
+if (params.get('scenario')) document.getElementById('scenario').value = params.get('scenario');
+if (params.get('vision')) { document.getElementById('vision').value = params.get('vision'); document.getElementById('main').className = `vision-${params.get('vision')}`; }
+await document.fonts.load('600 16px Cinzel');
+await document.fonts.load('400 14px Inter');
+render();
+drawSheet();
+drawIcons();
+drawLines();
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-48 -48 96 96">
+<defs><radialGradient id="fill" cx="0" cy="0" r="35.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#fff" stop-opacity="0.01"/></radialGradient></defs>
+<path d="M0 -32L27.71 -16L27.71 16L0 32L-27.71 16L-27.71 -16Z" fill="url(#fill)"/>
+<path d="M0 -32L27.71 -16L27.71 16L0 32L-27.71 16L-27.71 -16Z" fill="none" stroke="#fff" stroke-opacity="1"  stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M0 -26.23L22.71 -13.11L22.71 13.11L0 26.23L-22.71 13.11L-22.71 -13.11Z" fill="none" stroke="#fff" stroke-opacity="0.33"  stroke-width="1.5"/>
+</svg>

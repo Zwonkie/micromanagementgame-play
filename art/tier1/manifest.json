@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "style": "Celestial ritual (art brief rev 4)",
+  "scale": "All files are drawn at 2x. Show them at 0.5 scale for 100% zoom. Anchor every node layer and icon at its centre.",
+  "cellPx": 96,
+  "palette": {
+    "night": "#0D0B16",
+    "panel": "#1C1830",
+    "lilac": "#6B5E8A",
+    "gold": "#E8C46A",
+    "ivory": "#FFF3C4",
+    "blood": "#B3263A",
+    "ember": "#F0A040",
+    "clock": "#8FB8E8",
+    "pilgrim": "#D86A6A",
+    "paleGold": "#E8D9A8",
+    "text": "#CFC8E8"
+  },
+  "branchTint": {
+    "hub": "#E8D9A8",
+    "forge": "#F0A040",
+    "auto": "#8FB8E8",
+    "char": "#D86A6A"
+  },
+  "stateTint": {
+    "dim": "#6B5E8A",
+    "maxedRing": "none (gold is baked in)"
+  },
+  "layers": "base (no tint) -> glow (tint, alpha animated) -> state (tint) -> maxed ring / pulse / working / rays (see README) -> icon (tint)",
+  "nodeTypes": {
+    "core": {
+      "family": "circle",
+      "canvas": 192,
+      "body": 128,
+      "iconSize": 64,
+      "iconOffsetY": 0,
+      "base": "nodes/node_core_base.svg",
+      "glow": "nodes/node_core_glow.svg",
+      "states": {
+        "owned": "nodes/node_core_owned.svg",
+        "pulse": "nodes/node_core_pulse.svg"
+      }
+    },
+    "bonus": {
+      "family": "circle",
+      "canvas": 96,
+      "body": 64,
+      "iconSize": 38,
+      "iconOffsetY": 0,
+      "base": "nodes/node_bonus_base.svg",
+      "glow": "nodes/node_bonus_glow.svg",
+      "states": {
+        "dim": "nodes/node_bonus_dim.svg",
+        "locked": "nodes/node_bonus_locked.svg",
+        "canbuy": "nodes/node_bonus_canbuy.svg",
+        "owned": "nodes/node_bonus_owned.svg",
+        "maxed": "nodes/node_bonus_maxed.svg"
+      }
+    },
+    "random": {
+      "family": "circle",
+      "canvas": 96,
+      "body": 64,
+      "iconSize": 38,
+      "iconOffsetY": 0,
+      "base": "nodes/node_random_base.svg",
+      "glow": "nodes/node_random_glow.svg",
+      "states": {
+        "dim": "nodes/node_random_dim.svg",
+        "locked": "nodes/node_random_locked.svg",
+        "canbuy": "nodes/node_random_canbuy.svg",
+        "owned": "nodes/node_random_owned.svg",
+        "maxed": "nodes/node_random_maxed.svg"
+      }
+    },
+    "display": {
+      "family": "square",
+      "canvas": 120,
+      "body": 80,
+      "iconSize": 46,
+      "iconOffsetY": 0,
+      "base": "nodes/node_display_base.svg",
+      "glow": "nodes/node_display_glow.svg",
+      "states": {
+        "dim": "nodes/node_display_dim.svg",
+        "owned": "nodes/node_display_owned.svg"
+      }
+    },
+    "utility": {
+      "family": "square",
+      "canvas": 120,
+      "body": 80,
+      "iconSize": 44,
+      "iconOffsetY": 0,
+      "base": "nodes/node_utility_base.svg",
+      "glow": "nodes/node_utility_glow.svg",
+      "states": {
+        "dim": "nodes/node_utility_dim.svg",
+        "owned": "nodes/node_utility_owned.svg"
+      }
+    },
+    "key": {
+      "family": "hexagon",
+      "canvas": 144,
+      "body": 96,
+      "iconSize": 50,
+      "iconOffsetY": 0,
+      "base": "nodes/node_key_base.svg",
+      "glow": "nodes/node_key_glow.svg",
+      "states": {
+        "dim": "nodes/node_key_dim.svg",
+        "locked": "nodes/node_key_locked.svg",
+        "canbuy": "nodes/node_key_canbuy.svg",
+        "owned": "nodes/node_key_owned.svg"
+      }
+    },
+    "unlock": {
+      "family": "hexagon",
+      "canvas": 96,
+      "body": 64,
+      "iconSize": 36,
+      "iconOffsetY": 0,
+      "base": "nodes/node_unlock_base.svg",
+      "glow": "nodes/node_unlock_glow.svg",
+      "states": {
+        "dim": "nodes/node_unlock_dim.svg",
+        "locked": "nodes/node_unlock_locked.svg",
+        "canbuy": "nodes/node_unlock_canbuy.svg",
+        "owned": "nodes/node_unlock_owned.svg"
+      }
+    },
+    "station": {
+      "family": "diamond",
+      "canvas": 120,
+      "body": 80,
+      "iconSize": 42,
+      "iconOffsetY": 0,
+      "base": "nodes/node_station_base.svg",
+      "glow": "nodes/node_station_glow.svg",
+      "states": {
+        "dim": "nodes/node_station_dim.svg",
+        "locked": "nodes/node_station_locked.svg",
+        "canbuy": "nodes/node_station_canbuy.svg",
+        "owned": "nodes/node_station_owned.svg",
+        "maxed": "nodes/node_station_maxed.svg",
+        "working": "nodes/node_station_working.svg"
+      }
+    },
+    "ability": {
+      "family": "diamond",
+      "canvas": 96,
+      "body": 64,
+      "iconSize": 32,
+      "iconOffsetY": 0,
+      "base": "nodes/node_ability_base.svg",
+      "glow": "nodes/node_ability_glow.svg",
+      "states": {
+        "dim": "nodes/node_ability_dim.svg",
+        "locked": "nodes/node_ability_locked.svg",
+        "canbuy": "nodes/node_ability_canbuy.svg",
+        "owned": "nodes/node_ability_owned.svg",
+        "ready": "nodes/node_ability_ready.svg",
+        "cooldown": "nodes/node_ability_cooldown.svg"
+      }
+    },
+    "ritual": {
+      "family": "stone",
+      "canvas": 144,
+      "body": 96,
+      "iconSize": 40,
+      "iconOffsetY": 8,
+      "base": "nodes/node_ritual_base.svg",
+      "glow": "nodes/node_ritual_glow.svg",
+      "states": {
+        "dim": "nodes/node_ritual_dim.svg",
+        "locked": "nodes/node_ritual_locked.svg",
+        "canbuy": "nodes/node_ritual_canbuy.svg",
+        "lit": "nodes/node_ritual_lit.svg"
+      }
+    },
+    "altar": {
+      "family": "stone",
+      "canvas": 144,
+      "body": 104,
+      "iconSize": 38,
+      "iconOffsetY": 3,
+      "base": "nodes/node_altar_base.svg",
+      "glow": "nodes/node_altar_glow.svg",
+      "states": {
+        "ready": "nodes/node_altar_ready.svg",
+        "rays": "nodes/node_altar_rays.svg"
+      }
+    }
+  },
+  "icons": {
+    "root": "icons/icon_root.svg",
+    "purse": "icons/icon_purse.svg",
+    "settings": "icons/icon_settings.svg",
+    "chronicle": "icons/icon_chronicle.svg",
+    "steady_hands": "icons/icon_steady_hands.svg",
+    "small_fortune": "icons/icon_small_fortune.svg",
+    "hm_east": "icons/icon_glimmer.svg",
+    "lens": "icons/icon_lens.svg",
+    "lodestar": "icons/icon_lodestar.svg",
+    "constellation": "icons/icon_constellation.svg",
+    "long_vigil": "icons/icon_long_vigil.svg",
+    "hm_south_a": "icons/icon_glimmer.svg",
+    "prosperity": "icons/icon_prosperity.svg",
+    "stone_south": "icons/icon_stone_south.svg",
+    "altar": "icons/icon_altar.svg",
+    "hm_north": "icons/icon_glimmer.svg",
+    "clockwork": "icons/icon_clockwork.svg",
+    "cogwork": "icons/icon_cogwork.svg",
+    "quick_gears": "icons/icon_quick_gears.svg",
+    "gauges": "icons/icon_gauges.svg",
+    "levers": "icons/icon_levers.svg",
+    "am_a": "icons/icon_glimmer.svg",
+    "stone_north": "icons/icon_stone_north.svg",
+    "forge": "icons/icon_forge.svg",
+    "ore_cart": "icons/icon_ore_cart.svg",
+    "smelter": "icons/icon_smelter.svg",
+    "trade_post": "icons/icon_trade_post.svg",
+    "stockpile": "icons/icon_stockpile.svg",
+    "bigger_cart": "icons/icon_bigger_cart.svg",
+    "bigger_bins": "icons/icon_bigger_bins.svg",
+    "fm_a": "icons/icon_glimmer.svg",
+    "haggler": "icons/icon_haggler.svg",
+    "merchant_bell": "icons/icon_merchant_bell.svg",
+    "wider_trade": "icons/icon_wider_trade.svg",
+    "bellows": "icons/icon_bellows.svg",
+    "hotter_coals": "icons/icon_hotter_coals.svg",
+    "banked_fire": "icons/icon_banked_fire.svg",
+    "second_hearth": "icons/icon_second_hearth.svg",
+    "blessed_fire": "icons/icon_blessed_fire.svg",
+    "fm_c": "icons/icon_glimmer.svg",
+    "iron_vein": "icons/icon_iron_vein.svg",
+    "fm_b": "icons/icon_glimmer.svg",
+    "third_hearth": "icons/icon_third_hearth.svg",
+    "crucible": "icons/icon_crucible.svg",
+    "flux": "icons/icon_flux.svg",
+    "stone_east": "icons/icon_stone_east.svg",
+    "cm_path": "icons/icon_glimmer.svg",
+    "pilgrim": "icons/icon_pilgrim.svg",
+    "anvil": "icons/icon_anvil.svg",
+    "vitality": "icons/icon_vitality.svg",
+    "might": "icons/icon_might.svg",
+    "armour_stand": "icons/icon_armour_stand.svg",
+    "guard": "icons/icon_guard.svg",
+    "reliquary": "icons/icon_reliquary.svg",
+    "swiftness": "icons/icon_swiftness.svg",
+    "cleave": "icons/icon_cleave.svg",
+    "second_wind": "icons/icon_second_wind.svg",
+    "cm_a": "icons/icon_glimmer.svg",
+    "cm_b": "icons/icon_glimmer.svg",
+    "stone_west": "icons/icon_stone_west.svg"
+  },
+  "extraIcons": {
+    "glimmer": "icons/icon_glimmer.svg",
+    "glimmer_veiled": "icons/icon_glimmer_veiled.svg"
+  },
+  "statIcons": {
+    "coin.perSec": "icons/icon_small_fortune.svg",
+    "coin.incomePct": "icons/icon_prosperity.svg",
+    "forge.sellPct": "icons/icon_haggler.svg",
+    "forge.recoveryPct": "icons/icon_wider_trade.svg",
+    "forge.crucibleSpeedPct": "icons/icon_flux.svg",
+    "forge.oreCostPct": "icons/icon_ore_cart.svg",
+    "forge.insightPct": "icons/icon_lens.svg",
+    "forge.oreBatch": "icons/icon_bigger_cart.svg",
+    "forge.oreCap": "icons/icon_bigger_bins.svg",
+    "char.hpPct": "icons/icon_vitality.svg",
+    "char.atkPct": "icons/icon_might.svg",
+    "char.def": "icons/icon_guard.svg",
+    "char.attackSpeedPct": "icons/icon_swiftness.svg"
+  },
+  "background": {
+    "color": "#0D0B16",
+    "tile": "bg/bg_stardust_tile.jpg",
+    "tileSvg": "bg/bg_stardust_tile.svg",
+    "tilePx": 2048,
+    "geometry": "bg/bg_geometry.svg",
+    "geometryPng": "bg/bg_geometry.png",
+    "geometryOrigin": "centre of the file = The Vow (0, 0); 1 file px = 1 world px"
+  },
+  "lines": {
+    "locked": {
+      "file": "lines/line_locked.png",
+      "svg": "lines/line_locked.svg",
+      "tint": "#6B5E8A",
+      "alpha": 0.55
+    },
+    "open": {
+      "file": "lines/line_open.png",
+      "svg": "lines/line_open.svg",
+      "tint": "#FFF3C4",
+      "alpha": 0.5
+    },
+    "owned": {
+      "file": "lines/line_owned.png",
+      "svg": "lines/line_owned.svg",
+      "tint": "branch",
+      "alpha": 0.85
+    },
+    "flow": {
+      "file": "lines/line_flow.png",
+      "svg": "lines/line_flow.svg",
+      "tint": "#FFF3C4",
+      "alpha": 0.9,
+      "tilePx": [
+        128,
+        16
+      ],
+      "scrollPxPerSec": 40
+    }
+  },
+  "ui": {
+    "css": "ui/tier1-ui.css",
+    "corners": {
+      "tl": "ui/ui_panel_corner_tl.svg",
+      "tr": "ui/ui_panel_corner_tr.svg",
+      "bl": "ui/ui_panel_corner_bl.svg",
+      "br": "ui/ui_panel_corner_br.svg"
+    },
+    "divider": "ui/ui_divider.svg",
+    "nineSlice": {
+      "svg": "ui/ui_panel_9slice.svg",
+      "png": "ui/ui_panel_9slice.png",
+      "slice": 40,
+      "borderWidthPx": 20
+    }
+  },
+  "fonts": {
+    "title": {
+      "family": "Cinzel",
+      "file": "fonts/cinzel-latin-var.woff2",
+      "weights": "400-700",
+      "licence": "fonts/OFL-cinzel.txt"
+    },
+    "numbers": {
+      "family": "Inter",
+      "file": "fonts/inter-latin-var.woff2",
+      "weights": "400-600",
+      "licence": "fonts/OFL-inter.txt",
+      "features": "tabular-nums"
+    }
+  }
+}

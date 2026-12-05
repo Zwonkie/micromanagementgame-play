@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="3" y="3" width="122" height="122" rx="3" fill="none" stroke="#E8C46A" stroke-opacity=".55" stroke-width="2"/>
+<g transform="matrix(.84 0 0 .84 0 0)"><path d="M3 44V14L14 3H44" fill="none" stroke="#E8C46A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M9 30V17L17 9H30" fill="none" stroke="#E8C46A" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M14 8.5Q14.5775 13.4225 19.5 14Q14.5775 14.5775 14 19.5Q13.4225 14.5775 8.5 14Q13.4225 13.4225 14 8.5Z" fill="#FFF3C4"/>
+<circle cx="3" cy="46" r="1.6" fill="#E8C46A"/><circle cx="46" cy="3" r="1.6" fill="#E8C46A"/></g>
+<g transform="matrix(-.84 0 0 .84 128 0)"><path d="M3 44V14L14 3H44" fill="none" stroke="#E8C46A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M9 30V17L17 9H30" fill="none" stroke="#E8C46A" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M14 8.5Q14.5775 13.4225 19.5 14Q14.5775 14.5775 14 19.5Q13.4225 14.5775 8.5 14Q13.4225 13.4225 14 8.5Z" fill="#FFF3C4"/>
+<circle cx="3" cy="46" r="1.6" fill="#E8C46A"/><circle cx="46" cy="3" r="1.6" fill="#E8C46A"/></g>
+<g transform="matrix(.84 0 0 -.84 0 128)"><path d="M3 44V14L14 3H44" fill="none" stroke="#E8C46A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M9 30V17L17 9H30" fill="none" stroke="#E8C46A" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M14 8.5Q14.5775 13.4225 19.5 14Q14.5775 14.5775 14 19.5Q13.4225 14.5775 8.5 14Q13.4225 13.4225 14 8.5Z" fill="#FFF3C4"/>
+<circle cx="3" cy="46" r="1.6" fill="#E8C46A"/><circle cx="46" cy="3" r="1.6" fill="#E8C46A"/></g>
+<g transform="matrix(-.84 0 0 -.84 128 128)"><path d="M3 44V14L14 3H44" fill="none" stroke="#E8C46A" stroke-width="2" stroke-linejoin="round"/>
+<path d="M9 30V17L17 9H30" fill="none" stroke="#E8C46A" stroke-opacity=".45" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M14 8.5Q14.5775 13.4225 19.5 14Q14.5775 14.5775 14 19.5Q13.4225 14.5775 8.5 14Q13.4225 13.4225 14 8.5Z" fill="#FFF3C4"/>
+<circle cx="3" cy="46" r="1.6" fill="#E8C46A"/><circle cx="46" cy="3" r="1.6" fill="#E8C46A"/></g>
+</svg>

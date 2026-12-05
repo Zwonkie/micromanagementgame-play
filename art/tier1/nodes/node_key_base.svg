@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="-72 -72 144 144">
+<defs>
+<radialGradient id="body" cx="0" cy="-19.2" r="72" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#2B2547"/><stop offset="1" stop-color="#100D1B"/>
+</radialGradient>
+</defs>
+<path d="M0 -48L41.57 -24L41.57 24L0 48L-41.57 24L-41.57 -24Z" fill="url(#body)"/>
+<path d="M0 -42.8L37.07 -21.4L37.07 21.4L0 42.8L-37.07 21.4L-37.07 -21.4Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+<path d="M0 -41.07L35.57 -20.54L35.57 20.54L0 41.07L-35.57 20.54L-35.57 -20.54Z" fill="none" stroke="#9A8FC4" stroke-opacity=".16" stroke-width="1"/>
+</svg>

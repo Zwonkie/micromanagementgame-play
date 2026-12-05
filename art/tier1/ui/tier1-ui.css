@@ -1,0 +1,161 @@
+/*
+ * Tier 1 window / panel style, "Celestial ritual" (art brief §2, §9). ZWO-13 set 1.
+ * A CSS-ready spec: tokens + example classes. The game does not import this file; the engineer
+ * merges what fits into src/ui/styles.css. URLs are relative to public/art/tier1/ui/.
+ *
+ * Fonts (SIL Open Font License 1.1, bundled, no Google CDN request at runtime):
+ *   Titles:  Cinzel (variable 400-700): window titles, node labels, modal headings.
+ *   Numbers and body: Inter (variable 400-600) with tabular figures, so counters do not jitter.
+ */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../fonts/cinzel-latin-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --mmg-night: #0d0b16;
+  --mmg-panel: rgba(28, 24, 48, 0.85); /* #1C1830 at 85% */
+  --mmg-panel-solid: #1c1830;
+  --mmg-line: #6b5e8a; /* dusk lilac */
+  --mmg-gold: #e8c46a; /* halo gold */
+  --mmg-gold-soft: rgba(232, 196, 106, 0.45);
+  --mmg-ivory: #fff3c4;
+  --mmg-text: #cfc8e8;
+  --mmg-muted: #8f86ad;
+  --mmg-hub: #e8d9a8;
+  --mmg-forge: #f0a040;
+  --mmg-auto: #8fb8e8;
+  --mmg-char: #d86a6a;
+  --mmg-demon: #b3263a;
+  --mmg-accent: var(--mmg-hub);
+  --mmg-font-title: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --mmg-font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.mmg-branch-hub { --mmg-accent: var(--mmg-hub); }
+.mmg-branch-forge { --mmg-accent: var(--mmg-forge); }
+.mmg-branch-auto { --mmg-accent: var(--mmg-auto); }
+.mmg-branch-char { --mmg-accent: var(--mmg-char); }
+
+/* Panel: dark translucent, thin gold line, small corner ornaments. No heavy frame. */
+.mmg-panel {
+  position: relative;
+  background: var(--mmg-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--mmg-gold-soft);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(13, 11, 22, 0.7), 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(107, 94, 138, 0.14);
+  color: var(--mmg-text);
+  font-family: var(--mmg-font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 14px 18px 18px;
+}
+.mmg-panel::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    url('ui_panel_corner_tl.svg') top left / 24px 24px no-repeat,
+    url('ui_panel_corner_tr.svg') top right / 24px 24px no-repeat,
+    url('ui_panel_corner_bl.svg') bottom left / 24px 24px no-repeat,
+    url('ui_panel_corner_br.svg') bottom right / 24px 24px no-repeat;
+}
+/* Alternative for engines that prefer a single image: border-image 9-slice. */
+.mmg-panel--9slice {
+  border: 20px solid transparent;
+  border-image: url('ui_panel_9slice.svg') 40 / 20px / 2px stretch;
+  padding: 0 4px 4px;
+}
+
+.mmg-title {
+  font-family: var(--mmg-font-title);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--mmg-ivory);
+  margin: 0;
+  text-shadow: 0 0 12px rgba(232, 196, 106, 0.25);
+}
+.mmg-kind {
+  font-family: var(--mmg-font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mmg-accent);
+}
+.mmg-divider {
+  height: 12px;
+  margin: 8px -6px;
+  background: url('ui_divider.svg') center / 100% 12px no-repeat;
+}
+.mmg-num {
+  font-family: var(--mmg-font-ui);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.mmg-amount {
+  font-family: var(--mmg-font-ui);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--mmg-gold);
+}
+.mmg-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(107, 94, 138, 0.28);
+}
+.mmg-row > span { color: var(--mmg-muted); }
+
+/* Buttons: normal, hover, pressed, disabled. Primary = gold. */
+.mmg-button {
+  font: 500 14px var(--mmg-font-ui);
+  color: var(--mmg-text);
+  background: rgba(28, 24, 48, 0.9);
+  border: 1px solid rgba(232, 196, 106, 0.32);
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.mmg-button:hover:not(:disabled) { border-color: var(--mmg-gold); box-shadow: inset 0 0 10px rgba(232, 196, 106, 0.14); color: var(--mmg-ivory); }
+.mmg-button:active:not(:disabled) { background: #2a2340; transform: translateY(1px); }
+.mmg-button:focus-visible { outline: 2px solid var(--mmg-gold); outline-offset: 2px; }
+.mmg-button:disabled { opacity: 0.42; cursor: default; }
+.mmg-button--primary { color: var(--mmg-ivory); background: linear-gradient(#3d3114, #281f0b); border-color: var(--mmg-gold); }
+
+/* Collapse tab (window collapsed to 40 px). */
+.mmg-tab {
+  width: 40px;
+  height: 96px;
+  background: var(--mmg-panel);
+  border: 1px solid var(--mmg-gold-soft);
+  border-right: none;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Bars. Zones never rely on colour alone: the sweet spot has end ticks, overheat is hatched. */
+.mmg-bar {
+  position: relative;
+  height: 12px;
+  background: rgba(13, 11, 22, 0.8);
+  border: 1px solid rgba(107, 94, 138, 0.6);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mmg-bar > .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(232, 196, 106, 0.35), var(--mmg-accent)); }
+.mmg-bar > .sweet { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--mmg-ivory); border-right: 2px solid var(--mmg-ivory); background: rgba(255, 243, 196, 0.1); }
+.mmg-bar > .over { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(179, 38, 58, 0.55) 0 3px, transparent 3px 7px); }

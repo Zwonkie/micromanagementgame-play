@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 35L24 12L38 30" stroke-width="2" stroke-dasharray="1 4.5"/><path fill="#fff" stroke="none" d="M11 27Q11.784 34.216 19 35Q11.784 35.784 11 43Q10.216 35.784 3 35Q10.216 34.216 11 27Z"/><path fill="#fff" stroke="none" d="M24 3Q24.882 11.118 33 12Q24.882 12.882 24 21Q23.118 12.882 15 12Q23.118 11.118 24 3Z"/><path fill="#fff" stroke="none" d="M38 23Q38.686 29.314 45 30Q38.686 30.686 38 37Q37.314 30.686 31 30Q37.314 29.314 38 23Z"/>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="-60 -60 120 120">
+<path d="M-24 -37L24 -37C31.18 -37 37 -31.18 37 -24L37 24C37 31.18 31.18 37 24 37L-24 37C-31.18 37 -37 31.18 -37 24L-37 -24C-37 -31.18 -31.18 -37 -24 -37Z" fill="none" stroke="#fff" stroke-opacity="0.5"  stroke-width="2" stroke-linejoin="round"/>
+<path d="M-21.2 -30L21.2 -30C26.06 -30 30 -26.06 30 -21.2L30 21.2C30 26.06 26.06 30 21.2 30L-21.2 30C-26.06 30 -30 26.06 -30 21.2L-30 -21.2C-30 -26.06 -26.06 -30 -21.2 -30Z" fill="none" stroke="#fff" stroke-opacity="0.25"  stroke-width="1.5"/>
+<path d="M-10 -37L-10 -42M10 -37L10 -42" stroke="#fff" stroke-opacity="0.4"  stroke-width="2.5" stroke-linecap="round"/>
+</svg>
