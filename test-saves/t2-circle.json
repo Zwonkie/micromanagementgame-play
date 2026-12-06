@@ -258,9 +258,24 @@
     "atMs": 2059000
    },
    "lastFiredMs": 4793000
+  },
+  {
+   "id": "r4",
+   "node": "trade_post",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "gte",
+   "value": 35,
+   "action": "sell",
+   "params": {
+    "item": "ingot_iron",
+    "amount": 10,
+    "keep": 25
+   },
+   "sourceParam": "ingot_iron"
   }
  ],
- "nextRuleNo": 4,
+ "nextRuleNo": 5,
  "autoTimerMs": 500,
  "pins": [
   {
