@@ -2,8 +2,8 @@
  "saveVersion": 3,
  "savedAt": 1796558400000,
  "seed": 3,
- "createdAt": 1796553599000,
- "timeMs": 4801000,
+ "createdAt": 1796533800000,
+ "timeMs": 24600000,
  "coin": "250000",
  "insight": "3000",
  "materials": {
@@ -22,11 +22,11 @@
   "ingot_starsilver": 1
  },
  "heat": 72,
- "pumpReadyAtMs": 4792250,
- "blessedFireEndsAtMs": 4752000,
- "blessedFireReadyAtMs": 4817000,
+ "pumpReadyAtMs": 24591250,
+ "blessedFireEndsAtMs": 24551000,
+ "blessedFireReadyAtMs": 24616000,
  "order": null,
- "nextOrderAtMs": 4814000,
+ "nextOrderAtMs": 24613000,
  "ordersCreated": 48,
  "smelterSlots": [
   {
@@ -43,6 +43,11 @@
    "recipe": "smelt_iron",
    "progress": 0.48000000000060883,
    "loaded": true
+  },
+  {
+   "recipe": "smelt_iron",
+   "progress": 0,
+   "loaded": false
   }
  ],
  "crucible": {
@@ -300,17 +305,47 @@
    "enabled": true,
    "source": "stock",
    "cmp": "gte",
-   "value": 35,
+   "value": 60,
    "action": "sell",
    "params": {
     "item": "ingot_iron",
     "amount": 10,
-    "keep": 25
+    "keep": 50
    },
    "sourceParam": "ingot_iron"
+  },
+  {
+   "id": "r5",
+   "node": "trade_post",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "gte",
+   "value": 35,
+   "action": "sell",
+   "params": {
+    "item": "ingot_copper",
+    "amount": 10,
+    "keep": 25
+   },
+   "sourceParam": "ingot_copper"
+  },
+  {
+   "id": "r6",
+   "node": "trade_post",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "gte",
+   "value": 35,
+   "action": "sell",
+   "params": {
+    "item": "ingot_steel",
+    "amount": 10,
+    "keep": 25
+   },
+   "sourceParam": "ingot_steel"
   }
  ],
- "nextRuleNo": 5,
+ "nextRuleNo": 7,
  "autoTimerMs": 500,
  "pins": [
   {
@@ -401,6 +436,7 @@
  ],
  "alignClockMs": 0,
  "align": null,
+ "alignAll": null,
  "oaths": {
   "stone_south": "guild_charter",
   "stone_east": "deep_furnace",
@@ -413,7 +449,7 @@
   "endsAtMs": -1,
   "runIndex": 0,
   "fight": null,
-  "rallyReadyAtMs": 0,
+  "rallyReadyAtMs": 19799000,
   "queued": 0,
   "winRates": {},
   "last": null,

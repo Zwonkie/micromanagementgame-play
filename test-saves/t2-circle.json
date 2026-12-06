@@ -265,17 +265,47 @@
    "enabled": true,
    "source": "stock",
    "cmp": "gte",
-   "value": 35,
+   "value": 60,
    "action": "sell",
    "params": {
     "item": "ingot_iron",
     "amount": 10,
-    "keep": 25
+    "keep": 50
    },
    "sourceParam": "ingot_iron"
+  },
+  {
+   "id": "r5",
+   "node": "trade_post",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "gte",
+   "value": 35,
+   "action": "sell",
+   "params": {
+    "item": "ingot_copper",
+    "amount": 10,
+    "keep": 25
+   },
+   "sourceParam": "ingot_copper"
+  },
+  {
+   "id": "r6",
+   "node": "trade_post",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "gte",
+   "value": 35,
+   "action": "sell",
+   "params": {
+    "item": "ingot_steel",
+    "amount": 10,
+    "keep": 25
+   },
+   "sourceParam": "ingot_steel"
   }
  ],
- "nextRuleNo": 5,
+ "nextRuleNo": 7,
  "autoTimerMs": 500,
  "pins": [
   {
@@ -364,6 +394,7 @@
  ],
  "alignClockMs": 0,
  "align": null,
+ "alignAll": null,
  "oaths": {
   "stone_south": "guild_charter",
   "stone_east": "deep_furnace"
@@ -378,7 +409,8 @@
   "queued": 0,
   "winRates": {},
   "last": null,
-  "stats": {}
+  "stats": {},
+  "oreCarry": 0
  },
  "metEnemies": [
   "cherub",
@@ -393,6 +425,7 @@
  "upkeepTimerMs": 0,
  "loadout": null,
  "stance": null,
+ "astrolabe": [],
  "settings": {
   "numberFormat": "standard",
   "uiScale": 1,
