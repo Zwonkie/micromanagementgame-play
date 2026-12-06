@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80">
+<defs>
+<linearGradient id="rp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2442"/><stop offset="1" stop-color="#1C1830"/></linearGradient>
+<radialGradient id="rg"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".55"/><stop offset="1" stop-color="#E8C46A" stop-opacity="0"/></radialGradient>
+<filter id="rb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<path d="M16 4H224L236 16V64L224 76H16L4 64V16Z" fill="url(#rp)" stroke="#6B5E8A" stroke-width="2.5"/>
+<circle cx="40" cy="40" r="23" fill="none" stroke="#6B5E8A" stroke-width="2" stroke-dasharray="4 5"/>
+<g transform="translate(19 18) scale(0.9)"><g fill="none" stroke="#8C82AC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 37C12 39 21 35 26 25L28 15L43 26L34 30C28 40 16 45 5 44Z" stroke-dasharray="4.8999999999999995 4.2"/>
+<path d="M12 37.5L13 44M20 34L22.5 41" stroke-width="2.625"/>
+
+</g></g>
+</svg>

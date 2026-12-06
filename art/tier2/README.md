@@ -70,3 +70,120 @@ The icons are white SVG on a 48 grid (24 px on screen), drawn in the Tier 1 line
 - **In Pixi 8:** the repo's own `pixi.js`. Every new layer loaded as an SVG texture at resolution 2 (no load errors), with sprite tints, on the star-dust background at 100% and 200% zoom. This covered a Tier 1 stone (awakened) with the Gateway line to a Gateway, the aligned Scriptorium, a Familiar (maxed and sleeping), an ability at rank 2, Tier 2 stones next to Tier 1 stones, and the Starsilver ingot next to the Steel one. The game itself cannot show Tier 2 nodes yet: there is no `data/tier2` and no loader.
 - **Contact sheet:** every state in its sector tint at 150%. Every icon at 48 and 24 px, in ivory, in the branch tint and in locked grey on the panel colour. Small icons at 16 and 24 px next to the Tier 1 metals. Palette and ingots in colour and in greyscale.
 - **No colour alone:** sleeping is dashed with closed eyes. Ranks are filled vs open pips. Tier 2 vs Tier 1 stones differ by size, glyph ring, plinth and two lit rings. Gateways have an arch. Starsilver vs Steel differ by the cut star vs the bevel and glint.
+
+---
+
+# Set 2 (ZWO-59): Hunting Grounds and Automation II icons
+
+Set 2 is the art for build steps 2 and 3: the five Hunting Grounds enemies (§8), the travelling Pilgrim (§6), the three ground backdrops, the Rally button and two far-zoom badges (§9), three effects, and node icons #25-32, #36, #37 and #43 (§4). Contact sheet: `preview-set2.html`.
+
+- **Sources:** `art-src/tier2/set2/*.mjs` (enemies, pilgrim, places, ui, effects) and the new entries in `art-src/tier2/icons.mjs`. Build order: `node art-src/tier2/build.mjs` (icons, set-1 files; it now keeps the set-2 manifest keys), then `node art-src/tier2/build-set2.mjs` (needs `PLAYWRIGHT_CORE`, optionally `CHROMIUM`; `--svg-only` skips the PNG / JPEG exports), then `node art-src/tier2/preview-set2.mjs`.
+- **Manifest keys:** `sprites`, `backdrops`, `rallyButton`, `farBadges`, `effects`, plus the new ids in `icons`. Paths are relative to `art/tier2/`.
+
+## Enemies and the travelling Pilgrim (`manifest.sprites`)
+
+The same format as Tier 1 `sprites` (2x PNG sheets, rows per animation, `anchor` on the floor). Keys are the enemy ids in `data/tier2/combat.json`.
+
+| Id | Frame (file px) | Animations | Look |
+|---|---|---|---|
+| `ash_imp` | 192 x 192 | idle 4, attack 4, death 4 | The Tier 1 Imp under a coat of ash (all mid tones greyed, only the cracks, eyes and mouth stay hot), with ragged ash wings it did not have before, and falling ash. |
+| `cherub` | 128 x 128 | idle 4, attack 4, death 4 | A small faceted dart of gold pointing left, two pairs of wing blades swept up and back, one thin tilted ring. Bright core and a bold outline, so ten stay readable (checked on the Rookery backdrop). |
+| `bulwark_archon` | 320 x 384 | idle 4, attack 4 (shield bash), death 4 | A walking wall: five overlapping gold bands, a visor slit of light, a palisade of three blade points, a hanging shield plate, stubby plated legs, one slow ring round its waist. Death: the bands slide apart. |
+| `chorister` | 256 x 320 | idle 4, **heal 4**, attack 4, death 4 | A floating robed figure of facets. A pointed hood round a smooth mask with no eyes, only an open round mouth of light. A fan of light pipes on its back. Heal: arms up, light rising. Attack: a lance of light from the mouth. |
+| `abyssal_executioner` | 512 x 512, one file per animation | idle 6, attack 6, **windup 8**, death 8 | Huge, hooded, cracked bare arms with bracers, a great cleaver blade with no crossguard. `windup` is the tell: the blade rises over the hood and its edge heats from ember to white for 3 frames, then falls (impact on frame 6). |
+| `pilgrim_travel` | 256 x 256 | walk 6 (loop) | The Tier 1 Pilgrim rig walking with a pack, a bedroll, a star lantern and a walking staff. One sheet, no weapon overlay. |
+
+## Backdrops (`manifest.backdrops`)
+
+`places/bg_ground_<ground id>.jpg`, 960 x 360 (480 x 180 in the Hunting Post window). It is the Tier 1 arena at half size with the layout halved (`groundY`, `pilgrimX`, `foeX`, `bossX`), so a ground fight can use the arena sprite rules at half scale. The band where fighters stand is kept dim.
+
+- **Gilded Rookery:** rock spires with glowing nests on top, faint feathers drifting.
+- **Bastion Steps:** a golden stair climbing between two fortified walls and towers.
+- **Weeping Cloister:** a row of round arches with drops of light falling under them.
+
+## Rally button and far-zoom badges
+
+- `ui/rally/ui_rally_{ready,cooling,queued,disabled}.svg`, 240 x 80 (120 x 40 on screen), plus `ui_rally_fill.svg` for the cooldown fill and `rally.css` (class `.mmg-rally`). The game writes the label. The states differ by border and horn, not only colour: **ready** has a solid gold border, a glow and a lit horn with rays. **Cooling** has a plain lilac border, an outline horn and the fill. **Queued** has a double border, a soft pulse and a skip mark (two chevrons), with the label "Next travel skipped". **Disabled** has a dashed border and a dashed horn.
+- `ui/badges/badge_rally_ready.svg` (round seal with the horn) and `badge_expedition_losing.svg` (hanging pennant with two down chevrons), 64 x 64 (32 on screen). They differ by outline as well as mark.
+
+## Effects (`manifest.effects`)
+
+- `rally` (512 x 128 strip, 10 frames): a pulse from the Post that runs along the travel line and flashes at the run. Anchor at the Post end, rotate along the line, scale x = line length / 440.
+- `chorister_beam` (512 x 128 strip, 8 frames): a beam from the Chorister's mouth to the healed ally, with heal-green motes and a bloom on the ally.
+- `executioner_windup` (256 x 256, 10 frames, on the Pilgrim's feet): an ember ring closes on him and a blade mark drops over him. Frame 8 is the hit, timed to the sprite's `windup`.
+
+## Icons
+
+| # | Icon | File |
+|---|---|---|
+| 36 | A stair climbing to a crenellated tower, with a light at the top | `icon_bastion_steps.svg` |
+| 37 | Two round arches on three columns, with drops of light falling (a colonnade, so it does not read as the Gateway's single arch) | `icon_weeping_cloister.svg` |
+| 43 | A hunting horn with two bands and a wide bell, with three short rays of light (no sound shown) | `icon_rally_horn.svg` |
+| 25 | A thick book with three page tabs and a star on the cover | `icon_almanac.svg` |
+| 26 | A page with a folded corner, a new tab and a spark | `icon_third_page.svg` |
+| 27 | The Tier 1 gauge, with its needle on a star | `icon_star_gauges.svg` |
+| 28 | The Tier 1 lever, with a star for its knob | `icon_star_levers.svg` |
+| 29 | Two meshed gears and a lozenge link (no "&" text) | `icon_twin_gears.svg` |
+| 30 | A ledger and a seal stamp, with its mark printed on the page | `icon_order_clerk.svg` |
+| 31 | A scroll rolled at both ends, with a list of marked rules | `icon_rule_ledger.svg` |
+| 32 | One heavy nine-tooth cog with three bolts | `icon_brass_cogs.svg` |
+
+## Checks done
+
+- **Pixi 8 (the repo's own):** all 33 new files load through `Assets.load` on the Vite dev server with the expected sizes (SVGs at resolution 2). A test scene drew the Rookery backdrop, the travelling Pilgrim and ten Cherubs.
+- **Contact sheet:** every frame of every sheet; the three grounds composed with sprites at the arena scale and at the 480 x 180 window size; the Rally states with their labels; the badges at 32 px, 22 px and in greyscale; the icons at 48 and 24 px in ivory, branch tint and locked grey.
+- **Avoid list:** there are no cross shapes. The Cherub's wings all sweep one way, and the Executioner's blade has a collar, not a crossguard. There are no rings over heads: the Chorister's heal uses rising strokes, not rings. The horn is a banded hunting horn, not a ram's horn.
+
+---
+
+# Set 3 (ZWO-64): Forge II icons, then the step 4 art
+
+## Part 1: the step 1 icons #19-24 (Forge II)
+
+These replace the placeholders that step 1 still draws. They are in `manifest.icons` under their node ids, written by `build.mjs` like the other icons. Each one stays in the family of the Tier 1 Forge icon it grows from, so the Forge sector reads as one set.
+
+| # | Node id | Icon | Tier 1 relative |
+|---|---|---|---|
+| 19 | `fourth_hearth` | The hearth house (gable roof) with four flames in a row inside | Second / Third Hearth count furnace mouths; this one counts flames |
+| 20 | `twin_crucible` | Two crucibles tipped towards each other, two streams meeting in one mould | Crucible |
+| 21 | `white_coals` | One coal lump burning white through (filled core inside the outline), two heat lines, a spark | Hotter Coals has two outline lumps and three heat lines |
+| 22 | `quickflux` | The crucible pouring a drop, with speed lines behind it | Crucible, Flux (the drop) |
+| 23 | `caravan_roads` | A covered wagon (hooped canopy, two wheels, a draw pole) on a dashed road | Ore Cart, Wider Trade |
+| 24 | `silver_tongue` | A speech bubble with a coin in it and a silver glint (no text) | Haggler (the coin) |
+
+## Part 2: the step 4 icons (#9-12, #38-42, #44)
+
+`manifest.icons` keys are the node ids. The four abilities sit on the Tier 1 `ability` diamond with the set-1 rank pips. The Familiar head icons are also the marks used on the Familiar post card.
+
+| # | Node id | Icon |
+|---|---|---|
+| 9 | `sunder` | A shield plate split down a jagged crack, the two halves knocked apart, two shards |
+| 10 | `warding_veil` | A figure inside a closed oval veil of light, with a dashed outer layer (an oval round the whole body: not an arch, not a halo) |
+| 11 | `hallowed_brand` | An open palm with a burning seal on it (a lozenge in a ring) and a flame leaving it |
+| 12 | `soul_siphon` | A spiral drawing light inward to a bright core, motes pulled along its outer arm |
+| 38 | `stances` | Three marks in a triangle round a lozenge: a blade held up (short collar, no crossguard), a shield, wind strokes |
+| 39 | `summoning_circle` | A double ring with six different carved marks between the rims, a spark at its heart (no pentagram, no hexagram) |
+| 40 | `cinder_pup`, `aegis_wisp`, `gloam_crow`, `censer_moth` | Head marks (`icon_familiar_<id>.svg`): a pup in profile with a floppy ear and an ember crack; a flame inside a tall tilted ring round its whole body; a crow's head with a long beak, a ringed eye and a smoke ruff; a moth from above (angular fore wings, small hind wings, a smoke curl) |
+| 41 | `third_binding` | Two closed rings and a third outer one still being drawn, a spark at its pen point |
+| 42 | `astral_anvil` | The Tier 1 anvil with a star over it |
+| 44 | `hallowed_might`, `hallowed_vigour`, `hallowed_ward`, `hallowed_haste` | The Tier 1 Might, Vitality, Guard and Swiftness icons, shrunk to the lower left, with a star at the top right |
+
+**Small Stance icons** (`manifest.stanceIcons`, keys = stance ids): `icons/ui/icon_stance_{zealot,bulwark,tempest}_20.svg`, 20 px on screen (40 px files on the 24 grid of the small icons). A blade with two forward strokes, a shield planted on a ground line, three wind strokes. Written by `build-set3.mjs`.
+
+## Part 3: the four Familiars (§7, `manifest.familiars`)
+
+Sources: `art-src/tier2/set3/familiars.mjs`, written by `build-set3.mjs` (after `build.mjs`). Keys are the familiar ids in `data/tier2/combat.json`.
+
+- **Sheets:** `familiars/fam_<id>.png`, 192 x 192 frames (96 on screen), ground at 180, anchor `[0.5, 0.938]`. Rows: `idle` 4 (loop), `act` 4 (once per combat tick), `sleep` 2 (loop at 2 fps, upkeep unpaid). They face **right**, like the Pilgrim, and stand behind him.
+- **Portraits:** `familiars/fam_<id>_portrait.svg` and `_portrait_asleep.svg` (256 file px, shown at 128; PNG exports at 512). Opaque, on a dark violet ground in a ring of Bond-violet ticks, with the Pilgrim portrait's gold frame line.
+
+| Id | Look | `act` |
+|---|---|---|
+| `cinder_pup` | A small dog of cracked stone with ember in the cracks, a floppy ear, a round friendly eye, a flame at the tip of its wagging tail | It barks a fan of embers (hits all) |
+| `aegis_wisp` | A floating flame of ivory light, no face, inside one thin tilted ring round its whole body; a bead of light runs round the ring | It gathers, the ring flares wide, a shield pulse leaves it forwards |
+| `gloam_crow` | A crow of dark smoke-feathers that fray into smoke, an ember eye, a long sharp beak with a hot edge | Wings up, a lunge and a peck with an ember streak (front foe) |
+| `censer_moth` | A pale gold moth: angular fore wings, small hind wings, a row of small lozenges on each wing (not eye-spots), feathered antennae, a trail of soft smoke from its tail | A hard wingbeat casts gold dust forwards (front foe) |
+
+**One family, two factions.** Faction rules are the Tier 1 ones (demons ember and smoke, angels gold light and no face), but all four carry a faint **Bond-violet rim light**, so a Familiar never reads as an enemy of its faction.
+
+**Asleep reads without colour:** eyes shut (or the light banked low on the ground), lying or settled down, the glow dimmed, and three small violet motes drifting up over it (no letters). The asleep portrait adds a dashed ring.

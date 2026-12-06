@@ -128,9 +128,42 @@
     "stone_starfall": "icons/icon_stone_starfall.svg",
     "stone_ink": "icons/icon_stone_ink.svg",
     "stone_orrery": "icons/icon_stone_orrery.svg",
-    "stone_bond": "icons/icon_stone_bond.svg"
+    "stone_bond": "icons/icon_stone_bond.svg",
+    "bastion_steps": "icons/icon_bastion_steps.svg",
+    "weeping_cloister": "icons/icon_weeping_cloister.svg",
+    "rally_horn": "icons/icon_rally_horn.svg",
+    "almanac": "icons/icon_almanac.svg",
+    "third_page": "icons/icon_third_page.svg",
+    "star_gauges": "icons/icon_star_gauges.svg",
+    "star_levers": "icons/icon_star_levers.svg",
+    "twin_gears": "icons/icon_twin_gears.svg",
+    "order_clerk": "icons/icon_order_clerk.svg",
+    "rule_ledger": "icons/icon_rule_ledger.svg",
+    "brass_cogs": "icons/icon_brass_cogs.svg",
+    "fourth_hearth": "icons/icon_fourth_hearth.svg",
+    "twin_crucible": "icons/icon_twin_crucible.svg",
+    "white_coals": "icons/icon_white_coals.svg",
+    "quickflux": "icons/icon_quickflux.svg",
+    "caravan_roads": "icons/icon_caravan_roads.svg",
+    "silver_tongue": "icons/icon_silver_tongue.svg",
+    "sunder": "icons/icon_sunder.svg",
+    "warding_veil": "icons/icon_warding_veil.svg",
+    "hallowed_brand": "icons/icon_hallowed_brand.svg",
+    "soul_siphon": "icons/icon_soul_siphon.svg",
+    "stances": "icons/icon_stances.svg",
+    "summoning_circle": "icons/icon_summoning_circle.svg",
+    "cinder_pup": "icons/icon_familiar_cinder_pup.svg",
+    "aegis_wisp": "icons/icon_familiar_aegis_wisp.svg",
+    "gloam_crow": "icons/icon_familiar_gloam_crow.svg",
+    "censer_moth": "icons/icon_familiar_censer_moth.svg",
+    "third_binding": "icons/icon_third_binding.svg",
+    "astral_anvil": "icons/icon_astral_anvil.svg",
+    "hallowed_might": "icons/icon_hallowed_might.svg",
+    "hallowed_vigour": "icons/icon_hallowed_vigour.svg",
+    "hallowed_ward": "icons/icon_hallowed_ward.svg",
+    "hallowed_haste": "icons/icon_hallowed_haste.svg"
   },
-  "iconsNote": "Node ids are the working names of tier2-design §4.2 until data/tier2 lands (ZWO-52); match by name if the ids differ. The four Gateways share one icon, tinted by sector.",
+  "iconsNote": "Keys are node ids from data/tier2/nodes.json. The four Gateways share one icon, tinted by sector; so do the two Starpaths.",
   "materialIcons": {
     "astral_ore": "icons/icon_astral_ore.svg",
     "ingot_starsilver": "icons/icon_starsilver.svg",
@@ -231,5 +264,676 @@
   },
   "ui": {
     "css": "ui/tier2-ui.css"
+  },
+  "sets": [
+    "Set 1 (ZWO-53): palette additions, new node shapes and overlays, first-hour icons.",
+    "Set 2 (ZWO-59): Hunting Grounds enemies, the travelling Pilgrim, ground backdrops, the Rally button, far-zoom badges, step-2 effects, icons #25-32, #36, #37, #43.",
+    "Set 3 (ZWO-64): Forge II icons #19-24; step 4 icons #9-12, #38-42, #44; the small Stance icons; the four Familiars (sprites and portraits)."
+  ],
+  "sprites": {
+    "note": "Set 2 (ZWO-59). Same format as ../tier1/manifest.json `sprites`: PNG sheets drawn at 2x (show at 0.5 for the brief size, or at the arena layout scale); frames left to right; `row` = first row of an animation; `cols` wraps (boss only: one file per animation, each with its `file` and `sheetSize`); `anchor` = feet / floor point as a fraction of the frame. Enemies face left, the Pilgrim faces right. `loop: false` animations hold their last frame. Keys are enemy ids from data/tier2/combat.json.",
+    "ash_imp": {
+      "name": "Ash Imp",
+      "faction": "demon",
+      "facing": "left",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "enemies/enemy_ash_imp.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "note": "The Tier 1 Imp in a coat of ash, with ash wings. Same frame grid and anchor as the Tier 1 Imp."
+    },
+    "cherub": {
+      "name": "Cherub",
+      "faction": "angel",
+      "facing": "left",
+      "frame": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "enemies/enemy_cherub.png",
+      "sheetSize": [
+        512,
+        384
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "note": "Drawn to stay readable 10 at a time: in a crowd, offset each Cherub's start frame and give them small y offsets."
+    },
+    "bulwark_archon": {
+      "name": "Bulwark Archon",
+      "faction": "angel",
+      "facing": "left",
+      "frame": [
+        320,
+        384
+      ],
+      "anchor": [
+        0.469,
+        0.958
+      ],
+      "sheet": "enemies/enemy_bulwark_archon.png",
+      "sheetSize": [
+        1280,
+        1152
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "chorister": {
+      "name": "Chorister",
+      "faction": "angel",
+      "facing": "left",
+      "frame": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "sheet": "enemies/enemy_chorister.png",
+      "sheetSize": [
+        1024,
+        1280
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "heal": {
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        "attack": {
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "healAnim": "heal",
+      "note": "Play `heal` when it heals its allies (healAlliesPctPerSec), together with the effect `chorister_beam` to each healed ally (or to the lowest one, if many)."
+    },
+    "abyssal_executioner": {
+      "name": "Abyssal Executioner",
+      "faction": "demon",
+      "boss": true,
+      "facing": "left",
+      "frame": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.531,
+        0.961
+      ],
+      "anims": {
+        "idle": {
+          "file": "enemies/enemy_abyssal_executioner_idle.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 6,
+          "loop": true,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "attack": {
+          "file": "enemies/enemy_abyssal_executioner_attack.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "windup": {
+          "file": "enemies/enemy_abyssal_executioner_windup.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "death": {
+          "file": "enemies/enemy_abyssal_executioner_death.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        }
+      },
+      "windupAnim": "windup",
+      "note": "`windup` is the tell before the big hit (ability `execution`): frames 0-4 raise the blade and heat its edge, frame 5 swings, frame 6 is the impact. At 8 fps, start it 0.75 s before the hit so frame 6 lands on it, and start the effect `executioner_windup` on the Pilgrim at the same moment. Use `attack` for its normal hits."
+    },
+    "pilgrim_travel": {
+      "name": "The Pilgrim, travelling",
+      "facing": "right",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.461,
+        0.922
+      ],
+      "sheet": "char/char_pilgrim_travel.png",
+      "sheetSize": [
+        1536,
+        256
+      ],
+      "anims": {
+        "walk": {
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        }
+      },
+      "note": "One sheet with the pack, lantern and walking staff in it: no weapon overlay. Same size and anchor as the Tier 1 Pilgrim. Loop `walk` in place while a run travels, and move the sprite (or scroll the backdrop) at about 40 screen px per second at 100% so the feet do not slide. Reduce motion: hold frame 0 and move him without the loop."
+    }
+  },
+  "backdrops": {
+    "note": "Hunting Ground backdrops (§9), keys = ground ids in data/tier2/combat.json `grounds`. Opaque JPEG, 960 x 360 file px, shown at 480 x 180 in the Hunting Post window. This is the Tier 1 arena at half size with the same layout halved: put sprite anchors on `groundY`, the Pilgrim at `pilgrimX`, foes at `foeX` (bosses at `bossX`), all in file px, and draw sprites at half the arena scale (file px x 0.25 on screen at 480 x 180).",
+    "size": [
+      960,
+      360
+    ],
+    "groundY": 286,
+    "pilgrimX": 280,
+    "foeX": [
+      590,
+      690,
+      780
+    ],
+    "bossX": 700,
+    "gilded_rookery": {
+      "name": "Gilded Rookery",
+      "file": "places/bg_ground_gilded_rookery.jpg"
+    },
+    "bastion_steps": {
+      "name": "Bastion Steps",
+      "file": "places/bg_ground_bastion_steps.jpg"
+    },
+    "weeping_cloister": {
+      "name": "Weeping Cloister",
+      "file": "places/bg_ground_weeping_cloister.jpg"
+    }
+  },
+  "rallyButton": {
+    "size": [
+      240,
+      80
+    ],
+    "showPx": [
+      120,
+      40
+    ],
+    "states": {
+      "ready": "ui/rally/ui_rally_ready.svg",
+      "cooling": "ui/rally/ui_rally_cooling.svg",
+      "queued": "ui/rally/ui_rally_queued.svg",
+      "disabled": "ui/rally/ui_rally_disabled.svg"
+    },
+    "fill": "ui/rally/ui_rally_fill.svg",
+    "css": "ui/rally/rally.css",
+    "slots": {
+      "well": [
+        40,
+        40,
+        27
+      ],
+      "text": [
+        78,
+        12,
+        230,
+        68
+      ],
+      "inner": [
+        8,
+        8,
+        232,
+        72
+      ]
+    },
+    "labels": {
+      "ready": "Rally",
+      "cooling": "Rally in {s}s",
+      "queued": "Next travel skipped",
+      "disabled": "Rally"
+    },
+    "note": "File px (2x): [cx, cy, r] for the horn well, [x0, y0, x1, y1] for boxes. The game writes the label in `text` (Inter 600, 13 px; 11 px for \"Next travel skipped\"). Cooling: draw `fill` over the plate cropped to inner width x progress (fills like the Blessed Fire button), label \"Rally in Ns\". Queued: shown from the press during a fight until the skip happens, with a slow glow pulse (none with Reduce motion). Disabled: Rally not owned, or no run to rally. The states differ by border (solid gold / plain lilac / double / dashed) and horn (lit with rays / outline / with a skip mark / dashed outline), not only by colour. rally.css has a ready-made .mmg-rally class."
+  },
+  "farBadges": {
+    "note": "Far view badges (§9), 32 x 32 on screen, files 64 x 64, coloured (no tint). Same place as the step-1 badges (top-right of the node). They differ by outline as well as mark: round seal = Rally ready (on the Hunting Post while Rally is off cooldown and a run is travelling), hanging pennant = expedition losing (on the Hunting Post while the chosen ground's win rate is under 50%). If both apply, show \"losing\".",
+    "size": 64,
+    "showPx": 32,
+    "rally_ready": "ui/badges/badge_rally_ready.svg",
+    "expedition_losing": "ui/badges/badge_expedition_losing.svg"
+  },
+  "effects": {
+    "note": "Set 2 (ZWO-59). Same sheet rules as ../tier1/manifest.json `effects` (2x frames, `row` / `cols` layout, one-shots end transparent, normal alpha blending). The two strip effects (512 x 128 frames) are stretched along a line: anchor at the left end, rotate to the target, scale x to the length.",
+    "rally": {
+      "name": "Rally: a pulse of light along the Hunting Post line",
+      "frame": [
+        512,
+        128
+      ],
+      "anchor": [
+        0.07,
+        0.5
+      ],
+      "lineEnds": [
+        36,
+        476
+      ],
+      "sheet": "fx/fx_rally.png",
+      "sheetSize": [
+        2048,
+        384
+      ],
+      "anims": {
+        "rally": {
+          "row": 0,
+          "frames": 10,
+          "fps": 14,
+          "loop": false,
+          "cols": 4,
+          "rows": 3
+        }
+      },
+      "where": "Hunting Post window (and its pin / Astrolabe widget), when Rally is pressed and ends a travel. Put the anchor (x 36 of 512, the horn pulse) on the Post end of the travel line, rotate it along the line and scale x so `lineEnds` (file x 36 to 476) spans the line: scale x = line length / 440 (keep y at scale 0.5). Played once, ends transparent. When Rally is queued during a fight, play only frames 0-3 at the Post end (the pulse leaves; the run is skipped later).",
+      "layer": "over the line, under the Pilgrim",
+      "reduceMotion": {
+        "frame": 8,
+        "holdSec": 0.2,
+        "fadeSec": 0.3,
+        "note": "Show the arrival frame at the run end only."
+      }
+    },
+    "chorister_beam": {
+      "name": "Chorister heal beam",
+      "frame": [
+        512,
+        128
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "sheet": "fx/fx_chorister_beam.png",
+      "sheetSize": [
+        2048,
+        256
+      ],
+      "anims": {
+        "beam": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        }
+      },
+      "where": "Ground fight view, when a Chorister heals. Anchor (x = 0) on the Chorister's mouth (about 0.42 / 0.33 of its frame), rotate towards the healed ally's body centre and scale x so 512 file px = the distance (keep y at the arena layout scale). The bloom at the right end sits on the ally. Heal green motes match the \"+N\" heal numbers.",
+      "layer": "over the sprites",
+      "reduceMotion": {
+        "frame": 4,
+        "holdSec": 0.25,
+        "fadeSec": 0.25
+      }
+    },
+    "executioner_windup": {
+      "name": "Executioner wind-up warning",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.852
+      ],
+      "sheet": "fx/fx_executioner_windup.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "warn": {
+          "row": 0,
+          "frames": 10,
+          "fps": 10,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Ground fight view, on the Pilgrim's feet (his sprite anchor), started with the Executioner's `windup` animation. Frame 8 is the hit: at 10 fps it lands 0.8 s after the start (the sprite's impact frame lands at 0.75 s). It reads without colour: a ring closing on the feet and a blade mark dropping over him.",
+      "layer": "over the Pilgrim",
+      "reduceMotion": {
+        "frame": 6,
+        "holdSec": 0.7,
+        "fadeSec": 0.2,
+        "note": "Hold the \"ring closed, blade over him\" frame until the hit; no motion."
+      }
+    }
+  },
+  "stanceIcons": {
+    "note": "Set 3 (ZWO-64). Small Stance icons for the Pilgrim window, 20 px on screen (files 40 px, viewBox 24), white: tint like the small icons (ui/tier2-ui.css) or sprite.tint. Keys are stance ids from data/tier2/combat.json `stances`. The Stances node itself uses `icons.stances`. They differ by shape: a blade (Zealot), a shield on a ground line (Bulwark), wind strokes (Tempest).",
+    "size": 20,
+    "zealot": {
+      "name": "Zealot",
+      "file": "icons/ui/icon_stance_zealot_20.svg"
+    },
+    "bulwark": {
+      "name": "Bulwark",
+      "file": "icons/ui/icon_stance_bulwark_20.svg"
+    },
+    "tempest": {
+      "name": "Tempest",
+      "file": "icons/ui/icon_stance_tempest_20.svg"
+    }
+  },
+  "familiars": {
+    "note": "Set 3 (ZWO-64). The four Familiars (§7), keys = familiar ids in data/tier2/combat.json. Same sheet format as `sprites` (2x frames, rows per animation, `anchor` = feet on the floor). They face RIGHT, like the Pilgrim, and stand behind him: in the fight view put them about 70 screen px behind the Pilgrim (at the arena scale), slightly higher on the screen so his body overlaps theirs, Familiars drawn first. `idle` loops; `act` plays once on each of their combat ticks (`combat.everySec`) and holds the last frame for a beat, then back to idle; `sleep` loops (2 frames at 2 fps) while the upkeep is unpaid, and replaces idle, act and the combat effect. `portrait.awake` / `portrait.asleep` are 256 px opaque squares (shown at 128) for the Circle window and the Familiar post card; the PNG is 512. All four carry a faint Bond-violet rim light so they never read as enemies of their faction. Reduce motion: hold idle frame 0 (sleep frame 0).",
+    "cinder_pup": {
+      "name": "Cinder Pup",
+      "faction": "demon",
+      "facing": "right",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "familiars/fam_cinder_pup.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "act": {
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        "sleep": {
+          "row": 2,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      },
+      "actIs": "bark: a fan of embers at every foe (target all)",
+      "portrait": {
+        "awake": {
+          "svg": "familiars/fam_cinder_pup_portrait.svg",
+          "png": "familiars/fam_cinder_pup_portrait.png"
+        },
+        "asleep": {
+          "svg": "familiars/fam_cinder_pup_portrait_asleep.svg",
+          "png": "familiars/fam_cinder_pup_portrait_asleep.png"
+        }
+      },
+      "icon": "icons/icon_familiar_cinder_pup.svg"
+    },
+    "aegis_wisp": {
+      "name": "Aegis Wisp",
+      "faction": "angel",
+      "facing": "right",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "familiars/fam_aegis_wisp.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "act": {
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        "sleep": {
+          "row": 2,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      },
+      "actIs": "ward: the ring flares and a shield pulse goes to the Pilgrim",
+      "portrait": {
+        "awake": {
+          "svg": "familiars/fam_aegis_wisp_portrait.svg",
+          "png": "familiars/fam_aegis_wisp_portrait.png"
+        },
+        "asleep": {
+          "svg": "familiars/fam_aegis_wisp_portrait_asleep.svg",
+          "png": "familiars/fam_aegis_wisp_portrait_asleep.png"
+        }
+      },
+      "icon": "icons/icon_familiar_aegis_wisp.svg"
+    },
+    "gloam_crow": {
+      "name": "Gloam Crow",
+      "faction": "demon",
+      "facing": "right",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "familiars/fam_gloam_crow.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "act": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "sleep": {
+          "row": 2,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      },
+      "actIs": "peck: a lunge at the front foe with an ember streak",
+      "portrait": {
+        "awake": {
+          "svg": "familiars/fam_gloam_crow_portrait.svg",
+          "png": "familiars/fam_gloam_crow_portrait.png"
+        },
+        "asleep": {
+          "svg": "familiars/fam_gloam_crow_portrait_asleep.svg",
+          "png": "familiars/fam_gloam_crow_portrait_asleep.png"
+        }
+      },
+      "icon": "icons/icon_familiar_gloam_crow.svg"
+    },
+    "censer_moth": {
+      "name": "Censer Moth",
+      "faction": "angel",
+      "facing": "right",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "familiars/fam_censer_moth.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        "act": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "sleep": {
+          "row": 2,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        }
+      },
+      "actIs": "dust: a wingbeat casts gold dust on the front foe (stops its healing)",
+      "portrait": {
+        "awake": {
+          "svg": "familiars/fam_censer_moth_portrait.svg",
+          "png": "familiars/fam_censer_moth_portrait.png"
+        },
+        "asleep": {
+          "svg": "familiars/fam_censer_moth_portrait_asleep.svg",
+          "png": "familiars/fam_censer_moth_portrait_asleep.png"
+        }
+      },
+      "icon": "icons/icon_familiar_censer_moth.svg"
+    }
   }
 }

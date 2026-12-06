@@ -1,0 +1,10 @@
+/* Rally button (ZWO-59): 120 x 40, one background per state; the game writes the label.
+   Cooling: put .mmg-rally__fill inside and set --p to the cooldown progress (0..1). */
+.mmg-rally { position: relative; width: 120px; height: 40px; padding: 0 8px 0 40px; border: 0; background: center / 100% 100% no-repeat url(ui_rally_ready.svg); color: var(--mmg-ivory, #FFF3C4); font: 600 13px Inter, sans-serif; text-align: left; cursor: pointer; }
+.mmg-rally--cooling { background-image: url(ui_rally_cooling.svg); color: #A69CC8; cursor: default; }
+.mmg-rally--queued { background-image: url(ui_rally_queued.svg); font-size: 11px; line-height: 1.1; animation: mmg-rally-queued 1.6s ease-in-out infinite; }
+.mmg-rally--disabled, .mmg-rally:disabled { background-image: url(ui_rally_disabled.svg); color: #6B5E8A; cursor: default; animation: none; }
+.mmg-rally__fill { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) * var(--p, 0)); background: left / 112px 32px no-repeat url(ui_rally_fill.svg); background-position: -4px -4px; pointer-events: none; }
+@keyframes mmg-rally-queued { 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .mmg-rally--queued { animation: none; } }
+.mmg-reduce-motion .mmg-rally--queued { animation: none; }
