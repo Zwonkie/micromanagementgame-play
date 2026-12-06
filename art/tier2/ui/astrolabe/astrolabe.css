@@ -1,0 +1,10 @@
+/* Astrolabe widget frame (ZWO-70): 9-slice, 16 px corners on screen. Put the node-link mark
+   (icon_node_link_20.svg, tinted ivory, gold on hover) as a 20 x 20 button centred 9 px from the
+   frame's top and right edges, on the baked plate. Content starts inside the 16 px border; keep the
+   top-right 26 x 26 px clear of text. */
+.mmg-widget { position: relative; box-sizing: border-box; border: 16px solid transparent; border-image: url(ui_widget_frame.svg) 32 fill / 16px stretch; padding: 0; color: var(--mmg-text, #CFC8E8); }
+.mmg-widget:hover, .mmg-widget--drag { border-image-source: url(ui_widget_frame_hover.svg); }
+.mmg-widget--empty { border-image-source: url(ui_widget_slot_empty.svg); color: #8C82AC; }
+.mmg-widget__link { position: absolute; top: -15px; right: -15px; width: 20px; height: 20px; border: 0; padding: 0; background: none; cursor: pointer; color: var(--mmg-ivory, #FFF3C4); }
+.mmg-widget__link:hover, .mmg-widget__link:focus-visible { color: var(--mmg-gold, #E8C46A); }
+.mmg-widget__link > img, .mmg-widget__link > svg { width: 20px; height: 20px; display: block; }

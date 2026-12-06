@@ -255,6 +255,17 @@
         16
       ],
       "note": "The lit line from a Tier 1 ritual stone to its Gateway. Grow its length from the stone over about 0.8 s when the ring opens; the Tier 1 `flow` strip can run over it."
+    },
+    "altar_wake": {
+      "file": "lines/line_altar_wake.png",
+      "svg": "lines/line_altar_wake.svg",
+      "tint": "the stone's branch tint at the stone end; gold #E8C46A is fine for all four",
+      "alpha": 0.95,
+      "tilePx": [
+        64,
+        16
+      ],
+      "note": "Set 4 (ZWO-70). The line of light from each Tier 2 stone to the Altar when it wakes (see `effects.altar_wake.sequence`). Draw like the Tier 1 strips (TilingSprite, scale 0.5). A lozenge bead every 32 screen px, so it reads apart from the Gateway line (star bead)."
     }
   },
   "items": {
@@ -286,7 +297,7 @@
     "Set 1 (ZWO-53): palette additions, new node shapes and overlays, first-hour icons.",
     "Set 2 (ZWO-59): Hunting Grounds enemies, the travelling Pilgrim, ground backdrops, the Rally button, far-zoom badges, step-2 effects, icons #25-32, #36, #37, #43.",
     "Set 3 (ZWO-64): Forge II icons #19-24; step 4 icons #9-12, #38-42, #44 and the small Stance icons; the four Familiars (sprites, portraits); Astral gear and the Astral Glaive overlay; the cast pose, ability casts and Stance auras; the Familiar post card and the \"Familiar asleep\" badge; effects for Familiar bind and wake-up, Sunder, Warding Veil and Hallowed Brand.",
-    "Set 4 (ZWO-70): step 5 icons #13 Dock and #14 Astrolabe; the Seraph Arbiter and the Abyss Arbiter."
+    "Set 4 (ZWO-70): step 5 icons #13 Dock and #14 Astrolabe; the Seraph Arbiter and the Abyss Arbiter; the Second Trial arena; the docked panel strip; the Astrolabe widget frame and node-link mark; Tier 2 complete (Tier 3 ring overlay, crest); the Altar waking (line, light head, burst); effects for Tier 2 stone ignition, Oath sworn, Gateway opening, Aether write and Alignment start."
   ],
   "sprites": {
     "note": "Set 2 (ZWO-59). Same format as ../tier1/manifest.json `sprites`: PNG sheets drawn at 2x (show at 0.5 for the brief size, or at the arena layout scale); frames left to right; `row` = first row of an animation; `cols` wraps (boss only: one file per animation, each with its `file` and `sheetSize`); `anchor` = feet / floor point as a fraction of the frame. Enemies face left, the Pilgrim faces right. `loop: false` animations hold their last frame. Keys are enemy ids from data/tier2/combat.json.",
@@ -1109,6 +1120,254 @@
         "fadeSec": 0.2,
         "note": "For `burn`, hold frame 0."
       }
+    },
+    "stone2_ignite": {
+      "name": "Tier 2 stone ignition",
+      "frame": [
+        320,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_stone2_ignite.png",
+      "sheetSize": [
+        1920,
+        640
+      ],
+      "anims": {
+        "ignite": {
+          "row": 0,
+          "frames": 12,
+          "fps": 12,
+          "loop": false,
+          "cols": 6,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on a Tier 2 stone (`ritual2`) when it is lit, at world scale 0.5 like the node layers. Bigger than any Tier 1 moment: the outline traces itself, a column of light rises from the peak, the twelve glyphs light round, a shock ring runs out, and two rings float up to where `_lit` keeps its two rings (y -72 and -82 file px). Switch the node to `lit` on frame 4 (the flash); the rings end on the lit ones, so the swap does not jump. Ends transparent.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 4,
+        "holdSec": 0.2,
+        "fadeSec": 0.4,
+        "note": "Switch to lit and fade the flash frame out; no column or rising rings."
+      }
+    },
+    "oath_sworn": {
+      "name": "Oath sworn (a Tier 1 stone awakens)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_oath_sworn.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "sworn": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on the Tier 1 stone whose Oath was just sworn (when the Oath window closes on \"Swear\"), at world scale 0.5. A seal of light sinks into the stone, the outline flashes, the inner glow wakes and the star forms on its face. Fade in the set-1 overlay `ritualAwakened` from frame 5; the last frames sit on it. Ends almost transparent.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 5,
+        "holdSec": 0.2,
+        "fadeSec": 0.3
+      }
+    },
+    "gateway_open": {
+      "name": "Gateway opening",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_gateway_open.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "open": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on a Gateway when it is bought, at world scale 0.5. The arch traces in light, two leaves of light part inside the hexagon and a star stands in the opening. Start growing `lines.gateway` from its Tier 1 stone on frame 4.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 6,
+        "holdSec": 0.2,
+        "fadeSec": 0.3
+      }
+    },
+    "aether_write": {
+      "name": "Aether write sparkle",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_aether_write.png",
+      "sheetSize": [
+        1024,
+        512
+      ],
+      "anims": {
+        "write": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on a lectern node each time an inscription completes (Aether written), at world scale 0.5; also over the lectern row in its window at 0.25. A teal pen-stroke writes a short line, a drop of Aether lifts off it. At most one at a time per lectern; skip it when the node is off screen or below far zoom.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 5,
+        "holdSec": 0.15,
+        "fadeSec": 0.2
+      }
+    },
+    "alignment_start": {
+      "name": "Alignment start",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_alignment_start.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "start": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on the Scriptorium when an Alignment opens, at world scale 0.5. Three bodies slide onto one sight line and flash, then the countdown ring track draws itself clockwise from the top and the metal badge flashes. Show the set-1 overlay `keyAligned` (and its metal icon) from frame 8; the drawn ring matches its track (r 64 file px).",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 8,
+        "holdSec": 0.15,
+        "fadeSec": 0.2
+      }
+    },
+    "altar_wake": {
+      "name": "The Altar wakes (lines of light from the Tier 2 stones)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_altar_wake.png",
+      "sheetSize": [
+        1536,
+        512
+      ],
+      "anims": {
+        "wake": {
+          "row": 0,
+          "frames": 12,
+          "fps": 12,
+          "loop": false,
+          "cols": 6,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on the Altar when the four lines arrive, at world scale 0.5. Four streaks converge, the Altar flashes gold, a square and a ring of light run out, motes rise.",
+      "layer": "over the node layers",
+      "sequence": [
+        {
+          "at": 0,
+          "sec": 0.6,
+          "what": "When the fourth Tier 2 stone is lit (after its `stone2_ignite`), ease the camera out to show the four Tier 2 stones and the Altar (zoom about 0.25, centre on The Vow)."
+        },
+        {
+          "at": 0.6,
+          "sec": 1.6,
+          "what": "Lines: from each Tier 2 stone (stone_orrery, stone_starfall, stone_ink, stone_bond) grow a `lines.altar_wake` strip straight to the Altar, 0.15 s apart in that order, eased out. Ride `light_head` on each growing tip (rotate it along the line, head towards the Altar)."
+        },
+        {
+          "at": 2.3,
+          "sec": 1,
+          "what": "All four have arrived: play `altar_wake` on the Altar and drop the light heads; the Altar window now offers the Second Trial."
+        },
+        {
+          "at": 3.3,
+          "sec": 0.5,
+          "what": "Settle: the lines stay while the Second Trial is open (alpha 0.55, the Tier 1 `flow` strip may run along them towards the Altar). Hide them once the Trial is won."
+        }
+      ],
+      "reduceMotion": {
+        "frame": 5,
+        "holdSec": 0.2,
+        "fadeSec": 0.4,
+        "note": "No camera move or growth: fade the four lines in over 0.4 s and show this frame on the Altar."
+      }
+    },
+    "light_head": {
+      "name": "Light head (rides a growing line)",
+      "frame": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_light_head.png",
+      "sheetSize": [
+        512,
+        128
+      ],
+      "anims": {
+        "loop": {
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        }
+      },
+      "where": "On the growing tip of each `lines.altar_wake` strip, rotated so its tail points back along the line (the frame faces right: tail on the left), at world scale 0.5. Loop while the line grows.",
+      "layer": "over the lines"
     }
   },
   "stanceIcons": {
@@ -1484,5 +1743,405 @@
       "asleep": "icons/ui/icon_asleep_20.svg"
     },
     "marksNote": "20 px on screen (40 px files, 24 grid), white: tint them. `asleep` is the same closed-eye mark for lists and the Circle window."
+  },
+  "arena2": {
+    "file": "places/arena_trial2.jpg",
+    "size": [
+      1920,
+      720
+    ],
+    "groundY": 572,
+    "pilgrimX": 560,
+    "foeX": [
+      1180,
+      1380,
+      1560
+    ],
+    "bossX": 1400,
+    "bossX2": [
+      1230,
+      1600
+    ],
+    "note": "Set 4 (ZWO-70). The Second Trial background (§9): a higher ritual circle on a stepped dais, four lit Tier 2 stones behind it, gold light from the upper left and ember red from the upper right meeting over the centre. Same size and layout as ../tier1 `arena` (opaque 2x, 960 x 360 on screen, positions in file px, sprite anchors on `groundY`), so the Altar window only swaps the file for `trial_2`. Wave 6 has two bosses: put them at `bossX2` (the Seraph Arbiter in front at 1230, the Abyss Arbiter at 1600; draw the Abyss Arbiter first), both on `groundY`."
+  },
+  "dock": {
+    "note": "Set 4 (ZWO-70). Docked panel strip (§9): a 9-slice strip that docked panels sit in, one file per edge, drawn with the rail on the screen side. Use with `css` (classes .mmg-dock--left / --top / --bottom, .mmg-dock--target while a dragged panel is within reach of that edge, .mmg-dock-snap for the 32 px snap mark in the middle of the landing place). Files are 96 x 96, slice 32 (file px), border 16 css px, centre filled. Size the strip to the docked panels plus 8 px on the free sides; it never covers the node window. The far-view sector names should avoid the strip box, as they avoid panels (ZWO-60 P3b).",
+    "size": 96,
+    "slice": 32,
+    "borderPx": 16,
+    "strip": {
+      "left": "ui/dock/ui_dock_strip_left.svg",
+      "top": "ui/dock/ui_dock_strip_top.svg",
+      "bottom": "ui/dock/ui_dock_strip_bottom.svg"
+    },
+    "target": {
+      "left": "ui/dock/ui_dock_target_left.svg",
+      "top": "ui/dock/ui_dock_target_top.svg",
+      "bottom": "ui/dock/ui_dock_target_bottom.svg"
+    },
+    "snap": {
+      "left": "ui/dock/ui_dock_snap_left.svg",
+      "top": "ui/dock/ui_dock_snap_top.svg",
+      "bottom": "ui/dock/ui_dock_snap_bottom.svg"
+    },
+    "snapPx": 32,
+    "css": "ui/dock/dock.css"
+  },
+  "astrolabe": {
+    "note": "Set 4 (ZWO-70). Astrolabe widget frame (§9): a compact 9-slice frame (files 96 x 96, slice 32 file px = 16 css px corners, centre filled) with a round plate baked into its top-right corner for the node-link mark. Put `marks.node_link` (20 px, white: tint ivory, gold on hover) as a button centred on the plate: 9 css px in from the top and right edges (plate centre file (78, 18)). `hover` also serves while a widget is dragged in the editor; `empty` is an unfilled place in a panel (dashed, no plate). Use `marks.astrolabe` (20 px) in the title of a custom panel so it reads apart from a normal pin. Custom panels are pinned panels: use the Tier 1 panel for the panel itself. CSS: `css` (.mmg-widget, .mmg-widget--empty, .mmg-widget__link).",
+    "size": 96,
+    "slice": 32,
+    "borderPx": 16,
+    "frame": {
+      "normal": "ui/astrolabe/ui_widget_frame.svg",
+      "hover": "ui/astrolabe/ui_widget_frame_hover.svg",
+      "empty": "ui/astrolabe/ui_widget_slot_empty.svg"
+    },
+    "linkPlate": {
+      "cx": 78,
+      "cy": 18,
+      "r": 13
+    },
+    "marks": {
+      "node_link": "icons/ui/icon_node_link_20.svg",
+      "astrolabe": "icons/ui/icon_astrolabe_20.svg"
+    },
+    "marksPx": 20,
+    "css": "ui/astrolabe/astrolabe.css"
+  },
+  "tierComplete2": {
+    "name": "Tier 2 complete: a dim Tier 3 ring grows outside the Tier 2 ring",
+    "when": "As Tier 1 (../tier1 `effects.tier_complete`): the pop-up opens 0.8 s after the replay ends; when the player closes it, close the Altar window, ease the camera out and play the sequence (about 3.4 s). A won save loaded later shows the static overlay only.",
+    "overlay": {
+      "svg": "fx/fx_tier3_ring.svg",
+      "lines": "fx/fx_tier3_ring_lines.svg",
+      "nodes": "fx/fx_tier3_ring_nodes.svg",
+      "png": "fx/fx_tier3_ring.png",
+      "size": 4608,
+      "pngSize": 2048,
+      "pngWorldScale": 2.25,
+      "origin": "centre of the file = The Vow (0, 0); 1 SVG px = 1 world px",
+      "load": "As the Tier 1 ring: plain fills and strokes, no transforms, so Assets.load({ src, data: { parseAsGraphicsContext: true } }) -> new Graphics(ctx), centred on (0, 0).",
+      "layer": "over the background geometry, under the tree lines and nodes"
+    },
+    "ring": {
+      "radiusCells": 22,
+      "nodes": [
+        {
+          "type": "key",
+          "x": 0,
+          "y": -2112,
+          "angle": 0,
+          "delay": 0.15
+        },
+        {
+          "type": "bonus",
+          "x": 412.03,
+          "y": -2071.42,
+          "angle": 11.25,
+          "delay": 0.35
+        },
+        {
+          "type": "station",
+          "x": 808.23,
+          "y": -1951.23,
+          "angle": 22.5,
+          "delay": 0.55
+        },
+        {
+          "type": "random",
+          "x": 1173.36,
+          "y": -1756.06,
+          "angle": 33.75,
+          "delay": 0.75
+        },
+        {
+          "type": "ritual",
+          "x": 1493.41,
+          "y": -1493.41,
+          "angle": 45,
+          "delay": 0.95
+        },
+        {
+          "type": "unlock",
+          "x": 1756.06,
+          "y": -1173.36,
+          "angle": 56.25,
+          "delay": 0.75
+        },
+        {
+          "type": "display",
+          "x": 1951.23,
+          "y": -808.23,
+          "angle": 67.5,
+          "delay": 0.55
+        },
+        {
+          "type": "bonus",
+          "x": 2071.42,
+          "y": -412.03,
+          "angle": 78.75,
+          "delay": 0.35
+        },
+        {
+          "type": "key",
+          "x": 2112,
+          "y": 0,
+          "angle": 90,
+          "delay": 0.15
+        },
+        {
+          "type": "random",
+          "x": 2071.42,
+          "y": 412.03,
+          "angle": 101.25,
+          "delay": 0.35
+        },
+        {
+          "type": "ability",
+          "x": 1951.23,
+          "y": 808.23,
+          "angle": 112.5,
+          "delay": 0.55
+        },
+        {
+          "type": "bonus",
+          "x": 1756.06,
+          "y": 1173.36,
+          "angle": 123.75,
+          "delay": 0.75
+        },
+        {
+          "type": "ritual",
+          "x": 1493.41,
+          "y": 1493.41,
+          "angle": 135,
+          "delay": 0.95
+        },
+        {
+          "type": "station",
+          "x": 1173.36,
+          "y": 1756.06,
+          "angle": 146.25,
+          "delay": 0.75
+        },
+        {
+          "type": "unlock",
+          "x": 808.23,
+          "y": 1951.23,
+          "angle": 157.5,
+          "delay": 0.55
+        },
+        {
+          "type": "random",
+          "x": 412.03,
+          "y": 2071.42,
+          "angle": 168.75,
+          "delay": 0.35
+        },
+        {
+          "type": "key",
+          "x": 0,
+          "y": 2112,
+          "angle": 180,
+          "delay": 0.15
+        },
+        {
+          "type": "bonus",
+          "x": -412.03,
+          "y": 2071.42,
+          "angle": 191.25,
+          "delay": 0.35
+        },
+        {
+          "type": "unlock",
+          "x": -808.23,
+          "y": 1951.23,
+          "angle": 202.5,
+          "delay": 0.55
+        },
+        {
+          "type": "random",
+          "x": -1173.36,
+          "y": 1756.06,
+          "angle": 213.75,
+          "delay": 0.75
+        },
+        {
+          "type": "ritual",
+          "x": -1493.41,
+          "y": 1493.41,
+          "angle": 225,
+          "delay": 0.95
+        },
+        {
+          "type": "display",
+          "x": -1756.06,
+          "y": 1173.36,
+          "angle": 236.25,
+          "delay": 0.75
+        },
+        {
+          "type": "station",
+          "x": -1951.23,
+          "y": 808.23,
+          "angle": 247.5,
+          "delay": 0.55
+        },
+        {
+          "type": "bonus",
+          "x": -2071.42,
+          "y": 412.03,
+          "angle": 258.75,
+          "delay": 0.35
+        },
+        {
+          "type": "key",
+          "x": -2112,
+          "y": 0,
+          "angle": 270,
+          "delay": 0.15
+        },
+        {
+          "type": "random",
+          "x": -2071.42,
+          "y": -412.03,
+          "angle": 281.25,
+          "delay": 0.35
+        },
+        {
+          "type": "display",
+          "x": -1951.23,
+          "y": -808.23,
+          "angle": 292.5,
+          "delay": 0.55
+        },
+        {
+          "type": "bonus",
+          "x": -1756.06,
+          "y": -1173.36,
+          "angle": 303.75,
+          "delay": 0.75
+        },
+        {
+          "type": "ritual",
+          "x": -1493.41,
+          "y": -1493.41,
+          "angle": 315,
+          "delay": 0.95
+        },
+        {
+          "type": "ability",
+          "x": -1173.36,
+          "y": -1756.06,
+          "angle": 326.25,
+          "delay": 0.75
+        },
+        {
+          "type": "unlock",
+          "x": -808.23,
+          "y": -1951.23,
+          "angle": 337.5,
+          "delay": 0.55
+        },
+        {
+          "type": "random",
+          "x": -412.03,
+          "y": -2071.42,
+          "angle": 348.75,
+          "delay": 0.35
+        }
+      ],
+      "roots": [
+        {
+          "stone": "stone_orrery",
+          "from": [
+            0,
+            -1440
+          ],
+          "to": [
+            0,
+            -2112
+          ]
+        },
+        {
+          "stone": "stone_starfall",
+          "from": [
+            1728,
+            0
+          ],
+          "to": [
+            2112,
+            0
+          ]
+        },
+        {
+          "stone": "stone_ink",
+          "from": [
+            0,
+            1440
+          ],
+          "to": [
+            0,
+            2112
+          ]
+        },
+        {
+          "stone": "stone_bond",
+          "from": [
+            -1728,
+            0
+          ],
+          "to": [
+            -2112,
+            0
+          ]
+        }
+      ],
+      "note": "World px. `type` picks the row of the Tier 1 sprout sheet (../tier1 `effects.tier_complete.sprout`, same types); `delay` (s, after the wave reaches the ring) grows the ring from its four keys both ways round. Roots link the four Tier 2 stones to the four new keys."
+    },
+    "sprout": {
+      "from": "../tier1/manifest.json effects.tier_complete.sprout",
+      "note": "Reuse the Tier 1 sprout sheet (fx/fx_tier_sprout.png in art/tier1) at world scale 0.5; its last frame is exactly this overlay's dim node."
+    },
+    "timeline": [
+      {
+        "at": 0,
+        "sec": 0.7,
+        "what": "Camera eases out to fit the whole tree and the new ring (zoom about 0.18, centre on The Vow)."
+      },
+      {
+        "at": 0.5,
+        "sec": 1.1,
+        "what": "Wave: a ring of light from The Vow to the ring radius (2112 world px), ivory #FFF3C4, width 3 / zoom, alpha 0.9 -> 0, eased out. The Tier 1 stones flash as it passes them, then the four Tier 2 stones."
+      },
+      {
+        "at": 1.4,
+        "sec": 0.6,
+        "what": "Roots: the four root lines draw from the Tier 2 stones out to the new keys (reveal the `lines` layer with a growing circular mask)."
+      },
+      {
+        "at": 1.6,
+        "sec": 1.4,
+        "what": "Sprouts: each ring node plays its Tier 1 sprout row at 1.6 s + its `delay` (0.15 to 0.95 s)."
+      },
+      {
+        "at": 3.4,
+        "sec": 0.3,
+        "what": "Swap the sprouts for the static `nodes` layer. The camera stays; the player takes over."
+      }
+    ],
+    "crest": {
+      "svg": "ui/ui_tier2_complete_crest.svg",
+      "size": [
+        240,
+        80
+      ],
+      "note": "Optional header for the \"Tier 2 complete\" pop-up (config.tierComplete, tier 2), above the title (file 480 x 160, show at 240 x 80). A sibling of Tier 1's crest: the lit Tier 2 ring with a lit Tier 2 stone (two rings) and, outside it, the dim Tier 3 ring."
+    },
+    "reduceMotion": {
+      "fadeSec": 0.6,
+      "note": "No camera move, wave or sprouts: when the pop-up closes, fade in the static `svg` overlay over 0.6 s."
+    }
   }
 }

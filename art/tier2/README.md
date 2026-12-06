@@ -229,3 +229,71 @@ Sources: `art-src/tier2/set3/gear.mjs`, `fx.mjs`, `ui.mjs`, written by `build-se
 - **Contact sheet** (`preview-set3.html`): every icon at 48 and 24 px in ivory, sector tint and locked grey; every frame of every new sheet; the Astral overlay over every Tier 1 body row; the cast with each weapon; the auras behind the body; the Veil on the Pilgrim; a scene on the Bastion Steps backdrop at the arena scale; four post cards filled in the way the game would; the badges at 32, 22 px and in greyscale; the Astral gear next to Steel in colour and greyscale.
 - The game cannot show any step 4 art yet (step 4 is not built). The Astral overlay and cast sheets share the Tier 1 Pilgrim grid, so they line up with the body frame for frame (checked in the contact sheet).
 - **Avoid list:** no crossguards (the Glaive's prongs sweep down along the shaft), no halo (the Crown is an object in perspective; the Wisp's ring goes round its whole body), no pentagram or hexagram (the Summoning Circle has six *different* marks between two rings), no crescent moon on the sleep marks (closed eyes and motes instead), no eye-spots on the Moth (lozenges).
+
+---
+
+# Set 4 (ZWO-70): step 5, the custom UI and the Second Trial
+
+Set 4 is the art for build step 5: icons #13 and #14, the two Arbiters (§8), the Second Trial arena, the docked panel strip, the Astrolabe widget frame, "Tier 2 complete", the lines of light when the Altar wakes (§9), and the last §9 effects. Contact sheet: `preview-set4.html`.
+
+- **Sources:** `art-src/tier2/set4/*.mjs` (arbiters, places, ui, tier, fx) and two new entries in `art-src/tier2/icons.mjs`. Build order for the whole Tier 2 set: `build.mjs`, `build-set2.mjs`, `build-set3.mjs`, `build-set4.mjs` (sets 2-4 need `PLAYWRIGHT_CORE`, optionally `CHROMIUM`; `--svg-only` skips the raster exports), then `node art-src/tier2/preview-set4.mjs`. `build.mjs` now also keeps the `lines` and `ui` keys that later sets add.
+- **New manifest keys:** `arena2`, `dock`, `astrolabe`, `tierComplete2`. **Added to existing keys:** `icons` (`dock`, `astrolabe`), `sprites` (`seraph_arbiter`, `abyss_arbiter`), `lines` (`altar_wake`), `effects` (`stone2_ignite`, `oath_sworn`, `gateway_open`, `aether_write`, `alignment_start`, `altar_wake`, `light_head`). Nothing earlier was renamed or removed.
+
+## Icons #13-16
+
+| # | Node id | Icon |
+|---|---|---|
+| 13 | `dock` | A panel (title band, two lines) snapped flat against a thick screen edge, two chevrons behind it |
+| 14 | `astrolabe` | A ring on a hanging loop, a dotted scale inside, a small off-centre ring with a star, one pointer through a pin (no spokes) |
+| 15, 16 | `abundance`, `deep_vaults` | Already in set 1; checked complete (48 / 24 px, tinted, locked) |
+
+Small marks (20 px, 40 px files, white): `icons/ui/icon_node_link_20.svg` (the Astrolabe widget's link: a node in four viewfinder corners) and `icons/ui/icon_astrolabe_20.svg` (for the title of a custom panel).
+
+## The Twin Arbiters (`manifest.sprites`)
+
+Same format as the Executioner: 512 x 512 frames (256 on screen), one file per animation, 4 columns, ground 492, facing left. Keys are the enemy ids in `data/tier2/combat.json`.
+
+| Id | Animations | Look |
+|---|---|---|
+| `seraph_arbiter` | idle 6, attack 6, **heal 6**, death 8 | A faceless spindle of gold plates (light and dark halves, chevron seams, a bright core), a smooth mask with no features. Its one pair of wings droops outward like the beam of a balance, and a pan of light hangs on three threads from each wing tip. A ring turns round its waist. It floats over a pool of light. Idle tips the balance; attack lances light from its core while the front pan tips; heal lifts both pans level and sends up strokes of light; death: the threads snap, the pans fall, the body splits and rises as motes. |
+| `abyss_arbiter` | idle 6, attack 6, **windup 8**, death 8 | Its dark twin: hunched cracked obsidian with ember seams, one long horn and one snapped stump, one ember eye. One huge arm swings a burning iron pan on a chain; the other side is a broken wing with a snapped chain where its second pan hung. `windup` is the big hit (`abyssal_blow`): the pan goes up over its shoulder while the fire heats to white (warning glow), swings on frame 5 and lands on frame 6, the same timing as the Executioner, so `executioner_windup` can play on the Pilgrim with it. Its normal `attack` is a low sideways swing with no raise and no white heat. |
+
+Not the Seraph Herald: no eyes anywhere, one pair of wings, no crown of rays.
+
+## Places and panels
+
+- **Second Trial arena** (`arena2`): `places/arena_trial2.jpg`, 1920 x 720, the same layout as Tier 1's `arena` (all positions unchanged), so only the file changes for `trial_2`. A higher ritual circle on a two-tier dais, two carved tick rings in the floor (the Tier 2 stone's second ring), four lit Tier 2 stones behind it, gold light from the upper left and ember red from the upper right meeting in a white seam over the centre. `bossX2` places the two Arbiters of wave 6.
+- **Docked panel strip** (`dock`): `ui/dock/ui_dock_strip_{left,top,bottom}.svg` (9-slice, 96 px files, slice 32, border 16 css px, centre filled), a `target` look per edge for "a dragged panel will snap here", and a 32 px snap mark per edge (the Dock icon's chevrons pointing at the edge). CSS: `ui/dock/dock.css`. The strip has a dark rail on the screen side with a gold line and lozenge finials, and a faint dotted inner edge.
+- **Astrolabe widget frame** (`astrolabe`): `ui/astrolabe/ui_widget_frame.svg`, `_hover.svg` (also for dragging in the editor) and `ui_widget_slot_empty.svg` (dashed, an unfilled place). 9-slice, 96 px files, slice 32 (16 css px corners), gold corner brackets, and a round plate baked into the top-right corner where the node-link mark sits as a button. CSS: `ui/astrolabe/astrolabe.css`.
+
+## Tier 2 complete (`tierComplete2`)
+
+- `fx/fx_tier3_ring.svg` (+ `_lines.svg`, `_nodes.svg`, and a 2048 px PNG): a dim ring of 32 nodes, 22 cells from The Vow, outside the Tier 2 ring, with four keys rooted to the four Tier 2 stones and a dial with two tick rings (Tier 1's ring has one). World space, no transforms: it loads as a Pixi GraphicsContext like the Tier 1 ring. The growing nodes reuse Tier 1's sprout sheet (same node types). The manifest has the node list, roots and a timeline.
+- `ui/ui_tier2_complete_crest.svg` (480 x 160, shown at 240 x 80): the pop-up header, a sibling of Tier 1's. The lit Tier 2 ring with a lit Tier 2 stone (two floating rings) and, outside it, the dim Tier 3 ring.
+
+## The Altar wakes
+
+`lines/line_altar_wake.png` (+ `.svg`, 64 x 16, tileable, white: tint it) runs from each Tier 2 stone to the Altar. Its bead is a lozenge (the Gateway line's is a star). `effects.light_head` rides each growing tip, and `effects.altar_wake` plays on the Altar when the four lines arrive. `effects.altar_wake.sequence` has the timing.
+
+## Effects (`manifest.effects`)
+
+Tree effects are centred on their node at world scale 0.5, like the node layers. Colours are baked in (not tinted). Each one has a `reduceMotion` entry.
+
+| Key | Cell / frames | What |
+|---|---|---|
+| `stone2_ignite` | 320 / 12 | A Tier 2 stone lights. The outline traces itself, a column of light rises, the twelve glyphs light in turn, a shock ring runs out, and two rings float up to the lit stone's own two rings. Bigger than any Tier 1 moment. |
+| `oath_sworn` | 256 / 10 | A seal of light sinks into a Tier 1 stone, the outline flashes, the inner glow wakes and the star forms. It ends on the set-1 `ritualAwakened` overlay. |
+| `gateway_open` | 256 / 10 | The arch traces in light, two leaves of light part inside the hexagon, and a star stands in the opening. |
+| `aether_write` | 256 / 8 | At a lectern: a teal pen-stroke writes a short line, and a drop of Aether lifts off and sparkles. |
+| `alignment_start` | 256 / 10 | On the Scriptorium: three bodies slide onto one sight line and flash, then the countdown track draws itself clockwise from the top. It ends on the set-1 `keyAligned` ring (r 64). |
+| `altar_wake` | 256 / 12 | On the Altar: four streaks converge, a gold flash, a square and a ring of light run out. |
+| `light_head` | 128 / 4 (loop) | The bright tip of a growing Altar line. |
+
+## Checks done (set 4)
+
+- **Every file in the manifest** (213 entries: 209 images and 4 CSS files, Tier 2 sets 1-4) exists and decodes in headless Chromium. Every sheet with a `sheetSize`, the arena, and the ring SVG and PNG decode at the size the manifest gives.
+- **Pixi 8 (the repo's own) on the Vite dev server:** all set-4 PNGs and SVGs load through `Assets.load` at their sizes. The three ring SVGs load with `parseAsGraphicsContext` (bounds ±2327 world px, as designed). A test scene drew the arena with both Arbiters, the six tree effects and the tinted Altar line.
+- **Markup check:** all 163 SVG sources (every written SVG and every set-4 sheet source) have no repeated attributes, NaN or undefined values. One duplicate `stroke-dasharray` had blanked the Alignment sheet; it is fixed.
+- **Contact sheet:** icons at 48 and 24 px (ivory, hub tint, locked) and on their nodes; wave 6 on the new arena at the arena scale (idle, heal + wind-up, attack + impact); every Arbiter frame; each tree effect over its real node; the Altar lines on a small map with one head still growing; the strip in five tints next to the Gateway line; the ring overlay and a close-up; both crests in a pop-up; a mock screen with left, top (target) and bottom dock strips and two custom panels of widgets.
+- The game cannot show step 5 yet (step 5 is not built).
+- **Avoid list:** the Seraph's wings droop 30° or more and there is nothing above its head, so the figure never makes a cross. The Seraph has no eyes and no halo; its ring goes round its waist. The Astrolabe has one pointer and no spokes. The link mark uses viewfinder corners, because an arrow leaving a ring reads as a real-world sign. The Altar burst is a square and a ring, not rays.
