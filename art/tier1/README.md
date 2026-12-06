@@ -1,4 +1,4 @@
-# Tier 1 art: "Celestial ritual" (sets 1 and 2)
+# Tier 1 art: "Celestial ritual" (sets 1 to 3)
 
 Art for the upgrade tree (ZWO-13): node shapes and states, one icon per node, background, connection lines, window style and fonts. Source of truth: art brief rev 4 and tree map v3 (ZWO-1). Original art only; no real-world religious symbols.
 
@@ -164,3 +164,72 @@ The zones read without colour: brackets and a dotted top line mark the sweet spo
 - Greyscale: the three metals separate by value and shape; the Heat bar zones read by brackets and hatching.
 - The game still type-checks and its 114 tests pass with the extended manifest (no game code changed).
 - Sizes: the Herald's four sheets are 0.7 to 1.5 MB each (about 4.8 MB). Load them when the Altar window opens, not at start-up.
+
+---
+
+# Set 3 (ZWO-28): combat and Forge effects, and the Tier complete moment
+
+Brief rev 6, section 9 (rows "Effects" and "Tier complete") and section 10. Same look as sets 1 and 2. **Preview:** the "Set 3" sections at the bottom of `preview.html`: an arena loop with every combat effect, every effect row looping on its own (tree effects shown with their node), the Tier complete sequence on the whole tree (it plays after the pop-up is closed; the pop-up mock-up with the crest sits beside it), and a **Reduce motion** switch that shows each fallback. `?s3t=2.3` freezes the set-3 demos at that time.
+
+- **Sources:** `art-src/tier1/set3/effects.mjs` (combat and Forge effects) and `set3/tier.mjs` (Tier complete), plain SVG from numbers. Build: `node art-src/tier1/build-set3.mjs` (headless Chromium for the PNGs, as for set 2; `--svg-only` without a browser). It merges `effects` into `manifest.json`; `build.mjs` and `build-set2.mjs` keep it.
+- `art-src/tier1/shapes.mjs` now holds the set-1 node silhouettes and family marks, shared by `build.mjs` and the Tier complete ring (moved, not changed: set 1 rebuilds byte for byte).
+
+## Effect sheets (`manifest.effects`)
+
+PNG with transparency, 256 x 256 frames (128 x 128 on screen at scale 0.5), one row per animation. Same layout as `manifest.sprites`, so the game's `frameRect` / `frameAt` work on them unchanged: frame f of anim a is at `x = (f % cols) * 256`, `y = (a.row + floor(f / cols)) * 256`, `cols = a.cols ?? a.frames`. `anchor` is the point you put on the target (fraction of the frame). One-shots end on an empty or nearly empty frame: remove them after the last frame. Normal alpha blending; no additive blend needed. In the Altar fight use the arena layout scale (like the sprites); on the tree use world scale 0.5 (like the node layers).
+
+| Effect | File | Rows (frames, fps) | Anchor | Where | Reduce motion |
+|---|---|---|---|---|---|
+| Hit spark | `fx/fx_hit_spark.png` | `strike` 8 @ 20, `ability` 8 @ 20, `hurt` 8 @ 20 | centre | Fight: `strike` on a foe hit by the Pilgrim, `ability` on a foe hit by Cleave, `hurt` on the Pilgrim (enemyHit / enemyAbility). Centre on the body: halfway between the feet and `headY()` | frame 1 for 0.12 s, fade 0.1 s (or skip: the number shows the hit) |
+| Heal glow | `fx/fx_heal_glow.png` | `heal` 10 @ 12 (5 cols) | feet (0.5, 0.852) | Fight: on the Pilgrim's anchor for heal / waveHeal | frame 4 for 0.3 s, fade 0.3 s |
+| The Altar appearing | `fx/fx_altar_appear.png` | `appear` 12 @ 10 (6 cols) | centre | Tree: over the Altar node, with the set-1 recipe (node fades in and scales 0.85 to 1 over 1.2 s). The flash (frame 5) is where the node reaches full alpha | node fades in 0.3 s; frame 7 fades out 0.4 s |
+| Blessed Fire aura | `fx/fx_blessed_fire_aura.png` | `aura` 8 @ 10, **loop** | centre | Tree: **under** the Forge node while Blessed Fire is active; fade in / out 0.3 s | frame 0, static while active |
+| Ingot pop | `fx/fx_ingot_pop.png` | `copper`, `iron`, `steel`, 8 @ 12 each | (0.5, 0.66) = where the ingot rests | Forge window by the stock readout (scale 0.5), or over the smelter / crucible / anvil node (world scale 0.35). Row = metal of what finished (equipment: its `metal`). At most one per node per 0.5 s | frame 3 for 0.3 s, fade 0.3 s |
+| Overheat puff | `fx/fx_overheat_puff.png` | `puff` 8 @ 12 | (0.5, 0.703) = furnace mouth | On the smelter node centre when Heat enters overheat; replay every 1.5 s while overheated. Optional at the Heat bar's right end (scale 0.35) | frame 2 for 0.4 s, fade 0.4 s, once |
+| Merchant order filled | `fx/fx_order_filled.png` | `filled` 12 @ 12 (6 cols) | centre | Over the order card when Fill succeeds (scale 0.5), optionally on the Trade Post node. **No sound in Tier 1**: the bell's ring is drawn as arcs | frame 3 for 0.4 s, fade 0.4 s |
+
+Hits are 20 fps (0.4 s) on purpose: a hit must be quick, and the fight runs at up to 4x. Everything else is 10 to 12 fps, as in the brief. Total size of the seven sheets: about 1.8 MB; load them with the Altar / Forge windows, not at start-up.
+
+**"You bought it" (ZWO-25).** The code-drawn ring and "Lv N" label stay as they are. I did not make a sprite for it: the code version already reads well and follows the branch tint, so a sheet would add bytes without a clear gain.
+
+## Tier complete (`manifest.effects.tier_complete`)
+
+A ring of 24 new, dim nodes grows around the tree after the First Trial is won: all five shape families, four big hexagons (new keys) at north / east / south / west, each joined by a root line to a Tier 1 ritual stone, so the ring visibly grows out of the old tree. Ring radius 14 cells (1344 world px) around The Vow.
+
+**When:** after the victory, not during the fight. The "Tier 1 complete" pop-up opens 0.8 s after the last blow (ZWO-29 X1). When the player closes it (Continue), close the Altar window, ease the camera out to fit the tree and the ring, and play the sequence (about 3.2 s). So the pop-up announces the win, and the tree then shows what it means. A won save loaded later shows only the static overlay.
+
+| Part | File | Notes |
+|---|---|---|
+| Static overlay (lines + nodes) | `fx/fx_tier_ring.svg` | World space like `bg/bg_geometry.svg`: centre = The Vow, 1 file px = 1 world px, 3072 x 3072. Plain fills and strokes, no transforms, so it loads as a vector: `Assets.load({ src, data: { parseAsGraphicsContext: true } })` → `new Graphics(ctx)` at (0, 0). Checked in Pixi 8: parses (130 instructions) and draws at 30% and 100% zoom. Pixi ignores `stroke-dasharray`, so the root lines draw solid there (fine). Layer: over the background geometry, under the Tier 1 lines and nodes |
+| Split layers | `fx/fx_tier_ring_lines.svg`, `fx/fx_tier_ring_nodes.svg` | The same overlay in two parts, for the animation |
+| Raster fallback | `fx/fx_tier_ring.png` | 2048 x 2048 (the brief's 1024 x 1024 at 2x), 1 px = 1.5 world px |
+| Node sprout | `fx/fx_tier_sprout.png` | One row per node type (`key`, `bonus`, `random`, `unlock`, `station`, `ability`, `display`, `ritual`), 8 frames @ 12, centred. A seed of light bursts, the outline traces itself in ivory and cools to lilac, the body fills in. The **last frame is exactly the overlay's dim node**, so the swap is invisible. Draw at world scale 0.5 |
+| Pop-up crest (optional) | `ui/ui_tier_complete_crest.svg` | 240 x 80 header for the pop-up, above the title: an arc of the new ring with the middle key lit in gold |
+
+`ring.nodes` lists the 24 nodes (`type`, world `x` / `y`, `angle`, `delay`); `ring.roots` lists the four root lines. Timeline (`timeline` in the manifest):
+
+| At (s) | For (s) | What |
+|---|---|---|
+| 0 | 0.6 | Camera eases out to fit the tree and the ring (zoom about 0.3, centre on The Vow) |
+| 0.4 | 1.0 | Wave: a circle from The Vow to the ring radius, Graphics stroke ivory `#FFF3C4`, width 3 / zoom, alpha 0.9 → 0, radius eased out. The four ritual stones flash their glow as it passes |
+| 1.2 | 1.6 | `lines` layer alpha 0 → 1 (or a growing circular mask) |
+| 1.4 | 1.4 | Each ring node plays its `sprout` row at 1.4 s + its `delay` (0.15 to 0.81 s): the ring grows from the four keys both ways round and closes in the middle of each quarter |
+| 3.2 | 0.3 | Swap the sprouts for the static `nodes` layer; the player takes over |
+
+**Reduce motion:** no camera move, wave or sprouts. When the pop-up closes, fade in `fx_tier_ring.svg` over 0.6 s.
+
+## Style decisions in set 3 (to confirm with the Game Systems Designer)
+
+1. **Heal uses the game's heal green** (`#9FD89A`, the colour of the "+N" heal numbers) with ivory motes, the one colour outside the brief palette, so the glow and the number read as one event. It is a floor ring, a soft column and rising motes; nothing is centred behind the Pilgrim's head (no halo).
+2. **Damage to the Pilgrim is red** (`hurt` spark: blood red and ember) whoever hits him, angel or demon; hits he deals are ivory and gold. The colour says who took the damage, not which faction dealt it.
+3. **The Blessed Fire aura** is gold-and-ember flame tongues around the Forge node, a turning dial ring and a small floating halo over the node (the halo from the Blessed Fire icon; it sits over a node, not over a person).
+4. **The bell is a hand bell** (the Merchant's Bell icon, coloured gold), and its ring is drawn as arcs of light, because there is no sound in Tier 1.
+5. **Tier complete ring:** 24 dim nodes at 14 cells, all five families, four keys at the compass points linked to the four ritual stones. They use the set-1 "dim" look (dusk lilac outline at 50%, body at 60%), so they read as "not yet reachable". Tier 2's real layout is not designed yet: the ring is a promise, and its nodes are not clickable.
+6. **No cross shapes, no eight-spoked wheels, no hexagrams:** the hit flash is a lozenge with an off-axis splinter, sparks fly in an uneven fan, dial rings use 12 or 24 ticks.
+
+## Checks done (set 3)
+
+- Every sheet rendered from source and checked frame by frame on the night background, and in the preview at game scale on the arena and on the tree.
+- Reduce motion: every effect has a fallback in the manifest, and the preview's switch plays each one.
+- The Tier complete overlay loads in Pixi 8 as a `GraphicsContext` (see above).
+- Set 1 rebuilds byte for byte after the `shapes.mjs` move. The game still type-checks and its 166 tests pass with the extended manifest (no game code changed).

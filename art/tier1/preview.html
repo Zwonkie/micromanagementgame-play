@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tier 1 art preview: Celestial ritual</title>
+<title>Tier 1 art preview: Celestial ritual (sets 1 to 3)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="ui/tier1-ui.css">
 <style>
@@ -151,6 +151,39 @@
         <div style="display:flex;gap:12px;align-items:center;font-size:12px"><img src="items/item_ingot_copper.svg" width="48"><img src="items/item_ingot_iron.svg" width="48"><img src="items/item_ingot_steel.svg" width="48"><span style="position:relative;display:inline-block;width:40px;height:40px"><img src="nodes/node_station_owned.svg" width="40" style="position:absolute;inset:0;filter:sepia(1) saturate(4) hue-rotate(-10deg)"><img src="ui/ui_order_badge.svg" width="20" style="position:absolute;right:-6px;top:-6px"></span> badge</div>
         <b>Merchant order card (280 x 72)</b>
       </div>
+    </div>
+  </section>
+  <section class="s2 s3" id="s3">
+    <h2>Set 3 · Combat effects in the arena</h2>
+    <p>A scripted loop at game scale: the Pilgrim strikes (<code>strike</code> spark on the foe), cleaves (<code>ability</code>), is hit (<code>hurt</code>) and heals (<code>heal_glow</code> at his feet). Tick <b>Reduce motion</b> to see each effect's fallback from <code>manifest.effects.*.reduceMotion</code>.</p>
+    <div class="controls"><label><input type="checkbox" id="s3reduce"> Reduce motion (effects only)</label></div>
+    <canvas id="s3arena" width="960" height="360" style="border:1px solid rgba(107,94,138,.5)"></canvas>
+  </section>
+  <section class="s2 s3">
+    <h2>Set 3 · Every effect, looping</h2>
+    <p>Each row of each sheet at 128 x 128 (sheets at scale 0.5), replayed after a short pause. Tree effects are shown with their node: the Blessed Fire aura sits under the Forge node, the Altar fades in with the set-1 recipe while its effect plays over it, the overheat puff rises from the smelter.</p>
+    <div class="cells" id="s3cells"></div>
+  </section>
+  <section class="s2 s3">
+    <h2>Set 3 · Tier complete</h2>
+    <p>After the victory: a wave of light runs out from The Vow, root lines grow from the four ritual stones, and a ring of 24 new dim nodes sprouts around the tree, growing from the four new keys both ways round. In the game this plays when the player closes the "Tier 1 complete" pop-up (shown beside it with the optional crest), which opens 0.8 s after the last blow. The static result is <code>fx/fx_tier_ring.svg</code> (world space, like the background geometry).</p>
+    <div class="controls"><button class="mmg-button" id="s3play">Play again</button><label><input type="checkbox" id="s3loop" checked> Repeat</label></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div id="s3tier" style="position:relative;width:900px;height:900px;border:1px solid rgba(107,94,138,.5);background:var(--mmg-night) url('bg/bg_stardust_tile.jpg') 0 0 / 512px;overflow:hidden">
+        <svg id="s3tree" viewBox="-1536 -1536 3072 3072" width="900" height="900" style="position:absolute;inset:0"></svg>
+        <img id="s3lines" src="fx/fx_tier_ring_lines.svg" style="position:absolute;inset:0;width:900px;height:900px;opacity:0" alt="">
+        <img id="s3nodes" src="fx/fx_tier_ring_nodes.svg" style="position:absolute;inset:0;width:900px;height:900px;opacity:0" alt="">
+        <canvas id="s3fx" width="900" height="900" style="position:absolute;inset:0"></canvas>
+      </div>
+      <aside class="mmg-panel" id="s3popup" style="width:320px;padding:16px 18px;box-sizing:border-box">
+        <div style="text-align:center"><img src="ui/ui_tier_complete_crest.svg" width="240" height="80" alt=""></div>
+        <h2 class="mmg-title" style="text-align:center">Tier 1 complete</h2>
+        <div class="mmg-divider"></div>
+        <p style="margin:8px 0">The First Trial is won. A new ring of the tree stirs in the dark around you.</p>
+        <div class="mmg-row"><span>Attempts</span><b class="mmg-num">3</b></div>
+        <div class="mmg-row"><span>Ritual stones lit</span><b class="mmg-num">4 / 4</b></div>
+        <div style="text-align:center;margin-top:12px"><button class="mmg-button mmg-button--primary">Continue</button></div>
+      </aside>
     </div>
   </section>
 </main>
@@ -506,6 +539,177 @@ await Promise.all(Object.values(imgs).map((i) => i.decode().catch(() => {})));
 for (const s of Object.values(SP)) if (s.anims) for (const a of Object.values(s.anims)) spImg(a.file ?? s.sheet);
 await Promise.all(Object.values(imgs).map((i) => i.decode().catch(() => {})));
 requestAnimationFrame(tick);
+// ---------------------------------------------------------------------------------------------
+// Set 3: effects, played from manifest.effects with the same frame rules as the sprites.
+// ---------------------------------------------------------------------------------------------
+const FXM = M.effects;
+const reduceFx = () => document.getElementById('s3reduce').checked;
+/** Draws one effect `age` seconds after it started. Returns false once a one-shot has ended. */
+function drawFx(ctx, e, anim, x, y, age, scale = 0.5, alpha = 1) {
+  const a = e.anims[anim];
+  let f;
+  let al = alpha;
+  if (age < 0) return true;
+  if (reduceFx()) {
+    const rm = e.reduceMotion;
+    f = rm.frame;
+    if (rm.holdSec !== null && rm.holdSec !== undefined) {
+      if (age > rm.holdSec + rm.fadeSec) return false;
+      if (age > rm.holdSec) al *= 1 - (age - rm.holdSec) / rm.fadeSec;
+    }
+  } else {
+    f = Math.floor(age * a.fps);
+    if (a.loop) f %= a.frames;
+    else if (f >= a.frames) return false;
+  }
+  const cols = a.cols ?? a.frames;
+  const [fw, fh] = e.frame;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, al);
+  ctx.drawImage(spImg(a.file ?? e.sheet), (f % cols) * fw, (a.row + Math.floor(f / cols)) * fh, fw, fh, x - e.anchor[0] * fw * scale, y - e.anchor[1] * fh * scale, fw * scale, fh * scale);
+  ctx.restore();
+  return true;
+}
+for (const e of Object.values(FXM)) if (e && e.sheet) spImg(e.sheet);
+spImg(FXM.tier_complete.sprout.sheet);
+
+// A. Arena loop.
+const S3_PERIOD = 4.4;
+function drawS3Arena(t) {
+  const c = document.getElementById('s3arena').getContext('2d');
+  c.clearRect(0, 0, 960, 360);
+  c.drawImage(arenaImg, 0, 0, 960, 360);
+  const gy = M.arena.groundY / 2;
+  const px = M.arena.pilgrimX / 2;
+  const fx = M.arena.foeX[1] / 2;
+  const lt = t % S3_PERIOD;
+  const [pa, ps] = lt < 0.2 ? ['idle', lt] : lt < 1.2 ? ['attack', lt - 0.2] : lt < 1.4 ? ['idle', lt] : lt < 2.4 ? ['cleave', lt - 1.4] : lt < 2.6 ? ['idle', lt] : lt < 3.0 ? ['hit', lt - 2.6] : ['idle', lt];
+  const foeA = lt >= 2.35 && lt < 2.9 ? ['attack', lt - 2.35] : ['idle', t];
+  drawSprite(c, 'wrath_fiend', foeA[0], fx, gy, foeA[1]);
+  drawSprite(c, 'pilgrim', pa, px, gy, ps, { overlay: sel('s2weapon') });
+  drawFx(c, FXM.hit_spark, 'strike', fx - 6, gy - 52, lt - 0.45);
+  drawFx(c, FXM.hit_spark, 'ability', fx - 6, gy - 52, lt - 1.75);
+  drawFx(c, FXM.hit_spark, 'hurt', px + 6, gy - 42, lt - 2.62);
+  drawFx(c, FXM.heal_glow, 'heal', px, gy, lt - 3.2);
+}
+
+// B. Cells, one per effect row.
+const nodeOf = (id) => byId.get(id);
+const cellsBox = document.getElementById('s3cells');
+const s3cells = [];
+function addCell(effId, anim, opts = {}) {
+  const e = FXM[effId];
+  const a = e.anims[anim];
+  const d = document.createElement('div');
+  d.className = 'cell';
+  d.innerHTML = `<div style="position:relative;width:128px;height:128px"></div><b>${e.name}${Object.keys(e.anims).length > 1 ? ` · ${anim}` : ''}</b><span>${a.frames} frames · ${a.fps} fps${a.loop ? ' · loop' : ''}</span>`;
+  const box = d.firstChild;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 128;
+  cv.style.cssText = 'position:absolute;inset:0';
+  let nodeG = null;
+  if (opts.node) {
+    const svg = el('svg', { width: 128, height: 128, viewBox: '-64 -64 128 128', style: 'position:absolute;inset:0' });
+    defsFor(svg);
+    nodeG = el('g', {}, svg);
+    drawNode(nodeG, nodeOf(opts.node), { vis: 'full', level: 1, canBuy: false, special: opts.special }, { x: 0, y: 0, labels: false });
+    if (opts.under) box.append(cv, svg);
+    else box.append(svg, cv);
+  } else box.append(cv);
+  cellsBox.append(d);
+  s3cells.push({ e, anim, cv, nodeG, opts, dur: a.frames / a.fps });
+}
+addCell('hit_spark', 'strike');
+addCell('hit_spark', 'ability');
+addCell('hit_spark', 'hurt');
+addCell('heal_glow', 'heal', { pilgrim: true });
+addCell('altar_appear', 'appear', { node: 'altar', appear: true });
+addCell('blessed_fire_aura', 'aura', { node: 'forge', under: true });
+addCell('ingot_pop', 'copper');
+addCell('ingot_pop', 'iron');
+addCell('ingot_pop', 'steel');
+addCell('overheat_puff', 'puff', { node: 'smelter', special: 'working', y: 64 });
+addCell('order_filled', 'filled');
+function drawS3Cells(t) {
+  for (const c of s3cells) {
+    const ctx = c.cv.getContext('2d');
+    ctx.clearRect(0, 0, 128, 128);
+    const period = c.e.anims[c.anim].loop ? 1e9 : c.dur + 0.8;
+    const age = t % period;
+    if (c.opts.pilgrim) drawSprite(ctx, 'pilgrim', 'idle', 64, c.e.anchor[1] * 128, t, { overlay: sel('s2weapon') });
+    if (c.opts.appear && c.nodeG) {
+      // Set-1 recipe: fade in and scale 0.85 -> 1 over 1.2 s (reduce motion: 0.3 s fade).
+      const u = Math.min(1, age / (reduceFx() ? 0.3 : 1.2));
+      c.nodeG.setAttribute('opacity', u.toFixed(3));
+      c.nodeG.setAttribute('transform', `scale(${reduceFx() ? 1 : (0.85 + 0.15 * u).toFixed(3)})`);
+    }
+    drawFx(ctx, c.e, c.anim, 64, c.opts.y ?? c.e.anchor[1] * 128, age);
+  }
+}
+
+// C. Tier complete sequence.
+const TC = FXM.tier_complete;
+drawTree(document.getElementById('s3tree'), 'late');
+const K = 900 / TC.overlay.size;
+const toC = (x, y) => [450 + x * K, 450 + y * K];
+let tierStart = 0;
+document.getElementById('s3play').onclick = () => (tierStart = performance.now() / 1000);
+function drawS3Tier(now) {
+  if (!tierStart) tierStart = now;
+  let t = now - tierStart;
+  if (t > 7.5 && document.getElementById('s3loop').checked) { tierStart = now; t = 0; }
+  const ctx = document.getElementById('s3fx').getContext('2d');
+  ctx.clearRect(0, 0, 900, 900);
+  const lines = document.getElementById('s3lines');
+  const nodes = document.getElementById('s3nodes');
+  if (reduceFx()) {
+    const a = Math.min(1, t / TC.reduceMotion.fadeSec);
+    lines.style.opacity = nodes.style.opacity = a;
+    return;
+  }
+  // Wave from The Vow to the ring.
+  const R = TC.ring.radiusCells * CELL;
+  if (t > 0.4 && t < 1.4) {
+    const u = (t - 0.4) / 1.0;
+    const r = R * (1 - (1 - u) ** 3);
+    ctx.save();
+    ctx.strokeStyle = M.palette.ivory;
+    ctx.globalAlpha = 0.9 * (1 - u * 0.8);
+    ctx.lineWidth = 3;
+    ctx.shadowColor = M.palette.gold;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(450, 450, r * K, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+  lines.style.opacity = Math.max(0, Math.min(1, (t - 1.2) / 1.6)).toFixed(3);
+  const done = t >= 3.2;
+  nodes.style.opacity = done ? 1 : 0;
+  if (!done) {
+    for (const n of TC.ring.nodes) {
+      const age = t - 1.4 - n.delay;
+      if (age < 0) continue;
+      const a = TC.sprout.anims[n.type];
+      const f = Math.min(a.frames - 1, Math.floor(age * a.fps));
+      const [fw, fh] = TC.sprout.frame;
+      const s = TC.sprout.scale * K;
+      const [x, y] = toC(n.x, n.y);
+      ctx.drawImage(spImg(TC.sprout.sheet), f * fw, a.row * fh, fw, fh, x - fw * s * 0.5, y - fh * s * 0.5, fw * s, fh * s);
+    }
+  }
+}
+await Promise.all(Object.values(imgs).map((i) => i.decode().catch(() => {})));
+// `?s3t=1.9` freezes the set-3 demos at that time (for screenshots).
+const S3T = params.has('s3t') ? +params.get('s3t') : null;
+(function s3tick(ms) {
+  const t = S3T ?? ms / 1000;
+  drawS3Arena(t);
+  drawS3Cells(t);
+  if (S3T !== null) tierStart = 1e-9;
+  drawS3Tier(t);
+  requestAnimationFrame(s3tick);
+})(performance.now());
 document.body.dataset.ready = '1';
 </script>
 </body>

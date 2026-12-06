@@ -792,5 +792,598 @@
       "badgeSize": 40,
       "note": "Slots are file px (2x): [cx, cy, r] for circles, [x0, y0, x1, y1] for boxes. The countdown arc is drawn by the game over the ring slot (see README)."
     }
+  },
+  "effects": {
+    "note": "Set 3 (ZWO-28). PNG sheets with transparency, 256 px frames drawn at 2x (128 on screen at scale 0.5): in the Altar fight use the arena layout scale, as for the sprites. Same layout as `sprites`: frames left to right, `row` = first row of an animation, `cols` wraps; frame f of anim a: x = (f % cols) * fw, y = (a.row + floor(f / cols)) * fh. `anchor` = the point placed on the target, as a fraction of the frame. One-shots end transparent: remove them after the last frame. Normal alpha blending (no additive blend needed). `reduceMotion`: what to show instead when Reduce motion is on (a static frame held `holdSec`, then faded over `fadeSec`).",
+    "hit_spark": {
+      "name": "Hit spark",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_hit_spark.png",
+      "sheetSize": [
+        2048,
+        768
+      ],
+      "anims": {
+        "strike": {
+          "row": 0,
+          "frames": 8,
+          "fps": 20,
+          "loop": false
+        },
+        "ability": {
+          "row": 1,
+          "frames": 8,
+          "fps": 20,
+          "loop": false
+        },
+        "hurt": {
+          "row": 2,
+          "frames": 8,
+          "fps": 20,
+          "loop": false
+        }
+      },
+      "where": "Altar fight view, over the target. `strike` on a foe hit by the Pilgrim (event strike), `ability` on a foe hit by Cleave (event ability), `hurt` on the Pilgrim (events enemyHit / enemyAbility). Centre it on the target's body: x = target x, y = halfway between its feet and headY().",
+      "layer": "over the sprites",
+      "reduceMotion": {
+        "frame": 1,
+        "holdSec": 0.12,
+        "fadeSec": 0.1,
+        "note": "One static frame, then a short fade. Or skip it: the damage number already shows the hit."
+      }
+    },
+    "heal_glow": {
+      "name": "Heal glow",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.852
+      ],
+      "sheet": "fx/fx_heal_glow.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "heal": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Altar fight view, on the Pilgrim's feet (his sprite anchor) for events heal and waveHeal. Uses the heal green of the \"+N\" numbers.",
+      "layer": "over the Pilgrim",
+      "reduceMotion": {
+        "frame": 4,
+        "holdSec": 0.3,
+        "fadeSec": 0.3
+      }
+    },
+    "altar_appear": {
+      "name": "The Altar appearing",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_altar_appear.png",
+      "sheetSize": [
+        1536,
+        512
+      ],
+      "anims": {
+        "appear": {
+          "row": 0,
+          "frames": 12,
+          "fps": 10,
+          "loop": false,
+          "cols": 6,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on the Altar node, at world scale 0.5 (like the node layers). Play it once when the Altar becomes visible, together with the set-1 recipe (body and _ready fade in and scale 0.85 to 1 over 1.2 s, glow ramps up, _rays fade in last). The flash (frame 5) is where the node should reach full alpha. Ends transparent.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 7,
+        "holdSec": 0,
+        "fadeSec": 0.4,
+        "note": "Fade the node in over 0.3 s and fade this frame out over 0.4 s; no gathering motes."
+      }
+    },
+    "blessed_fire_aura": {
+      "name": "Blessed Fire aura on the Forge",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_blessed_fire_aura.png",
+      "sheetSize": [
+        2048,
+        256
+      ],
+      "anims": {
+        "aura": {
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      },
+      "where": "Tree view, centred on the Forge node (key hexagon), at world scale 0.5, while Blessed Fire is active. Fade it in and out over 0.3 s. It may also sit behind the Forge window title icon at scale 0.25.",
+      "layer": "UNDER the node body (all of it lies outside the hexagon)",
+      "reduceMotion": {
+        "frame": 0,
+        "holdSec": null,
+        "fadeSec": 0.3,
+        "note": "Show frame 0 as a static aura for as long as Blessed Fire is active."
+      }
+    },
+    "ingot_pop": {
+      "name": "Ingot pop",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.66
+      ],
+      "sheet": "fx/fx_ingot_pop.png",
+      "sheetSize": [
+        2048,
+        768
+      ],
+      "anims": {
+        "copper": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "iron": {
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        "steel": {
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      },
+      "where": "When an ingot or item finishes: Forge window next to the stock readout (scale 0.5), or over the smelter / crucible / anvil node on the tree (world scale 0.35 so it stays near the 40 px node). Row = the metal of what finished (for equipment use the item's `metal`). Ends transparent. Rate limit: at most one per node per 0.5 s.",
+      "layer": "over everything in its window / over the node",
+      "reduceMotion": {
+        "frame": 3,
+        "holdSec": 0.3,
+        "fadeSec": 0.3
+      }
+    },
+    "overheat_puff": {
+      "name": "Overheat puff of smoke",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.703
+      ],
+      "sheet": "fx/fx_overheat_puff.png",
+      "sheetSize": [
+        2048,
+        256
+      ],
+      "anims": {
+        "puff": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      },
+      "where": "On the smelter node (world scale 0.5, anchor on the node centre) and / or at the right end of the Heat bar (scale 0.35) when Heat enters overheat; replay every 1.5 s while it stays overheated.",
+      "layer": "over the node",
+      "reduceMotion": {
+        "frame": 2,
+        "holdSec": 0.4,
+        "fadeSec": 0.4,
+        "note": "Once on entering overheat, not repeated."
+      }
+    },
+    "order_filled": {
+      "name": "Merchant order filled",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_order_filled.png",
+      "sheetSize": [
+        1536,
+        512
+      ],
+      "anims": {
+        "filled": {
+          "row": 0,
+          "frames": 12,
+          "fps": 12,
+          "loop": false,
+          "cols": 6,
+          "rows": 2
+        }
+      },
+      "where": "Over the order card when Fill succeeds (scale 0.5, centred on the card's ingot well or Fill button), and optionally over the Trade Post node. No sound in Tier 1: the bell's ring is drawn as arcs.",
+      "layer": "over the card",
+      "reduceMotion": {
+        "frame": 3,
+        "holdSec": 0.4,
+        "fadeSec": 0.4
+      }
+    },
+    "tier_complete": {
+      "name": "Tier complete: a new ring of dim nodes grows around the tree",
+      "when": "After the victory, not during the fight. The pop-up opens 0.8 s after the last blow (ZWO-29 X1); when the player closes it (Continue), close the Altar window, ease the camera out to show the whole tree and play the sequence (about 3.2 s). A won save loaded later shows the static overlay only.",
+      "overlay": {
+        "svg": "fx/fx_tier_ring.svg",
+        "lines": "fx/fx_tier_ring_lines.svg",
+        "nodes": "fx/fx_tier_ring_nodes.svg",
+        "png": "fx/fx_tier_ring.png",
+        "size": 3072,
+        "pngSize": 2048,
+        "pngWorldScale": 1.5,
+        "origin": "centre of the file = The Vow (0, 0); 1 SVG px = 1 world px (PNG: 1 px = 1.5 world px)",
+        "load": "Like bg_geometry.svg: plain fills and strokes, no transforms, so Assets.load({ src, data: { parseAsGraphicsContext: true } }) -> new Graphics(ctx), centred on (0, 0).",
+        "layer": "over the background geometry, under the Tier 1 lines and nodes"
+      },
+      "ring": {
+        "radiusCells": 14,
+        "nodes": [
+          {
+            "type": "key",
+            "x": 0,
+            "y": -1344,
+            "angle": 0,
+            "delay": 0.15
+          },
+          {
+            "type": "bonus",
+            "x": 347.85,
+            "y": -1298.2,
+            "angle": 15,
+            "delay": 0.37
+          },
+          {
+            "type": "station",
+            "x": 672,
+            "y": -1163.94,
+            "angle": 30,
+            "delay": 0.59
+          },
+          {
+            "type": "ritual",
+            "x": 950.35,
+            "y": -950.35,
+            "angle": 45,
+            "delay": 0.81
+          },
+          {
+            "type": "unlock",
+            "x": 1163.94,
+            "y": -672,
+            "angle": 60,
+            "delay": 0.59
+          },
+          {
+            "type": "random",
+            "x": 1298.2,
+            "y": -347.85,
+            "angle": 75,
+            "delay": 0.37
+          },
+          {
+            "type": "key",
+            "x": 1344,
+            "y": 0,
+            "angle": 90,
+            "delay": 0.15
+          },
+          {
+            "type": "random",
+            "x": 1298.2,
+            "y": 347.85,
+            "angle": 105,
+            "delay": 0.37
+          },
+          {
+            "type": "ability",
+            "x": 1163.94,
+            "y": 672,
+            "angle": 120,
+            "delay": 0.59
+          },
+          {
+            "type": "ritual",
+            "x": 950.35,
+            "y": 950.35,
+            "angle": 135,
+            "delay": 0.81
+          },
+          {
+            "type": "display",
+            "x": 672,
+            "y": 1163.94,
+            "angle": 150,
+            "delay": 0.59
+          },
+          {
+            "type": "bonus",
+            "x": 347.85,
+            "y": 1298.2,
+            "angle": 165,
+            "delay": 0.37
+          },
+          {
+            "type": "key",
+            "x": 0,
+            "y": 1344,
+            "angle": 180,
+            "delay": 0.15
+          },
+          {
+            "type": "bonus",
+            "x": -347.85,
+            "y": 1298.2,
+            "angle": 195,
+            "delay": 0.37
+          },
+          {
+            "type": "unlock",
+            "x": -672,
+            "y": 1163.94,
+            "angle": 210,
+            "delay": 0.59
+          },
+          {
+            "type": "ritual",
+            "x": -950.35,
+            "y": 950.35,
+            "angle": 225,
+            "delay": 0.81
+          },
+          {
+            "type": "station",
+            "x": -1163.94,
+            "y": 672,
+            "angle": 240,
+            "delay": 0.59
+          },
+          {
+            "type": "random",
+            "x": -1298.2,
+            "y": 347.85,
+            "angle": 255,
+            "delay": 0.37
+          },
+          {
+            "type": "key",
+            "x": -1344,
+            "y": 0,
+            "angle": 270,
+            "delay": 0.15
+          },
+          {
+            "type": "random",
+            "x": -1298.2,
+            "y": -347.85,
+            "angle": 285,
+            "delay": 0.37
+          },
+          {
+            "type": "display",
+            "x": -1163.94,
+            "y": -672,
+            "angle": 300,
+            "delay": 0.59
+          },
+          {
+            "type": "ritual",
+            "x": -950.35,
+            "y": -950.35,
+            "angle": 315,
+            "delay": 0.81
+          },
+          {
+            "type": "ability",
+            "x": -672,
+            "y": -1163.94,
+            "angle": 330,
+            "delay": 0.59
+          },
+          {
+            "type": "bonus",
+            "x": -347.85,
+            "y": -1298.2,
+            "angle": 345,
+            "delay": 0.37
+          }
+        ],
+        "roots": [
+          {
+            "from": [
+              0,
+              -672
+            ],
+            "to": [
+              0,
+              -1344
+            ]
+          },
+          {
+            "from": [
+              1056,
+              0
+            ],
+            "to": [
+              1344,
+              0
+            ]
+          },
+          {
+            "from": [
+              0,
+              576
+            ],
+            "to": [
+              0,
+              1344
+            ]
+          },
+          {
+            "from": [
+              -864,
+              0
+            ],
+            "to": [
+              -1344,
+              0
+            ]
+          }
+        ],
+        "note": "World px. `type` picks the sprout row; `delay` (s, after the wave reaches the ring) makes the ring grow from the four keys both ways round. Roots link the four Tier 1 ritual stones to the four new keys."
+      },
+      "sprout": {
+        "name": "Node sprout",
+        "frame": [
+          256,
+          256
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "sheet": "fx/fx_tier_sprout.png",
+        "sheetSize": [
+          2048,
+          2048
+        ],
+        "anims": {
+          "key": {
+            "row": 0,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "bonus": {
+            "row": 1,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "random": {
+            "row": 2,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "unlock": {
+            "row": 3,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "station": {
+            "row": 4,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "ability": {
+            "row": 5,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "display": {
+            "row": 6,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          },
+          "ritual": {
+            "row": 7,
+            "frames": 8,
+            "fps": 12,
+            "loop": false
+          }
+        },
+        "scale": 0.5,
+        "note": "One row per node type. Draw at world scale 0.5 on each ring node. The last frame is exactly the overlay's dim node, so hold it, then swap all sprouts for the static `nodes` layer when the sequence ends."
+      },
+      "timeline": [
+        {
+          "at": 0,
+          "sec": 0.6,
+          "what": "Camera eases out to fit the tree and the ring (zoom about 0.3, centre on The Vow)."
+        },
+        {
+          "at": 0.4,
+          "sec": 1,
+          "what": "Wave: a ring of light from The Vow to the ring radius (1344 world px). Draw with Graphics: circle stroke ivory #FFF3C4, width 3 / zoom, alpha 0.9 -> 0, radius eased out. The four Tier 1 ritual stones flash their glow as it passes."
+        },
+        {
+          "at": 1.2,
+          "sec": 0.6,
+          "what": "Roots: the four root lines draw from the stones out to the new keys (reveal the `lines` layer with a growing circular mask, or ramp its alpha 0 -> 1 over 1.6 s)."
+        },
+        {
+          "at": 1.4,
+          "sec": 1.4,
+          "what": "Sprouts: each ring node plays its `sprout` row at 1.4 s + its `delay` (0.15 to 0.81 s)."
+        },
+        {
+          "at": 3.2,
+          "sec": 0.3,
+          "what": "Swap the sprouts for the static `nodes` layer. The camera stays; the player takes over."
+        }
+      ],
+      "crest": {
+        "svg": "ui/ui_tier_complete_crest.svg",
+        "size": [
+          240,
+          80
+        ],
+        "note": "Optional header for the \"Tier 1 complete\" pop-up, above the title (file 480 x 160, show at 240 x 80)."
+      },
+      "reduceMotion": {
+        "fadeSec": 0.6,
+        "note": "No camera move, wave or sprouts: when the pop-up closes, fade in the static `svg` overlay over 0.6 s."
+      }
+    }
   }
 }
