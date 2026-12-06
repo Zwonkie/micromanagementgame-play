@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="2" y="2" width="60" height="60" rx="11" fill="rgb(28,24,48)" fill-opacity="0.92"/>
+<rect x="2" y="2" width="60" height="60" rx="11" fill="none" stroke="#E8C46A" stroke-opacity="0.95" stroke-width="2.6"/>
+<path d="M7 5L9 7L7 9L5 7Z" fill="#E8C46A" fill-opacity=".85"/>
+<path d="M57 5L59 7L57 9L55 7Z" fill="#E8C46A" fill-opacity=".85"/>
+<path d="M7 55L9 57L7 59L5 57Z" fill="#E8C46A" fill-opacity=".85"/>
+<path d="M57 55L59 57L57 59L55 57Z" fill="#E8C46A" fill-opacity=".85"/>
+</svg>

@@ -1,0 +1,38 @@
+/* Help bar parts, Tier 3 set 6 (ZWO-97). Use with ../../tier1/ui/tier1-ui.css (.mmg-ico).
+   Paths are relative to this file (art/tier3/ui/helpbar/). */
+
+/* 6.1 Sector jump buttons: 32 x 32, 9-slice frame (8 px corners), a 20 px mark tinted by sector.
+   <button class="mmg-jump mmg-jump--east" aria-label="Jump to the East">
+     <i class="mmg-ico mmg-jump__mark" style="--ico: url(/art/tier3/ui/helpbar/ui_jump_east.svg)"></i>
+   </button>
+   Add .mmg-jump--current to the sector the view is centred on (aria-current="true"). */
+.mmg-jump { box-sizing: border-box; width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; background: none; cursor: pointer;
+  border: 1px solid transparent; border-image: url(ui_jump_frame.svg) 16 fill / 8px stretch; color: var(--mmg-jump, #E8D9A8); }
+.mmg-jump:hover, .mmg-jump:focus-visible { border-image-source: url(ui_jump_frame_hover.svg); }
+.mmg-jump--current, .mmg-jump--current:hover { border-image-source: url(ui_jump_frame_current.svg); }
+.mmg-jump__mark { width: 20px; height: 20px; vertical-align: 0; }
+.mmg-jump--hub { --mmg-jump: #E8D9A8; }
+.mmg-jump--east { --mmg-jump: #F0A040; }
+.mmg-jump--north { --mmg-jump: #8FB8E8; }
+.mmg-jump--south { --mmg-jump: #6FE3D2; }
+.mmg-jump--west { --mmg-jump: #B48CF0; }
+
+/* 6.2 Alert Pill: 32 px tall, 9-slice (16 px ends). Hidden when there are no alerts.
+   <button class="mmg-alert-pill [mmg-alert-pill--urgent]">
+     <i class="mmg-ico mmg-alert-pill__mark" style="--ico: url(/art/tier3/ui/helpbar/ui_alert_mark.svg)"></i>
+     (optional: up to three 20 px alert marks, e.g. the Tier 2 far badges, as <img>)
+     <span class="mmg-alert-count">3</span>
+   </button>
+   Urgent: swap the mark to ui_alert_mark_urgent.svg; the pill pulses (not with Reduce motion). */
+.mmg-alert-pill { box-sizing: border-box; height: 32px; min-width: 48px; padding: 0 10px 0 8px; display: inline-flex; align-items: center; gap: 6px; background: none; cursor: pointer;
+  border: 1px solid transparent; border-image: url(ui_alert_pill.svg) 32 fill / 16px stretch; color: var(--mmg-ivory, #FFF3C4); font: 600 12px/1 Inter, system-ui, sans-serif; }
+.mmg-alert-pill[hidden] { display: none; }
+.mmg-alert-pill__mark { width: 20px; height: 20px; vertical-align: 0; }
+.mmg-alert-pill > img { width: 20px; height: 20px; display: block; }
+.mmg-alert-pill--urgent { border-image-source: url(ui_alert_pill_urgent.svg); color: var(--mmg-gold, #E8C46A); animation: mmg-alert-pulse 1.4s ease-in-out infinite; }
+@keyframes mmg-alert-pulse { 50% { filter: brightness(1.25) drop-shadow(0 0 4px rgba(232, 196, 106, 0.55)); } }
+.mmg-alert-count { box-sizing: border-box; min-width: 16px; height: 16px; padding: 0 3px; display: inline-grid; place-items: center;
+  border: 1px solid transparent; border-image: url(ui_alert_count.svg) 16 fill / 8px stretch; color: #1C1830; font: 700 10px/1 Inter, system-ui, sans-serif; }
+.mmg-alert-pill--urgent .mmg-alert-count { border-image-source: url(ui_alert_count_urgent.svg); color: #FFF3C4; }
+@media (prefers-reduced-motion: reduce) { .mmg-alert-pill--urgent { animation: none; } }
+.mmg-reduce-motion .mmg-alert-pill--urgent { animation: none; }

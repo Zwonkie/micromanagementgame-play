@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<clipPath id="cdHz"><rect x="0" y="0" width="48" height="33"/></clipPath><g clip-path="url(#cdHz)"><path d="M21.60 23.26 L21.68 19.18 L26.32 19.18 L26.40 23.26 L29.89 24.71 L32.84 21.88 L36.12 25.16 L33.29 28.11 L34.74 31.60 L38.82 31.68 L38.82 36.32 L34.74 36.40 L33.29 39.89 L36.12 42.84 L32.84 46.12 L29.89 43.29 L26.40 44.74 L26.32 48.82 L21.68 48.82 L21.60 44.74 L18.11 43.29 L15.16 46.12 L11.88 42.84 L14.71 39.89 L13.26 36.40 L9.18 36.32 L9.18 31.68 L13.26 31.60 L14.71 28.11 L11.88 25.16 L15.16 21.88 L18.11 24.71Z"/><circle cx="24" cy="34" r="4.5"/></g><path stroke-width="2.6" d="M6.47 25.45L2.88 23.7"/><path stroke-width="2.6" d="M13.67 17.46L12.08 14.92"/><path stroke-width="2.6" d="M24 14.5L24 10.5"/><path stroke-width="2.6" d="M34.33 17.46L35.92 14.92"/><path stroke-width="2.6" d="M41.53 25.45L45.12 23.7"/><path d="M3 34H45"/><path d="M11 40H37" stroke-width="2.6"/><path d="M18 45H30" stroke-width="2.4"/>
+</g>
+</svg>

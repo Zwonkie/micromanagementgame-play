@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16">
+<defs><linearGradient id="halo" x1="0" y1="0" x2="0" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="0" width="64" height="16" fill="url(#halo)"/>
+<rect x="0" y="5.5" width="64" height="5" fill="#fff" fill-opacity=".5"/>
+<rect x="0" y="6.75" width="64" height="2.5" fill="#fff"/>
+<path d="M32 0.5L32.99 5.6L37.3 2.7L34.4 7.01L39.5 8L34.4 8.99L37.3 13.3L32.99 10.4L32 15.5L31.01 10.4L26.7 13.3L29.6 8.99L24.5 8L29.6 7.01L26.7 2.7L31.01 5.6Z" fill="#fff"/>
+</svg>

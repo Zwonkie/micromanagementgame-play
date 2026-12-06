@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "style": "Celestial ritual, grown into \"the sky turns\" (art brief rev 4, tier3-art-needs)",
+  "base": "Paths are relative to this folder (art/tier3/). Fonts, background, Tier 1-2 nodes and icons, scale and layer rules: ../tier1/manifest.json and ../tier2/manifest.json.",
+  "scale": "As Tiers 1-2: drawn at 2x, show at 0.5 scale for 100% zoom, anchor every node layer and icon at its centre.",
+  "sets": [
+    "Set 5 (ZWO-92): the Eclipse slice (build step 1): node types eclipse, constellation (+ level pips), threshold; the remembered overlay; six icons; Starlight small icons and item; effects eclipse_sweep and relight_pop; the Threshold line.",
+    "Set 6 (ZWO-97): readability, Thresholds and the East (build steps 2-3): sector jump buttons and the Alert Pill (help bar), eight Oath icons, the Tier 2 stone awakened overlay, the threshold_open effect, five East Constellation icons. (6.7, the redrawn Tier 3 ring, comes with a later set.)"
+  ],
+  "palette": {
+    "starlight": "#F4B8D8",
+    "eclipseDark": "#07060C"
+  },
+  "paletteNote": "Starlight is a pale dawn rose, away from Starsilver (lilac-white), gold, pilgrim red and Bond violet; its shape mark is the eight-point star (Tiers 1-2 stars have four points), so it reads apart in greyscale too. Every Constellation takes the Starlight tint whatever its sector; Thresholds take their sector tint (Tier 2 sector tints).",
+  "stateTint": {
+    "dim": "#6B5E8A",
+    "disabled": "hub tint (the layer is already faded and dashed)",
+    "maxedRing": "none (gold is baked in)"
+  },
+  "branchTint": {
+    "eclipse": "#E8D9A8",
+    "constellation": "#F4B8D8",
+    "threshold": "the sector tint (East ember, North blue, South teal, West as in Tier 2)"
+  },
+  "nodeTypes": {
+    "eclipse": {
+      "family": "eclipse",
+      "canvas": 176,
+      "body": 120,
+      "iconSize": 56,
+      "iconOffsetY": 0,
+      "base": "nodes/node_eclipse_base.svg",
+      "glow": "nodes/node_eclipse_glow.svg",
+      "states": {
+        "dim": "nodes/node_eclipse_dim.svg",
+        "canbuy": "nodes/node_eclipse_canbuy.svg",
+        "disabled": "nodes/node_eclipse_disabled.svg"
+      },
+      "corona": "nodes/node_eclipse_corona.svg"
+    },
+    "constellation": {
+      "family": "star8",
+      "canvas": 120,
+      "body": 72,
+      "iconSize": 30,
+      "iconOffsetY": 0,
+      "base": "nodes/node_constellation_base.svg",
+      "glow": "nodes/node_constellation_glow.svg",
+      "states": {
+        "dim": "nodes/node_constellation_dim.svg",
+        "locked": "nodes/node_constellation_locked.svg",
+        "canbuy": "nodes/node_constellation_canbuy.svg",
+        "owned": "nodes/node_constellation_owned.svg",
+        "maxed": "nodes/node_constellation_maxed.svg"
+      }
+    },
+    "threshold": {
+      "family": "hexagon",
+      "canvas": 144,
+      "body": 84,
+      "iconSize": 42,
+      "iconOffsetY": 0,
+      "base": "nodes/node_threshold_base.svg",
+      "glow": "nodes/node_threshold_glow.svg",
+      "states": {
+        "dim": "nodes/node_threshold_dim.svg",
+        "locked": "nodes/node_threshold_locked.svg",
+        "canbuy": "nodes/node_threshold_canbuy.svg",
+        "owned": "nodes/node_threshold_owned.svg"
+      }
+    }
+  },
+  "nodeNotes": {
+    "eclipse": "Hub, beside the Altar. States: `dim`, `canbuy` (ready: +5 Starlight or more), `disabled` (under +5: dashed rim). In `canbuy` add `corona` between glow and state (tint hub pale gold, alpha 0.6-1 with the glow pulse) and turn it slowly (one turn in about 60 s). The face never fills with light; the icon sits on the dark disc.",
+    "constellation": "Third Ring, every Starlight node. Tint = Starlight. Over the state layer put `overlays.constellationLevel` file N for level N (1-5, none at level 0); at the last level show `maxed` (gold ring) too. Filled pips = levels bought, open = still to buy.",
+    "threshold": "One per sector, past each Tier 2 stone; one shape for all four, tinted by sector. Same states as the Tier 2 Gateway."
+  },
+  "overlays": {
+    "constellationLevel": {
+      "note": "Five eight-point pips under the bottom point of a `constellation` (canvas 120), tint = Starlight. File N shows N filled pips of 5.",
+      "files": {
+        "1": "nodes/node_constellation_lvl1.svg",
+        "2": "nodes/node_constellation_lvl2.svg",
+        "3": "nodes/node_constellation_lvl3.svg",
+        "4": "nodes/node_constellation_lvl4.svg",
+        "5": "nodes/node_constellation_lvl5.svg"
+      },
+      "canvas": 120
+    },
+    "remembered": {
+      "note": "Over the `dim` layer of any node that was owned last run (reset by an Eclipse) until it is bought again; under the icon. Pick the file by the node type's canvas size (Tier 1: 96 bonus/random/unlock/ability, 120 display/utility/station, 144 key/ritual; Tier 2: 120 gateway/familiar, 176 ritual2; Tier 3: 120 constellation, 144 threshold). A faint dotted ring just outside the body with four tiny eight-point stars; alpha <= 0.5 is baked in, tint = the node's branch (or ivory). Drop it when the node is bought; play `effects.relight_pop` then.",
+      "files": {
+        "96": "nodes/node_remembered_96.svg",
+        "120": "nodes/node_remembered_120.svg",
+        "144": "nodes/node_remembered_144.svg",
+        "176": "nodes/node_remembered_176.svg"
+      },
+      "radius": {
+        "96": 40,
+        "120": 52,
+        "144": 59,
+        "176": 74
+      }
+    },
+    "ritual2Awakened": {
+      "file": "nodes/node_ritual2_awakened.svg",
+      "canvas": 176,
+      "note": "Set 6. On a lit Tier 2 stone (`ritual2`, art/tier2) whose Threshold is bought: over the `lit` state layer, under the icon; tint = the stone's sector tint (or ivory), alpha 0.9; let its alpha follow the glow pulse. As Tier 1's awakened overlay (art/tier2/nodes/node_ritual_awakened.svg), scaled to the Tier 2 stone, with the Tier 3 eight-point star on the face."
+    }
+  },
+  "icons": {
+    "eclipse": "icons/icon_eclipse.svg",
+    "long_night": "icons/icon_long_night.svg",
+    "threshold_east": "icons/icon_threshold.svg",
+    "threshold_north": "icons/icon_threshold.svg",
+    "threshold_south": "icons/icon_threshold.svg",
+    "threshold_west": "icons/icon_threshold.svg",
+    "corona": "icons/icon_corona.svg",
+    "ember_memory": "icons/icon_ember_memory.svg",
+    "kept_hearths": "icons/icon_kept_hearths.svg",
+    "bright_ledger": "icons/icon_bright_ledger.svg",
+    "exponential_furnace": "icons/icon_exponential_furnace.svg",
+    "crucible_memory": "icons/icon_crucible_memory.svg",
+    "dawn_purse": "icons/icon_dawn_purse.svg",
+    "royal_assay": "icons/icon_royal_assay.svg"
+  },
+  "iconsNote": "Keys are the design's working node ids (no data/tier3 yet); the engineer matches by name. The four Thresholds share one icon, tinted by sector. `corona`, `ember_memory`, `kept_hearths`, `long_night` also serve their windows and Astrolabe widgets. Set 6: the five East Constellation icons take the Starlight tint on their nodes (every Constellation does); Crucible Memory shares the echo outline with Ember Memory (the memory kit mark).",
+  "smallIcons": {
+    "note": "As Tiers 1-2: 16 and 24 are on-screen px (files at 2x, viewBox 24); white, tint with .mmg-ico (ui/tier3-ui.css adds .mmg-ico--starlight) or sprite.tint.",
+    "sizes": [
+      16,
+      24
+    ],
+    "starlight": {
+      "16": "icons/ui/icon_starlight_16.svg",
+      "24": "icons/ui/icon_starlight_24.svg",
+      "name": "Starlight",
+      "group": "resources",
+      "tint": "#F4B8D8",
+      "use": "Wallet, Starlight prices (Constellations), the Eclipse window (\"+N Starlight\"), away report."
+    }
+  },
+  "items": {
+    "starlight": {
+      "svg": "items/item_starlight.svg",
+      "png": "items/item_starlight.png",
+      "size": 96,
+      "screen": 48,
+      "note": "Coloured (not tinted). Eclipse window reward, away report."
+    }
+  },
+  "lines": {
+    "threshold": {
+      "file": "lines/line_threshold.png",
+      "svg": "lines/line_threshold.svg",
+      "tint": "sector tint of the Threshold",
+      "alpha": 0.95,
+      "tilePx": [
+        64,
+        16
+      ],
+      "note": "From each Tier 2 stone to its Threshold (East only in build step 1). TilingSprite at scale 0.5 like the Tier 1-2 strips; grow it from the stone over about 0.8 s when the Threshold opens. An eight-point star bead every 32 screen px, so it reads apart from line_gateway (four-point bead) and line_altar_wake (lozenge bead)."
+    }
+  },
+  "effects": {
+    "eclipse_sweep": {
+      "name": "Eclipse sweep",
+      "frame": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_eclipse_sweep.png",
+      "sheetSize": [
+        2048,
+        2048
+      ],
+      "anims": {
+        "sweep": {
+          "row": 0,
+          "frames": 14,
+          "fps": 12,
+          "loop": false,
+          "cols": 4,
+          "rows": 4
+        }
+      },
+      "where": "Screen space (not world), when the player confirms an Eclipse. Centre it on the Altar's screen position and scale it so the cell covers the view: scale = max(viewW, viewH) / 360 (the shadow ring leaves the cell at radius ~390 file px). 14 frames at 12 fps (~1.2 s). A bright sun and corona, a dark disc slides across from the left (frames 0-6), totality with a diamond flash on the last sliver (5-8), then a wave of shadow with a dawn-rose edge runs outward (6-13) and all fades out. Dim the tree in code from frame 6 as the wave passes (the art does not darken the tree). Ends transparent.",
+      "layer": "over the tree and the node layers, under windows",
+      "reduceMotion": {
+        "file": "fx/fx_eclipse_sweep_still.png",
+        "frame": 7,
+        "holdSec": 0.4,
+        "fadeSec": 0.5,
+        "note": "Show the still (totality, = frame 7) for 0.4 s, fade it over 0.5 s, and dim the tree without a wave."
+      }
+    },
+    "relight_pop": {
+      "name": "Relight pop (a reset node bought again)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_relight_pop.png",
+      "sheetSize": [
+        2048,
+        256
+      ],
+      "anims": {
+        "pop": {
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": false
+        }
+      },
+      "where": "Tree view, centred on a node that had `remembered` when it is bought again in a run, at world scale 0.5. A small ivory ring runs out to just past a 144 canvas, an eight-point glint, five motes. Quieter than Tier 2 `gateway_open` on purpose: build orders fire it many times a minute. Cap it at about 6 at once and skip it off screen or below far zoom. Ends transparent.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "frame": 1,
+        "holdSec": 0.1,
+        "fadeSec": 0.2
+      }
+    },
+    "threshold_open": {
+      "name": "Threshold opening",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_threshold_open.png",
+      "sheetSize": [
+        1280,
+        1024
+      ],
+      "anims": {
+        "flare": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        },
+        "roll": {
+          "row": 2,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on a Threshold when it is bought, at world scale 0.5. Play both rows together (10 frames at 12 fps, ~0.8 s). `flare`: the double arch traces in light from its feet to the keystone, flares, the eclipse keystone flashes with an eight-point glint and the hexagon fills with light; keep it upright (as the node). `roll`: a ring of light with a fainter twin rolls outward, drawn moving up; rotate this sprite so up points along the sector, away from the hub (rotation = the angle from the hub to the Threshold, + 90 deg in Pixi terms). White and ivory only: tint both rows with the sector tint, or leave them ivory. Start growing `lines.threshold` from the Tier 2 stone on frame 3, and fade in `overlays.ritual2Awakened` on that stone from frame 4. Ends transparent.",
+      "layer": "over the node layers",
+      "reduceMotion": {
+        "anim": "flare",
+        "frame": 4,
+        "holdSec": 0.2,
+        "fadeSec": 0.3,
+        "note": "Show flare frame 4 only; skip the roll."
+      }
+    }
+  },
+  "ui": {
+    "css": "ui/tier3-ui.css"
+  },
+  "oaths": {
+    "note": "Set 6. Tier 3 Oaths (tier3-design §11), two per Tier 2 stone, shown in the Oath picker on the Tier 2 stones and on an awakened stone, like the Tier 2 Oath icons (art/tier2 manifest `oaths`). 48 grid, white; tint with the stone's sector tint (East ember, North blue, South teal, West violet) or ivory in the picker.",
+    "bright_run": {
+      "stone": "stone_starfall",
+      "sector": "east",
+      "name": "Bright Run",
+      "icon": "oath_bright_run",
+      "file": "icons/icon_oath_bright_run.svg"
+    },
+    "long_burn": {
+      "stone": "stone_starfall",
+      "sector": "east",
+      "name": "Long Burn",
+      "icon": "oath_long_burn",
+      "file": "icons/icon_oath_long_burn.svg"
+    },
+    "clockwork_dawn": {
+      "stone": "stone_orrery",
+      "sector": "north",
+      "name": "Clockwork Dawn",
+      "icon": "oath_clockwork_dawn",
+      "file": "icons/icon_oath_clockwork_dawn.svg"
+    },
+    "deep_ledger": {
+      "stone": "stone_orrery",
+      "sector": "north",
+      "name": "Deep Ledger",
+      "icon": "oath_deep_ledger",
+      "file": "icons/icon_oath_deep_ledger.svg"
+    },
+    "resonant_hands": {
+      "stone": "stone_ink",
+      "sector": "south",
+      "name": "Resonant Hands",
+      "icon": "oath_resonant_hands",
+      "file": "icons/icon_oath_resonant_hands.svg"
+    },
+    "pendulum": {
+      "stone": "stone_ink",
+      "sector": "south",
+      "name": "Pendulum",
+      "icon": "oath_pendulum",
+      "file": "icons/icon_oath_pendulum.svg"
+    },
+    "steady_delver": {
+      "stone": "stone_bond",
+      "sector": "west",
+      "name": "Steady Delver",
+      "icon": "oath_steady_delver",
+      "file": "icons/icon_oath_steady_delver.svg"
+    },
+    "daredevil": {
+      "stone": "stone_bond",
+      "sector": "west",
+      "name": "Daredevil",
+      "icon": "oath_daredevil",
+      "file": "icons/icon_oath_daredevil.svg"
+    }
+  },
+  "helpbar": {
+    "note": "Set 6 (6.1, 6.2): help bar parts. SVG only. `css` (ui/helpbar/helpbar.css) has ready classes .mmg-jump and .mmg-alert-pill (with usage comments); it needs .mmg-ico from ../tier1/ui/tier1-ui.css for the marks.",
+    "css": "ui/helpbar/helpbar.css",
+    "jump": {
+      "note": "Five 32 x 32 buttons: hub, east, north, south, west. 9-slice frame (file 64, slice 16 file px, border 8 css px, centre filled); the 20 px mark (white, file 40, viewBox 24) centred on it, tinted by `tint`. `current` = the sector the view is centred on: a double border with gold corner studs (reads apart from hover by shape). Marks are the Tier 2 stone marks redrawn for 20 px; hub = the Altar.",
+      "size": 64,
+      "slice": 16,
+      "borderPx": 8,
+      "buttonPx": 32,
+      "markPx": 20,
+      "frame": {
+        "normal": "ui/helpbar/ui_jump_frame.svg",
+        "hover": "ui/helpbar/ui_jump_frame_hover.svg",
+        "current": "ui/helpbar/ui_jump_frame_current.svg"
+      },
+      "marks": {
+        "hub": "ui/helpbar/ui_jump_hub.svg",
+        "east": "ui/helpbar/ui_jump_east.svg",
+        "north": "ui/helpbar/ui_jump_north.svg",
+        "south": "ui/helpbar/ui_jump_south.svg",
+        "west": "ui/helpbar/ui_jump_west.svg"
+      },
+      "tint": {
+        "hub": "#E8D9A8",
+        "east": "#F0A040",
+        "north": "#8FB8E8",
+        "south": "#6FE3D2",
+        "west": "#B48CF0"
+      }
+    },
+    "alertPill": {
+      "note": "One pill on the help bar, 32 px tall, hidden when there are no alerts. 9-slice (file 96, slice 32 file px, border 16 css px, centre filled): the ends are half circles at 32 px. Inside, left to right: the attention mark (20 px, ivory; gold when urgent), optionally up to three 20 px alert marks (reuse the Tier 2 far badges in art/tier2/ui/badges, e.g. badge_familiar_asleep, badge_expedition_losing, badge_rally_ready), and the count badge. Urgent (an alert that costs progress now): the urgent pill (double border), the urgent mark (two ringing arcs) and the urgent count badge (red with an ivory ring), and a slow pulse (none with Reduce motion).",
+      "size": 96,
+      "slice": 32,
+      "borderPx": 16,
+      "heightPx": 32,
+      "markPx": 20,
+      "pill": {
+        "normal": "ui/helpbar/ui_alert_pill.svg",
+        "urgent": "ui/helpbar/ui_alert_pill_urgent.svg"
+      },
+      "mark": {
+        "normal": "ui/helpbar/ui_alert_mark.svg",
+        "urgent": "ui/helpbar/ui_alert_mark_urgent.svg"
+      },
+      "count": {
+        "size": 48,
+        "slice": 16,
+        "borderPx": 8,
+        "minPx": 16,
+        "normal": "ui/helpbar/ui_alert_count.svg",
+        "urgent": "ui/helpbar/ui_alert_count_urgent.svg",
+        "text": "Inter 700, 10 px; #1C1830 on the normal badge, ivory on the urgent badge. 9-slice, min 16 x 16, grows wider for 2+ digits."
+      },
+      "states": {
+        "empty": "hidden (no art)",
+        "some": "pill + mark + count",
+        "urgent": "pill_urgent + mark_urgent + count_urgent, pulse"
+      }
+    }
+  }
+}

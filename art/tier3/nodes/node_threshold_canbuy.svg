@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="-72 -72 144 144">
+<defs><radialGradient id="fill" cx="0" cy="0" r="46.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#fff" stop-opacity="0.01"/></radialGradient></defs>
+<path d="M0 -42L36.37 -21L36.37 21L0 42L-36.37 21L-36.37 -21Z" fill="url(#fill)"/>
+<path d="M0 -42L36.37 -21L36.37 21L0 42L-36.37 21L-36.37 -21Z" fill="none" stroke="#fff" stroke-opacity="1"  stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M0 -36.23L31.37 -18.11L31.37 18.11L0 36.23L-31.37 18.11L-31.37 -18.11Z" fill="none" stroke="#fff" stroke-opacity="0.33"  stroke-width="1.5"/>
+<path d="M-45.03 -23.94A51 51 0 0 1 45.03 -23.94" fill="none" stroke="#fff" stroke-opacity="0.85"  stroke-width="2.45" stroke-linecap="round"/>
+<path d="M-45.2 -37.92A59 59 0 0 1 45.2 -37.92" fill="none" stroke="#fff" stroke-opacity="0.7"  stroke-width="1.93" stroke-linecap="round"/>
+<circle cx="0" cy="-55" r="6.5" fill="#07060C" stroke="#fff" stroke-opacity="1"  stroke-width="2"/>
+<path d="M-44.37 24H-32.37M32.37 24H44.37M-40.37 30H-30.37M30.37 30H40.37" stroke="#fff" stroke-opacity="0.85"  stroke-width="2.45" stroke-linecap="round"/>
+</svg>

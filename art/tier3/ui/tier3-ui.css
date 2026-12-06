@@ -1,0 +1,6 @@
+/* Tier 3 palette additions (ZWO-92, tier3-art-needs "Tier 3 palette"). Use with ../tier1/ui/tier1-ui.css and ../tier2/ui/tier2-ui.css. */
+:root {
+  --mmg-starlight: #F4B8D8;    /* Starlight (pale dawn rose); every Constellation, whatever its sector */
+  --mmg-eclipse-dark: #07060C; /* the eclipse disc */
+}
+.mmg-ico--starlight { color: var(--mmg-starlight); }

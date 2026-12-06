@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="-60 -60 120 120">
+<defs>
+<radialGradient id="body" cx="0" cy="-14.4" r="54" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#2B2547"/><stop offset="1" stop-color="#100D1B"/>
+</radialGradient>
+</defs>
+<path d="M0 -36L8.82 -21.29L25.46 -25.46L21.29 -8.82L36 0L21.29 8.82L25.46 25.46L8.82 21.29L0 36L-8.82 21.29L-25.46 25.46L-21.29 8.82L-36 0L-21.29 -8.82L-25.46 -25.46L-8.82 -21.29Z" fill="url(#body)"/>
+<path d="M0 -31.5L7.09 -17.13L22.27 -22.27L17.13 -7.09L31.5 0L17.13 7.09L22.27 22.27L7.09 17.13L0 31.5L-7.09 17.13L-22.27 22.27L-17.13 7.09L-31.5 0L-17.13 -7.09L-22.27 -22.27L-7.09 -17.13Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round"/>
+<path d="M0 -30L6.52 -15.74L21.21 -21.21L15.74 -6.52L30 0L15.74 6.52L21.21 21.21L6.52 15.74L0 30L-6.52 15.74L-21.21 21.21L-15.74 6.52L-30 0L-15.74 -6.52L-21.21 -21.21L-6.52 -15.74Z" fill="none" stroke="#9A8FC4" stroke-opacity="0.16" stroke-width="1" stroke-linejoin="round"/>
+</svg>

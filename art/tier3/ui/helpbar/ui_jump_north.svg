@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+<g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<mask id="jnRing" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M-6.4 0A6.4 6.4 0 0 1 6.4 0Z" fill="#000" stroke="none" transform="translate(11 12.5) rotate(-24)"/></mask><circle cx="11" cy="12.5" r="5"/><ellipse cx="11" cy="12.5" rx="10" ry="3.4" transform="rotate(-24 11 12.5)" mask="url(#jnRing)"/><circle fill="#fff" stroke="none" cx="20.5" cy="20" r="1.9"/>
+</g>
+</svg>
