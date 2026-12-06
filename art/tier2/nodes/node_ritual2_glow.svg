@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="-88 -88 176 176">
+<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<g filter="url(#blur)">
+<path d="M-39 59.93L-35.84 -14.47C-35.84 -41.33 -21.08 -58.9 0 -65.1C21.08 -58.9 35.84 -41.33 35.84 -14.47L39 59.93Z" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="7"/>
+
+</g>
+</svg>

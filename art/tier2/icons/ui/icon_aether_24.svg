@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24">
+<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<mask id="aeth24" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path fill="#000" stroke="none" d="M12 10Q12.483 14.116999999999999 16.6 14.6Q12.483 15.083 12 19.2Q11.517 15.083 7.4 14.6Q11.517 14.116999999999999 12 10Z"/></mask><g mask="url(#aeth24)"><path fill="#fff" d="M12 2.6C12 2.6 5.4 10.4 5.4 14.8A6.6 6.6 0 0 0 18.6 14.8C18.6 10.4 12 2.6 12 2.6Z"/></g>
+</g>
+</svg>

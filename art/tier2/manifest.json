@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "set": "Tier 2 art, set 1 (ZWO-53): palette additions, new node shapes and overlays, first-hour icons",
+  "style": "Celestial ritual (art brief rev 4, tier2-art-needs)",
+  "base": "Paths are relative to this folder (art/tier2/). Everything else (fonts, background, Tier 1 nodes and icons, scale and layer rules) is in ../tier1/manifest.json.",
+  "scale": "As Tier 1: drawn at 2x, show at 0.5 scale for 100% zoom, anchor every node layer and icon at its centre.",
+  "palette": {
+    "aether": "#6FE3D2",
+    "bond": "#B48CF0",
+    "starsilver": "#DCD8FF"
+  },
+  "branchTint": {
+    "forge2": "#F0A040",
+    "auto2": "#8FB8E8",
+    "char2": "#D86A6A",
+    "scriptorium": "#6FE3D2",
+    "circle": "#B48CF0",
+    "plenty2": "#E8D9A8"
+  },
+  "stateTint": {
+    "dim": "#6B5E8A",
+    "sleeping": "branch (the layer is already faded and dashed)",
+    "maxedRing": "none (gold is baked in)"
+  },
+  "nodeTypes": {
+    "gateway": {
+      "family": "hexagon",
+      "canvas": 120,
+      "body": 72,
+      "iconSize": 38,
+      "iconOffsetY": 0,
+      "base": "nodes/node_gateway_base.svg",
+      "glow": "nodes/node_gateway_glow.svg",
+      "states": {
+        "dim": "nodes/node_gateway_dim.svg",
+        "locked": "nodes/node_gateway_locked.svg",
+        "canbuy": "nodes/node_gateway_canbuy.svg",
+        "owned": "nodes/node_gateway_owned.svg"
+      }
+    },
+    "familiar": {
+      "family": "diamond",
+      "canvas": 120,
+      "body": 72,
+      "iconSize": 34,
+      "iconOffsetY": 4,
+      "base": "nodes/node_familiar_base.svg",
+      "glow": "nodes/node_familiar_glow.svg",
+      "states": {
+        "dim": "nodes/node_familiar_dim.svg",
+        "locked": "nodes/node_familiar_locked.svg",
+        "canbuy": "nodes/node_familiar_canbuy.svg",
+        "owned": "nodes/node_familiar_owned.svg",
+        "maxed": "nodes/node_familiar_maxed.svg",
+        "sleeping": "nodes/node_familiar_sleeping.svg"
+      }
+    },
+    "ritual2": {
+      "family": "stone",
+      "canvas": 176,
+      "body": 124,
+      "iconSize": 34,
+      "iconOffsetY": 10,
+      "base": "nodes/node_ritual2_base.svg",
+      "glow": "nodes/node_ritual2_glow.svg",
+      "states": {
+        "dim": "nodes/node_ritual2_dim.svg",
+        "locked": "nodes/node_ritual2_locked.svg",
+        "canbuy": "nodes/node_ritual2_canbuy.svg",
+        "lit": "nodes/node_ritual2_lit.svg"
+      }
+    }
+  },
+  "overlays": {
+    "abilityRank": {
+      "note": "On top of any Tier 1 `ability` layer (canvas 96), tint = branch. File N shows N filled pips of 3; ranks not yet written are open pips.",
+      "files": {
+        "1": "nodes/node_ability_rank1.svg",
+        "2": "nodes/node_ability_rank2.svg",
+        "3": "nodes/node_ability_rank3.svg"
+      },
+      "canvas": 96
+    },
+    "ritualAwakened": {
+      "note": "Tier 1 `ritual` stone with an Oath sworn: over `_lit`, under the icon, tint = branch. Slow pulse as lit, phase-shifted by half a cycle so the two glows breathe in turn.",
+      "file": "nodes/node_ritual_awakened.svg",
+      "canvas": 144
+    },
+    "keyAligned": {
+      "note": "The Scriptorium (a Tier 1 `key` shape) while Alignment is open: over the state layer, tint = Aether teal. The game draws the countdown arc over the ring track (from the top, clockwise, shrinking as time runs out; stroke = ring.width, ivory) and the aligned metal small icon (24 px file) centred on the badge at iconPx file px. Numbers are file px (2x) from the node centre.",
+      "file": "nodes/node_key_aligned.svg",
+      "canvas": 144,
+      "ring": {
+        "cx": 0,
+        "cy": 0,
+        "r": 64,
+        "width": 4
+      },
+      "badge": {
+        "cx": 42,
+        "cy": -44,
+        "r": 15
+      },
+      "iconPx": 22
+    }
+  },
+  "icons": {
+    "gate_south": "icons/icon_gateway.svg",
+    "gate_east": "icons/icon_gateway.svg",
+    "gate_west": "icons/icon_gateway.svg",
+    "gate_north": "icons/icon_gateway.svg",
+    "scriptorium": "icons/icon_scriptorium.svg",
+    "lectern": "icons/icon_lectern.svg",
+    "aether_lens": "icons/icon_aether_lens.svg",
+    "star_chart": "icons/icon_star_chart.svg",
+    "second_lectern": "icons/icon_second_lectern.svg",
+    "third_lectern": "icons/icon_third_lectern.svg",
+    "ink_well": "icons/icon_ink_well.svg",
+    "gilded_margins": "icons/icon_gilded_margins.svg",
+    "abundance": "icons/icon_abundance.svg",
+    "deep_vaults": "icons/icon_deep_vaults.svg",
+    "starsilver_smelting": "icons/icon_starsilver.svg",
+    "hunting_grounds": "icons/icon_hunting_grounds.svg",
+    "hunting_post": "icons/icon_hunting_post.svg",
+    "gilded_rookery": "icons/icon_gilded_rookery.svg",
+    "starpath_nw": "icons/icon_starpath.svg",
+    "starpath_se": "icons/icon_starpath.svg",
+    "stone_starfall": "icons/icon_stone_starfall.svg",
+    "stone_ink": "icons/icon_stone_ink.svg",
+    "stone_orrery": "icons/icon_stone_orrery.svg",
+    "stone_bond": "icons/icon_stone_bond.svg"
+  },
+  "iconsNote": "Node ids are the working names of tier2-design §4.2 until data/tier2 lands (ZWO-52); match by name if the ids differ. The four Gateways share one icon, tinted by sector.",
+  "materialIcons": {
+    "astral_ore": "icons/icon_astral_ore.svg",
+    "ingot_starsilver": "icons/icon_starsilver.svg",
+    "aether": "icons/icon_aether_lens.svg"
+  },
+  "oaths": {
+    "deep_furnace": {
+      "stone": "stone_east",
+      "name": "Deep Furnace",
+      "icon": "icons/icon_oath_deep_furnace.svg"
+    },
+    "patient_furnace": {
+      "stone": "stone_east",
+      "name": "Patient Furnace",
+      "icon": "icons/icon_oath_patient_furnace.svg"
+    },
+    "scribes_gears": {
+      "stone": "stone_north",
+      "name": "Scribe's Gears",
+      "icon": "icons/icon_oath_scribes_gears.svg"
+    },
+    "swift_gears": {
+      "stone": "stone_north",
+      "name": "Swift Gears",
+      "icon": "icons/icon_oath_swift_gears.svg"
+    },
+    "lone_zealot": {
+      "stone": "stone_west",
+      "name": "Lone Zealot",
+      "icon": "icons/icon_oath_lone_zealot.svg"
+    },
+    "packmaster": {
+      "stone": "stone_west",
+      "name": "Packmaster",
+      "icon": "icons/icon_oath_packmaster.svg"
+    },
+    "guild_charter": {
+      "stone": "stone_south",
+      "name": "Guild Charter",
+      "icon": "icons/icon_oath_guild_charter.svg"
+    },
+    "royal_patronage": {
+      "stone": "stone_south",
+      "name": "Royal Patronage",
+      "icon": "icons/icon_oath_royal_patronage.svg"
+    }
+  },
+  "smallIcons": {
+    "note": "As Tier 1 set 4: 16 and 24 are on-screen px (files at 2x, viewBox 24); white, tint with .mmg-ico (ui/tier2-ui.css adds the tints) or sprite.tint.",
+    "sizes": [
+      16,
+      24
+    ],
+    "aether": {
+      "16": "icons/ui/icon_aether_16.svg",
+      "24": "icons/ui/icon_aether_24.svg",
+      "name": "Aether",
+      "group": "resources",
+      "tint": "#6FE3D2",
+      "use": "Aether amount: Aether Lens window and its pinned panel, Aether prices, lectern rows (\"+N Aether\")."
+    },
+    "ore_astral": {
+      "16": "icons/ui/icon_ore_astral_16.svg",
+      "24": "icons/ui/icon_ore_astral_24.svg",
+      "name": "Astral Ore",
+      "group": "materials",
+      "tint": "#DCD8FF",
+      "use": "Stock readouts (Stockpile, Star Hearth row), Hunting Post rewards (\"+2 Astral Ore\"), rule pickers."
+    },
+    "ingot_starsilver": {
+      "16": "icons/ui/icon_ingot_starsilver_16.svg",
+      "24": "icons/ui/icon_ingot_starsilver_24.svg",
+      "name": "Starsilver Ingot",
+      "group": "materials",
+      "tint": "#DCD8FF",
+      "use": "Stock readouts, Star Hearth row, order cards, Astral gear costs, the \"aligned\" node badge and Alignment card, rule pickers."
+    }
+  },
+  "lines": {
+    "gateway": {
+      "file": "lines/line_gateway.png",
+      "svg": "lines/line_gateway.svg",
+      "tint": "branch of the Gateway's sector",
+      "alpha": 0.95,
+      "tilePx": [
+        64,
+        16
+      ],
+      "note": "The lit line from a Tier 1 ritual stone to its Gateway. Grow its length from the stone over about 0.8 s when the ring opens; the Tier 1 `flow` strip can run over it."
+    }
+  },
+  "items": {
+    "ingot_starsilver": {
+      "svg": "items/item_ingot_starsilver.svg",
+      "png": "items/item_ingot_starsilver.png",
+      "metal": "starsilver"
+    }
+  },
+  "ui": {
+    "css": "ui/tier2-ui.css"
+  }
+}

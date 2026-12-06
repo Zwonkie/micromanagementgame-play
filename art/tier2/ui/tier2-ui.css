@@ -1,0 +1,8 @@
+/* Tier 2 palette additions (ZWO-53, tier2-art-needs §2). Use with ../tier1/ui/tier1-ui.css. */
+:root {
+  --mmg-aether: #6FE3D2;     /* Scriptorium branch, Aether */
+  --mmg-bond: #B48CF0;       /* Summoning Circle branch, Familiars */
+  --mmg-starsilver: #DCD8FF; /* Starsilver, Astral Ore */
+}
+.mmg-ico--aether { color: var(--mmg-aether); }
+.mmg-ico--starsilver, .mmg-ico--ore-astral { color: var(--mmg-starsilver); }
