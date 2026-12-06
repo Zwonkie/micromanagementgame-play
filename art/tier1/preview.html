@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tier 1 art preview: Celestial ritual (sets 1 to 3)</title>
+<title>Tier 1 art preview: Celestial ritual (sets 1 to 4)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="ui/tier1-ui.css">
 <style>
@@ -50,6 +50,22 @@
   .items3 { display: grid; grid-template-columns: 110px repeat(3, 120px); gap: 6px; align-items: center; font-size: 12px; }
   .items3 .h { text-align: center; color: var(--mmg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
   .items3 .it { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; background: var(--mmg-panel-solid); border: 1px solid rgba(107, 94, 138, .35); color: var(--mmg-muted); font-size: 11px; }
+  /* Set 4 */
+  .s4grid { display: grid; grid-template-columns: 130px repeat(4, auto); gap: 4px 10px; align-items: center; font-size: 12px; width: max-content; }
+  .s4grid .h { color: var(--mmg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; text-align: center; }
+  .s4grid .n { color: var(--mmg-ivory); }
+  .s4grid .b { display: flex; gap: 8px; align-items: center; padding: 5px 8px; }
+  .s4zoom { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .s4ctx { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+  .s4ctx .mmg-panel { position: relative; padding: 12px 14px; width: 260px; box-sizing: border-box; font-size: 13px; }
+  .s4row { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .s4row .v { margin-left: auto; color: var(--mmg-ivory); }
+  .s4row .m { color: var(--mmg-muted); }
+  .s4head { display: flex; align-items: center; gap: 6px; }
+  .s4head h2 { margin: 0; flex: 1; font-size: 15px; }
+  .s4btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid rgba(107, 94, 138, .5); border-radius: 3px; color: var(--mmg-text); background: rgba(13, 11, 22, .5); }
+  .s4btn.on { color: var(--mmg-gold); border-color: var(--mmg-gold-soft); }
+  .s4amount { display: flex; align-items: center; gap: 8px; font-size: 26px; color: var(--mmg-gold); font-variant-numeric: tabular-nums; }
   .vision-protan { filter: url(#cvd-protan); }
   .vision-deutan { filter: url(#cvd-deutan); }
   .vision-tritan { filter: url(#cvd-tritan); }
@@ -184,6 +200,15 @@
         <div class="mmg-row"><span>Ritual stones lit</span><b class="mmg-num">4 / 4</b></div>
         <div style="text-align:center;margin-top:12px"><button class="mmg-button mmg-button--primary">Continue</button></div>
       </aside>
+    </div>
+  </section>
+  <section class="s4" id="s4">
+    <h2>Set 4 · Small icons (16 and 24 px)</h2>
+    <p>The 20 small icons of brief §5, each in its own 16 px and 24 px file (the 16 px file has a thicker line and fewer marks). Tinted here with the CSS mask helper <code>.mmg-ico</code> from <code>ui/tier1-ui.css</code>, in the suggested tint, ivory and muted lilac, on the panel and the night colour. Use the <b>Zoom</b> switch for 150% and 200% browser zoom. Ores are rough chunks and ingots are bars; copper is plain, iron has rivet dots, steel has a bevel and a glint.</p>
+    <div class="controls" style="display:flex;gap:14px;font-size:13px;color:var(--mmg-muted);margin:0 0 10px"><label>Zoom <select id="s4zoom"><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label></div>
+    <div class="s4zoom" id="s4zoomBox">
+      <div class="s4grid" id="s4grid"></div>
+      <div class="s4ctx" id="s4ctx"></div>
     </div>
   </section>
 </main>
@@ -417,6 +442,59 @@ render();
 drawSheet();
 drawIcons();
 drawLines();
+
+// Set 4: small icons, from manifest.smallIcons, tinted with the .mmg-ico mask helper.
+function drawS4() {
+  const S = M.smallIcons;
+  const ids = Object.keys(S).filter((k) => typeof S[k] === 'object' && !Array.isArray(S[k]));
+  const tintOf = (id) => (S[id].tint === 'text' ? 'var(--mmg-text)' : S[id].tint);
+  const ico = (id, size, color, label) => `<i class="mmg-ico${size === 24 ? ' mmg-ico--24' : ''}" style="--ico:url(${new URL(S[id][size], location.href).href});${color ? `color:${color}` : ''}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}></i>`;
+  const tints = (id) => [tintOf(id), M.palette.ivory, '#8C82AC'];
+  let g = '<div class="h"></div><div class="h">16 · panel</div><div class="h">24 · panel</div><div class="h">16 · night</div><div class="h">24 · night</div>';
+  for (const id of ids) {
+    g += `<div class="n">${S[id].name}</div>`;
+    for (const bg of [M.palette.panel, M.palette.night]) for (const size of [16, 24]) g += `<div class="b" style="background:${bg}">${tints(id).map((c) => ico(id, size, c)).join('')}</div>`;
+  }
+  document.getElementById('s4grid').innerHTML = g;
+  const row = (id, label, value, extra = '') => `<div class="s4row">${ico(id, 16, tintOf(id))}<span>${label}</span><span class="v">${value}${extra}</span></div>`;
+  document.getElementById('s4ctx').innerHTML = `
+    <div class="mmg-panel">
+      <div class="s4head">${ico('coin', 24, tintOf('coin'), 'Coin')}<h2 class="mmg-title">Coin Purse</h2><span class="s4btn" title="Collapse">${ico('collapse', 16)}</span><span class="s4btn" title="Pin window">${ico('pin', 16)}</span><span class="s4btn" title="Close">${ico('close', 16)}</span></div>
+      <div class="mmg-divider"></div>
+      <div class="s4amount">${ico('coin', 24, tintOf('coin'), 'Coin')}12,480</div>
+      <div class="s4amount" style="color:#b8d8ff;font-size:20px">${ico('insight', 24, tintOf('insight'), 'Insight')}316</div>
+      <div class="s4row">${ico('lock', 16, tintOf('lock'))}<span class="m">Needs The Forge</span></div>
+    </div>
+    <div class="mmg-panel">
+      <div class="s4head"><h2 class="mmg-title">Stockpile</h2><span class="s4btn on" title="Unpin window">${ico('unpin', 16)}</span><span class="s4btn" title="Close">${ico('close', 16)}</span></div>
+      <div class="mmg-divider"></div>
+      ${row('ore_copper', 'Copper ore', '84', '<span class="m"> / 120</span>')}
+      ${row('ore_iron', 'Iron ore', '37', '<span class="m"> / 120</span>')}
+      ${row('ingot_copper', 'Copper ingot', '21', '<span class="m"> / 60</span>')}
+      ${row('ingot_iron', 'Iron ingot', '9', '<span class="m"> / 60</span>')}
+      ${row('ingot_steel', 'Steel ingot', '2', '<span class="m"> / 30</span>')}
+      <div class="s4row" style="margin-top:6px">${['ore_copper', 'ore_iron', 'ingot_copper', 'ingot_iron', 'ingot_steel'].map((id) => `${ico(id, 16, tintOf(id), S[id].name)}<span class="m" style="margin-right:6px">${{ ore_copper: 84, ore_iron: 37, ingot_copper: 21, ingot_iron: 9, ingot_steel: 2 }[id]}</span>`).join('')}</div>
+    </div>
+    <div class="mmg-panel">
+      <div class="s4head"><h2 class="mmg-title">The Pilgrim</h2><span class="s4btn" title="Settings">${ico('settings', 16)}</span></div>
+      <div class="mmg-divider"></div>
+      ${row('power', 'Power', '42.7')}
+      ${row('hp', 'Max HP', '180')}
+      ${row('attack', 'Attack', '14.5')}
+      ${row('defence', 'Defence', '6')}
+      ${row('attack_speed', 'Attacks per second', '1.25')}
+      ${row('heat', 'Heat', '78')}
+    </div>
+    <div class="mmg-panel" style="width:300px">
+      <div class="s4head">${ico('order', 24, tintOf('order'), 'Merchant order')}<h2 class="mmg-title">Merchant order</h2></div>
+      <div class="mmg-divider"></div>
+      <div class="s4row">${ico('ingot_iron', 24, tintOf('ingot_iron'), 'Iron ingot')}<span>12 iron ingots</span><span class="v" style="color:var(--mmg-gold)">+25%</span></div>
+    </div>`;
+}
+drawS4();
+const s4z = (z) => { document.getElementById('s4zoomBox').style.zoom = z; };
+document.getElementById('s4zoom').onchange = (e) => s4z(e.target.value);
+if (params.get('s4zoom')) { document.getElementById('s4zoom').value = params.get('s4zoom'); s4z(params.get('s4zoom')); }
 
 // ---------------------------------------------------------------------------------------------
 // Set 2: sprite sheets, animated from manifest.sprites (the same rules the game should use).

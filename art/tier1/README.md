@@ -1,4 +1,4 @@
-# Tier 1 art: "Celestial ritual" (sets 1 to 3)
+# Tier 1 art: "Celestial ritual" (sets 1 to 4)
 
 Art for the upgrade tree (ZWO-13): node shapes and states, one icon per node, background, connection lines, window style and fonts. Source of truth: art brief rev 4 and tree map v3 (ZWO-1). Original art only; no real-world religious symbols.
 
@@ -233,3 +233,50 @@ A ring of 24 new, dim nodes grows around the tree after the First Trial is won: 
 - Reduce motion: every effect has a fallback in the manifest, and the preview's switch plays each one.
 - The Tier complete overlay loads in Pixi 8 as a `GraphicsContext` (see above).
 - Set 1 rebuilds byte for byte after the `shapes.mjs` move. The game still type-checks and its 166 tests pass with the extended manifest (no game code changed).
+
+---
+
+# Set 4 (ZWO-35): the 20 small icons
+
+Brief §5, "Also needed as small icons". Same line style as the node icons. **Preview:** the "Set 4" section at the bottom of `preview.html`: every icon at 16 and 24 px on the panel and night colours in three tints, a **Zoom** switch (100 / 150 / 200%, or `?s4zoom=2`), and mock-ups of the Coin Purse, Stockpile, Pilgrim stats and order card using them.
+
+- **Sources:** `art-src/tier1/set4/small-icons.mjs` (paths on a 24-unit grid). Build: `node art-src/tier1/build-set4.mjs` (no dependencies, no browser). It merges `smallIcons` into `manifest.json`; `build.mjs` keeps it.
+- **Files:** `icons/ui/icon_<id>_16.svg` and `icon_<id>_24.svg`. The number is the **on-screen** size. Files are drawn at 2x (32 and 48 px, viewBox 24). The 16 px file has a thicker line and drops the finest marks, so use the file made for the size you show; do not scale the 24 px file down.
+- **Colour:** white on transparent. In the DOM use the `.mmg-ico` mask helper in `ui/tier1-ui.css` (colour = `currentColor`; `.mmg-ico--24` for 24 px; `.mmg-ico--coin`, `--insight`, `--copper`, `--iron`, `--steel`, `--heat`, `--power`, `--hp` set the suggested tints). Put an **absolute** URL in `--ico` (`url(/art/tier1/icons/ui/icon_coin_16.svg)`, or `ART_BASE + path`): a relative `url()` inside a CSS variable resolves against the stylesheet, not the page. In Pixi use `sprite.tint`. `manifest.smallIcons.<id>.tint` is a suggestion; `"text"` means the colour of the text beside it.
+
+| id | Icon | Marks | Where |
+|---|---|---|---|
+| `coin` | Coin with a lozenge stamp | | Coin Purse, prices, sell buttons |
+| `insight` | Eye with a star pupil | | Insight Lens, Insight prices |
+| `ore_copper` | Rounded nugget | plain, one facet line | stock readouts, rule pickers |
+| `ore_iron` | Angular chunk | rivet dots | stock readouts, rule pickers |
+| `ingot_copper` | Bar | plain | stock, smelter rows, order card |
+| `ingot_iron` | Bar | two rivet dots | stock, smelter / crucible rows |
+| `ingot_steel` | Bar | bevel line and a glint | stock, crucible row |
+| `heat` | Flame | inner flame at 24 px | Heat bar label / value |
+| `power` | Lightning bolt | | Character and Altar Power |
+| `hp` | Heart | | Max HP, fight HUD |
+| `attack` | Guardless blade, round pommel | | Attack |
+| `defence` | Shield with a boss | | Defence |
+| `attack_speed` | Double chevron with speed lines | | Attacks per second |
+| `pin` / `unpin` | Push pin (solid head); unpin is struck through | | window header, pinned panel |
+| `lock` | Padlock | keyhole | locked rows and buttons |
+| `close` | X | | window header, modals |
+| `settings` | Six-tooth gear | | Settings button |
+| `order` | Open scroll between two rolls, wax seal | | order card, order notices |
+| `collapse` | Chevron into a bar | | window header "Collapse" |
+
+Material keys match `data/tier1/items.json`. Ores are rough chunks and ingots are bars, and copper / iron / steel are plain / dotted / bevelled-with-a-glint, so the five read apart side by side without colour.
+
+## Style decisions in set 4 (to confirm with the Game Systems Designer)
+
+1. **Attack has no crossguard.** A sword with a guard is an upright with a crossbar (a cross shape), so the blade is guardless with a round pommel.
+2. **Settings is a six-tooth gear**, not eight (eight spokes or teeth read as a dharma wheel).
+3. **Power is a lightning bolt.** It is the game's combined strength number and needs a shape that is not a stat (heart, blade, shield).
+4. **Merchant order** repeats the scroll and wax seal of the order card's corner mark (set 2), in line form.
+
+## Checks done (set 4)
+
+- Every icon at 16 and 24 px, at 1x and 2x device pixels and at 100 / 150 / 200% zoom, on the panel (`#1C1830`) and night (`#0D0B16`) colours, in the suggested tint, ivory and muted lilac (headless Chromium, mask-tinted as in the game).
+- The five metal icons read apart side by side in a stock row, also in the muted single colour.
+- The game still type-checks and its tests pass with the extended manifest (no game code changed).

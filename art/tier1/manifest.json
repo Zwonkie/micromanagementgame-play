@@ -1385,5 +1385,172 @@
         "note": "No camera move, wave or sprouts: when the pop-up closes, fade in the static `svg` overlay over 0.6 s."
       }
     }
+  },
+  "smallIcons": {
+    "note": "Set 4 (ZWO-35), art brief §5 \"Also needed as small icons\". One SVG per size: `16` and `24` are the on-screen px (files are drawn at 2x, 32 and 48 px, viewBox 24). Use the file made for the size you show; the 16 px file has a thicker line and fewer marks, so do not scale the 24 px file down. White on transparent: in the DOM tint with a CSS mask (`.mmg-ico` in ui/tier1-ui.css, colour = currentColor); in Pixi use sprite.tint. `tint` is a suggestion; \"text\" means the colour of the text beside it. Material keys match data/tier1/items.json. Metals differ by shape and marks: ores are rough chunks, ingots are bars; copper is plain, iron has rivet dots, steel has a bevel line and a glint.",
+    "sizes": [
+      16,
+      24
+    ],
+    "coin": {
+      "16": "icons/ui/icon_coin_16.svg",
+      "24": "icons/ui/icon_coin_24.svg",
+      "name": "Coin",
+      "group": "resources",
+      "tint": "#E8C46A",
+      "use": "Coin amount: Coin Purse window and its pinned panel, prices (\"N coin\"), sell buttons, order rewards."
+    },
+    "insight": {
+      "16": "icons/ui/icon_insight_16.svg",
+      "24": "icons/ui/icon_insight_24.svg",
+      "name": "Insight",
+      "group": "resources",
+      "tint": "#B8D8FF",
+      "use": "Insight amount: Insight Lens window and its pinned panel, Insight prices."
+    },
+    "ore_copper": {
+      "16": "icons/ui/icon_ore_copper_16.svg",
+      "24": "icons/ui/icon_ore_copper_24.svg",
+      "name": "Copper ore",
+      "group": "materials",
+      "tint": "#E0915A",
+      "use": "Stock readouts (Stockpile, Forge store rows, ore buying), rule pickers."
+    },
+    "ore_iron": {
+      "16": "icons/ui/icon_ore_iron_16.svg",
+      "24": "icons/ui/icon_ore_iron_24.svg",
+      "name": "Iron ore",
+      "group": "materials",
+      "tint": "#A4A8B2",
+      "use": "Stock readouts, rule pickers."
+    },
+    "ingot_copper": {
+      "16": "icons/ui/icon_ingot_copper_16.svg",
+      "24": "icons/ui/icon_ingot_copper_24.svg",
+      "name": "Copper ingot",
+      "group": "materials",
+      "tint": "#E0915A",
+      "use": "Stock readouts, smelter and crucible rows, order card ingot well (small size), rule pickers."
+    },
+    "ingot_iron": {
+      "16": "icons/ui/icon_ingot_iron_16.svg",
+      "24": "icons/ui/icon_ingot_iron_24.svg",
+      "name": "Iron ingot",
+      "group": "materials",
+      "tint": "#A4A8B2",
+      "use": "Stock readouts, smelter and crucible rows, rule pickers."
+    },
+    "ingot_steel": {
+      "16": "icons/ui/icon_ingot_steel_16.svg",
+      "24": "icons/ui/icon_ingot_steel_24.svg",
+      "name": "Steel ingot",
+      "group": "materials",
+      "tint": "#D2E0F2",
+      "use": "Stock readouts, crucible row, rule pickers."
+    },
+    "heat": {
+      "16": "icons/ui/icon_heat_16.svg",
+      "24": "icons/ui/icon_heat_24.svg",
+      "name": "Heat",
+      "group": "forge",
+      "tint": "#F0A040",
+      "use": "Next to the Heat bar label and the Heat value; rule source \"Heat\"."
+    },
+    "power": {
+      "16": "icons/ui/icon_power_16.svg",
+      "24": "icons/ui/icon_power_24.svg",
+      "name": "Power",
+      "group": "character",
+      "tint": "#BFA6F0",
+      "use": "Character window \"Power\", the Altar window (your Power vs. the Trial), ritual stone requirement."
+    },
+    "hp": {
+      "16": "icons/ui/icon_hp_16.svg",
+      "24": "icons/ui/icon_hp_24.svg",
+      "name": "HP",
+      "group": "character",
+      "tint": "#D86A6A",
+      "use": "Character stats (Max HP), item stat lines, fight HUD, enemy tooltips."
+    },
+    "attack": {
+      "16": "icons/ui/icon_attack_16.svg",
+      "24": "icons/ui/icon_attack_24.svg",
+      "name": "Attack",
+      "group": "character",
+      "tint": "text",
+      "use": "Character stats (Attack), item stat lines, enemy tooltips."
+    },
+    "defence": {
+      "16": "icons/ui/icon_defence_16.svg",
+      "24": "icons/ui/icon_defence_24.svg",
+      "name": "Defence",
+      "group": "character",
+      "tint": "text",
+      "use": "Character stats (Defence), item stat lines, enemy tooltips."
+    },
+    "attack_speed": {
+      "16": "icons/ui/icon_attack_speed_16.svg",
+      "24": "icons/ui/icon_attack_speed_24.svg",
+      "name": "Attack speed",
+      "group": "character",
+      "tint": "text",
+      "use": "Character stats (Attacks per second), item stat lines (\"% attack speed\")."
+    },
+    "pin": {
+      "16": "icons/ui/icon_pin_16.svg",
+      "24": "icons/ui/icon_pin_24.svg",
+      "name": "Pin",
+      "group": "window",
+      "tint": "text",
+      "use": "Window header button \"Pin window\" (replaces the map-pin path in src/ui/icons.tsx)."
+    },
+    "unpin": {
+      "16": "icons/ui/icon_unpin_16.svg",
+      "24": "icons/ui/icon_unpin_24.svg",
+      "name": "Unpin",
+      "group": "window",
+      "tint": "text",
+      "use": "Window header button while pinned (\"Unpin window\") and the pinned panel's Unpin button."
+    },
+    "lock": {
+      "16": "icons/ui/icon_lock_16.svg",
+      "24": "icons/ui/icon_lock_24.svg",
+      "name": "Lock",
+      "group": "window",
+      "tint": "#8C82AC",
+      "use": "Locked rows and buttons: requirements not met in the buy section, locked recipes or rule slots, locked equipment."
+    },
+    "close": {
+      "16": "icons/ui/icon_close_16.svg",
+      "24": "icons/ui/icon_close_24.svg",
+      "name": "Close",
+      "group": "window",
+      "tint": "text",
+      "use": "Window header button \"Close window\", modal close."
+    },
+    "settings": {
+      "16": "icons/ui/icon_settings_16.svg",
+      "24": "icons/ui/icon_settings_24.svg",
+      "name": "Settings",
+      "group": "window",
+      "tint": "text",
+      "use": "Help bar / system menu button that opens Settings (the tree node keeps its own 24 px node icon)."
+    },
+    "order": {
+      "16": "icons/ui/icon_order_16.svg",
+      "24": "icons/ui/icon_order_24.svg",
+      "name": "Merchant order",
+      "group": "forge",
+      "tint": "#E8C46A",
+      "use": "Merchant order card title, the Forge window tab or section header for orders, a notice when an order arrives."
+    },
+    "collapse": {
+      "16": "icons/ui/icon_collapse_16.svg",
+      "24": "icons/ui/icon_collapse_24.svg",
+      "name": "Collapse window",
+      "group": "window",
+      "tint": "text",
+      "use": "Window header button \"Collapse\" (slides the window to its side tab; replaces the chevron path in src/ui/icons.tsx)."
+    }
   }
 }

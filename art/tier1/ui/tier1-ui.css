@@ -189,3 +189,21 @@
 .mmg-order > .ring circle { fill: none; stroke: var(--mmg-gold); stroke-width: 3.5; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--left, 1)); transform: rotate(-90deg); transform-origin: 50% 50%; }
 .mmg-order > .mmg-button { position: absolute; left: 222px; top: 23px; width: 52px; height: 26px; padding: 0; font-size: 13px; }
 /* Badge on the Trade Post node while an order is open: ui_order_badge.svg at 20 x 20, top-right of the node. */
+
+/* ---------------------------------------------------------------------------------------------
+   Small icons (set 4, ZWO-35): 16 and 24 px, white on transparent, tinted with a mask so they take
+   the colour of the text (currentColor). Use the file made for the size you show:
+     <i class="mmg-ico" style="--ico: url(/art/tier1/icons/ui/icon_coin_16.svg)"></i>
+     <i class="mmg-ico mmg-ico--24" style="--ico: url(/art/tier1/icons/ui/icon_coin_24.svg)"></i>
+   Give the icon an aria-label (or aria-hidden="true" next to a text label).
+   --------------------------------------------------------------------------------------------- */
+.mmg-ico { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; background-color: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.mmg-ico--24 { width: 24px; height: 24px; vertical-align: -6px; }
+.mmg-ico--coin { color: var(--mmg-gold); }
+.mmg-ico--insight { color: #b8d8ff; }
+.mmg-ico--copper { color: #e0915a; }
+.mmg-ico--iron { color: #a4a8b2; }
+.mmg-ico--steel { color: #d2e0f2; }
+.mmg-ico--heat { color: var(--mmg-forge); }
+.mmg-ico--power { color: #bfa6f0; }
+.mmg-ico--hp { color: var(--mmg-char); }
