@@ -37,6 +37,19 @@
   .icons .sm { display: flex; gap: 8px; align-items: center; }
   .lines { display: grid; grid-template-columns: 120px 400px; gap: 10px; align-items: center; font-size: 13px; }
   .row2 { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  /* Set 2 */
+  .s2 canvas { display: block; image-rendering: auto; }
+  .s2 .controls { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 10px; font-size: 13px; color: var(--mmg-muted); }
+  .s2 .controls label { display: flex; gap: 6px; align-items: center; }
+  .cells { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; background: rgba(28, 24, 48, .7); border: 1px solid rgba(107, 94, 138, .35); font-size: 11px; color: var(--mmg-muted); }
+  .cell b { font: 600 12px var(--mmg-font-title); color: var(--mmg-ivory); }
+  .enemy-row { display: flex; gap: 10px; align-items: flex-end; margin: 0 0 12px; flex-wrap: wrap; }
+  .enemy-row > .t { width: 140px; font: 600 13px var(--mmg-font-title); color: var(--mmg-ivory); }
+  .enemy-row > .t small { display: block; font: 11px var(--mmg-font-ui); color: var(--mmg-muted); }
+  .items3 { display: grid; grid-template-columns: 110px repeat(3, 120px); gap: 6px; align-items: center; font-size: 12px; }
+  .items3 .h { text-align: center; color: var(--mmg-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+  .items3 .it { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; background: var(--mmg-panel-solid); border: 1px solid rgba(107, 94, 138, .35); color: var(--mmg-muted); font-size: 11px; }
   .vision-protan { filter: url(#cvd-protan); }
   .vision-deutan { filter: url(#cvd-deutan); }
   .vision-tritan { filter: url(#cvd-tritan); }
@@ -90,6 +103,55 @@
     <h2>Connection lines</h2>
     <p>32 x 8 tileable strips (64 x 16 files). Locked = dotted lilac. Open = a thin ivory line when one end is owned. Owned = a bright line in the branch colour. Flow = beads of light scrolled along owned lines.</p>
     <div class="lines" id="lines"></div>
+  </section>
+  <section class="s2" id="s2-arena">
+    <h2>Set 2 · The Altar fight at game scale</h2>
+    <p>Arena background (960 x 360) with the Pilgrim and a wave from <code>data/tier1/combat.json</code>, all at the brief size (sheets at scale 0.5). Sprite anchors sit on <code>manifest.arena.groundY</code>.</p>
+    <div class="controls">
+      <label>Wave <select id="s2wave"><option value="0">1 · Imp</option><option value="1">2 · Cinder Hound + Imp</option><option value="2">3 · Halo Sentinel</option><option value="3">4 · Wrath Fiend</option><option value="4" selected>5 · Seraph Herald + Halo Sentinel</option></select></label>
+      <label>Pilgrim <select id="s2anim"><option>idle</option><option>attack</option><option>cleave</option><option>hit</option><option>defeat</option><option>victory</option><option value="cycle" selected>cycle</option></select></label>
+      <label>Enemies <select id="s2foeAnim"><option>idle</option><option>attack</option><option>death</option><option value="judgement">judgement (boss)</option></select></label>
+      <label>Weapon <select id="s2weapon"><option>staff</option><option>copper</option><option>iron</option><option selected>steel</option></select></label>
+    </div>
+    <canvas id="s2scene" width="960" height="360" style="border:1px solid rgba(107,94,138,.5)"></canvas>
+  </section>
+  <section class="s2">
+    <h2>Set 2 · The Pilgrim</h2>
+    <p>Portrait (256) and every animation at 128 x 128 (the brief size). The body sheet has no weapon; one overlay sheet per weapon tier draws the weapon, the hand and the swing trail. Use the weapon switch above.</p>
+    <div class="cells" id="s2pilgrim"><div class="cell"><img src="char/char_pilgrim_portrait.svg" width="256" height="256" alt="Portrait"><b>Portrait</b></div></div>
+  </section>
+  <section class="s2">
+    <h2>Set 2 · Enemies</h2>
+    <p>Side view, facing left, at the brief sizes. Demons burn out into ash and embers; angels break apart into light. The Herald's sheets are one file per animation (4 columns) to stay under 2048 px.</p>
+    <div id="s2enemies"></div>
+  </section>
+  <section class="s2">
+    <h2>Set 2 · Equipment (96 x 96) and ingots (48 x 48)</h2>
+    <p>Copper is warm and mid-value with plain hammered shapes; iron is dark, heavy and riveted; steel is bright with a sheen and the most parts. Try the greyscale vision mode: the three tiers still separate by value and shape.</p>
+    <div class="items3" id="s2items"></div>
+  </section>
+  <section class="s2">
+    <h2>Set 2 · Training dummy and Forge UI</h2>
+    <p>Character window: the Pilgrim attacking the training dummy (idle 1 frame, hit 2 frames). Bellows window: the Heat bar (drag the slider; zones are marked by brackets and hatching, not only colour). Trade Post: the merchant order card with its countdown ring, and the node badge.</p>
+    <div class="cells">
+      <div class="cell"><canvas id="s2dummy" width="300" height="150"></canvas><b>Training dummy</b></div>
+      <div class="cell" style="gap:10px;padding:12px 16px">
+        <div class="mmg-heat" id="s2heat" style="--heat:.8"><div class="fill"></div><div class="overlay"></div><div class="needle"></div></div>
+        <label style="font-size:12px">Heat <input type="range" id="s2heatIn" min="0" max="100" value="80"> <span id="s2heatOut">80</span></label>
+        <div class="mmg-heat mmg-heat--css" style="--heat:.8;--sweet-from:.7;--sweet-to:.9"><div class="fill"></div><div class="sweet"></div><div class="over"></div></div>
+        <b>Heat bar (SVG layers, then CSS fallback)</b>
+      </div>
+      <div class="cell" style="gap:10px;padding:12px 16px">
+        <div class="mmg-order" id="s2order" style="--left:.6">
+          <img class="ingot" src="items/item_ingot_iron.svg" alt="">
+          <div class="text"><div class="amount">12 Iron Ingot</div><div class="bonus">+50% · 180 coin</div><div class="left" id="s2left">27 s left</div></div>
+          <svg class="ring" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" pathLength="100"/></svg>
+          <button class="mmg-button mmg-button--primary">Fill</button>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;font-size:12px"><img src="items/item_ingot_copper.svg" width="48"><img src="items/item_ingot_iron.svg" width="48"><img src="items/item_ingot_steel.svg" width="48"><span style="position:relative;display:inline-block;width:40px;height:40px"><img src="nodes/node_station_owned.svg" width="40" style="position:absolute;inset:0;filter:sepia(1) saturate(4) hue-rotate(-10deg)"><img src="ui/ui_order_badge.svg" width="20" style="position:absolute;right:-6px;top:-6px"></span> badge</div>
+        <b>Merchant order card (280 x 72)</b>
+      </div>
+    </div>
   </section>
 </main>
 <svg width="0" height="0" style="position:absolute">
@@ -322,6 +384,128 @@ render();
 drawSheet();
 drawIcons();
 drawLines();
+
+// ---------------------------------------------------------------------------------------------
+// Set 2: sprite sheets, animated from manifest.sprites (the same rules the game should use).
+// ---------------------------------------------------------------------------------------------
+const SP = M.sprites;
+const imgs = {};
+const spImg = (src) => (imgs[src] ??= Object.assign(new Image(), { src }));
+const motion = () => document.getElementById('motion').checked;
+/** Frame index for an animation at time t (s). One-shot animations hold the last frame, then restart after a pause. */
+function frameAt(a, t, hold = 0.9) {
+  if (!motion()) return 0;
+  const dur = a.frames / a.fps;
+  if (a.loop) return Math.floor(t * a.fps) % a.frames;
+  const tt = t % (dur + hold);
+  return Math.min(a.frames - 1, Math.floor(tt * a.fps));
+}
+function drawSprite(ctx, id, anim, x, y, t, { scale = 0.5, overlay, flip = false } = {}) {
+  const s = SP[id];
+  const a = s.anims[anim] ?? s.anims.idle;
+  const f = frameAt(a, t);
+  const cols = a.cols ?? a.frames;
+  const [fw, fh] = s.frame;
+  const sx = (f % cols) * fw;
+  const sy = (a.row + Math.floor(f / cols)) * fh;
+  const dx = x - s.anchor[0] * fw * scale;
+  const dy = y - s.anchor[1] * fh * scale;
+  const files = [a.file ?? s.sheet, ...(overlay ? [s.overlays[overlay]] : [])];
+  ctx.save();
+  if (flip) { ctx.translate(x * 2, 0); ctx.scale(-1, 1); }
+  for (const file of files) ctx.drawImage(spImg(file), sx, sy, fw, fh, dx, dy, fw * scale, fh * scale);
+  ctx.restore();
+}
+const WAVES = [['imp'], ['cinder_hound', 'imp'], ['halo_sentinel'], ['wrath_fiend'], ['seraph_herald', 'halo_sentinel']];
+const CYCLE = ['idle', 'attack', 'idle', 'cleave', 'hit', 'idle', 'victory'];
+const sel = (id) => document.getElementById(id).value;
+const arenaImg = spImg(M.arena.file);
+function pilgrimAnim(t) {
+  const v = sel('s2anim');
+  if (v !== 'cycle') return [v, t];
+  const step = 1.4;
+  const i = Math.floor(t / step) % CYCLE.length;
+  return [CYCLE[i], t % step];
+}
+function drawScene(t) {
+  const c = document.getElementById('s2scene').getContext('2d');
+  c.clearRect(0, 0, 960, 360);
+  c.drawImage(arenaImg, 0, 0, 960, 360);
+  const gy = M.arena.groundY / 2;
+  const [pa, pt] = pilgrimAnim(t);
+  drawSprite(c, 'pilgrim', pa, M.arena.pilgrimX / 2, gy, pt, { overlay: sel('s2weapon') });
+  const wave = WAVES[+sel('s2wave')];
+  const fa = sel('s2foeAnim');
+  wave.forEach((id, i) => {
+    const boss = SP[id].boss;
+    const x = (boss ? M.arena.bossX : M.arena.foeX[i + (wave.some((w) => SP[w].boss) ? 1 : 0)]) / 2;
+    const anim = SP[id].anims[fa] ? fa : 'idle';
+    drawSprite(c, id, anim, boss ? x + 40 : x, gy, t + i * 0.37);
+  });
+}
+// The Pilgrim's animations, one canvas each.
+const pc = document.getElementById('s2pilgrim');
+const pilgrimCanvases = Object.keys(SP.pilgrim.anims).map((anim) => {
+  const d = document.createElement('div');
+  d.className = 'cell';
+  d.innerHTML = `<canvas width="128" height="128"></canvas><b>${anim}</b><span>${SP.pilgrim.anims[anim].frames} frames · ${SP.pilgrim.anims[anim].fps} fps</span>`;
+  pc.append(d);
+  return [anim, d.querySelector('canvas')];
+});
+// Enemies: one row each.
+const ec = document.getElementById('s2enemies');
+const enemyCanvases = [];
+for (const id of ['imp', 'cinder_hound', 'halo_sentinel', 'wrath_fiend', 'seraph_herald']) {
+  const s = SP[id];
+  const row = document.createElement('div');
+  row.className = 'enemy-row';
+  row.innerHTML = `<div class="t">${s.name}<small>${s.faction}${s.boss ? ' · boss' : ''} · ${s.frame[0] / 2} x ${s.frame[1] / 2}</small></div>`;
+  for (const [anim, a] of Object.entries(s.anims)) {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.innerHTML = `<canvas width="${s.frame[0] / 2}" height="${s.frame[1] / 2}"></canvas><b>${anim}</b><span>${a.frames} frames · ${a.fps} fps</span>`;
+    row.append(d);
+    enemyCanvases.push([id, anim, d.querySelector('canvas')]);
+  }
+  ec.append(row);
+}
+// Items.
+const ic = document.getElementById('s2items');
+ic.innerHTML = `<div></div><div class="h">Copper</div><div class="h">Iron</div><div class="h">Steel</div>` +
+  [['Weapon', ['copper_blade', 'iron_sword', 'steel_glaive']], ['Armour', ['copper_mail', 'iron_plate', 'steel_aegis']], ['Charm', ['copper_ward', 'iron_ward', 'steel_halo']], ['Ingot', ['ingot_copper', 'ingot_iron', 'ingot_steel']]]
+    .map(([slot, ids]) => `<div class="t" style="font:600 13px var(--mmg-font-title);color:var(--mmg-ivory)">${slot}</div>` + ids.map((id) => `<div class="it"><img src="${M.items[id].svg}" width="${id.startsWith('ingot') ? 48 : 96}" height="${id.startsWith('ingot') ? 48 : 96}" alt="${id}">${id.replace(/_/g, ' ')}</div>`).join('')).join('');
+// Heat slider.
+const heatIn = document.getElementById('s2heatIn');
+heatIn.oninput = () => { document.querySelectorAll('.mmg-heat').forEach((h) => h.style.setProperty('--heat', heatIn.value / 100)); document.getElementById('s2heatOut').textContent = heatIn.value; };
+function tick(ms) {
+  const t = ms / 1000;
+  drawScene(t);
+  for (const [anim, cv] of pilgrimCanvases) {
+    const c = cv.getContext('2d');
+    c.clearRect(0, 0, 128, 128);
+    drawSprite(c, 'pilgrim', anim, SP.pilgrim.anchor[0] * 128, SP.pilgrim.anchor[1] * 128, t, { overlay: sel('s2weapon') });
+  }
+  for (const [id, anim, cv] of enemyCanvases) {
+    const c = cv.getContext('2d');
+    const s = SP[id];
+    c.clearRect(0, 0, cv.width, cv.height);
+    drawSprite(c, id, anim, s.anchor[0] * cv.width, s.anchor[1] * cv.height, t);
+  }
+  const dc = document.getElementById('s2dummy').getContext('2d');
+  dc.clearRect(0, 0, 300, 150);
+  const swing = t % 1.2;
+  drawSprite(dc, 'pilgrim', 'attack', 90, 140, swing, { overlay: sel('s2weapon') });
+  drawSprite(dc, 'training_dummy', swing > 0.25 && swing < 0.55 ? 'hit' : 'idle', 220, 140, swing - 0.25);
+  const left = motion() ? 1 - ((t / 45) % 1) : 0.6;
+  document.getElementById('s2order').style.setProperty('--left', left.toFixed(3));
+  document.getElementById('s2left').textContent = `${Math.ceil(left * 45)} s left`;
+  requestAnimationFrame(tick);
+}
+await Promise.all(Object.values(imgs).map((i) => i.decode().catch(() => {})));
+[M.sprites.pilgrim.sheet, ...Object.values(M.sprites.pilgrim.overlays)].forEach(spImg);
+for (const s of Object.values(SP)) if (s.anims) for (const a of Object.values(s.anims)) spImg(a.file ?? s.sheet);
+await Promise.all(Object.values(imgs).map((i) => i.decode().catch(() => {})));
+requestAnimationFrame(tick);
 document.body.dataset.ready = '1';
 </script>
 </body>

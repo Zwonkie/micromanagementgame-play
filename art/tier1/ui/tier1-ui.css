@@ -159,3 +159,33 @@
 .mmg-bar > .fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(232, 196, 106, 0.35), var(--mmg-accent)); }
 .mmg-bar > .sweet { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--mmg-ivory); border-right: 2px solid var(--mmg-ivory); background: rgba(255, 243, 196, 0.1); }
 .mmg-bar > .over { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(45deg, rgba(179, 38, 58, 0.55) 0 3px, transparent 3px 7px); }
+
+/* ---------------------------------------------------------------------------------------------
+   Set 2 (ZWO-19): Heat bar and merchant order card.
+   --------------------------------------------------------------------------------------------- */
+
+/* Heat bar, 240 x 24, from three stacked SVG layers. Set --heat (0..1) on .mmg-heat.
+   The well runs from 2.083% to 97.917% of the width; zone marks are baked at 70 / 90 / 100%. */
+.mmg-heat { position: relative; width: 240px; height: 24px; background: url(ui_heat_track.svg) 0 0 / 100% 100% no-repeat; }
+.mmg-heat > .fill,
+.mmg-heat > .overlay { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
+.mmg-heat > .fill { background-image: url(ui_heat_fill.svg); clip-path: inset(0 calc(97.917% - var(--heat, 0) * 95.833%) 0 0); }
+.mmg-heat > .overlay { background-image: url(ui_heat_overlay.svg); }
+.mmg-heat > .needle { position: absolute; top: 0; width: 8px; height: 24px; left: calc(2.083% + var(--heat, 0) * 95.833%); transform: translateX(-50%); background: url(ui_heat_needle.svg) 0 0 / 100% 100% no-repeat; }
+/* CSS-only fallback if the bands change in config: put the band edges in --sweet-from / --sweet-to (0..1). */
+.mmg-heat--css { background: rgba(13, 11, 22, 0.85); border: 1px solid var(--mmg-gold-soft); border-radius: 3px; }
+.mmg-heat--css > .fill { background: linear-gradient(90deg, #5a1a22, #b3502a 45%, var(--mmg-forge) 72%, #ffd27a 90%, var(--mmg-ivory)); background-size: 240px 100%; clip-path: inset(0 calc(100% - var(--heat, 0) * 100%) 0 0); }
+.mmg-heat--css > .sweet { position: absolute; top: -3px; bottom: -3px; left: calc(var(--sweet-from) * 100%); width: calc((var(--sweet-to) - var(--sweet-from)) * 100%); border-left: 2px solid var(--mmg-ivory); border-right: 2px solid var(--mmg-ivory); }
+.mmg-heat--css > .over { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--sweet-to) * 100%); background: repeating-linear-gradient(45deg, rgba(42, 10, 18, 0.8) 0 2px, rgba(255, 138, 106, 0.45) 2px 3px, transparent 3px 6px); }
+
+/* Merchant order card, 280 x 72. Slots match ui_order_card.svg (and manifest.forgeUi.orderCard). */
+.mmg-order { position: relative; width: 280px; height: 72px; background: url(ui_order_card.svg) 0 0 / 100% 100% no-repeat; font-family: var(--mmg-font-ui); font-variant-numeric: tabular-nums; color: var(--mmg-text); }
+.mmg-order > .ingot { position: absolute; left: 13px; top: 14px; width: 44px; height: 44px; }
+.mmg-order > .text { position: absolute; left: 68px; top: 13px; width: 108px; line-height: 1.25; }
+.mmg-order > .text .amount { font-size: 13px; color: var(--mmg-ivory); white-space: nowrap; }
+.mmg-order > .text .bonus { font-size: 12px; color: var(--mmg-gold); }
+.mmg-order > .text .left { font-size: 11px; color: var(--mmg-muted); }
+.mmg-order > .ring { position: absolute; left: 184px; top: 21px; width: 30px; height: 30px; overflow: visible; }
+.mmg-order > .ring circle { fill: none; stroke: var(--mmg-gold); stroke-width: 3.5; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 100 * var(--left, 1)); transform: rotate(-90deg); transform-origin: 50% 50%; }
+.mmg-order > .mmg-button { position: absolute; left: 222px; top: 23px; width: 52px; height: 26px; padding: 0; font-size: 13px; }
+/* Badge on the Trade Post node while an order is open: ui_order_badge.svg at 20 x 20, top-right of the node. */

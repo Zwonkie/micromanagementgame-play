@@ -343,5 +343,454 @@
       "licence": "fonts/OFL-inter.txt",
       "features": "tabular-nums"
     }
+  },
+  "sprites": {
+    "note": "Set 2 (ZWO-19). PNG sheets drawn at 2x: show at scale 0.5 for the brief size. Frames are laid out left to right; `row` is the first row of an animation; when `cols` is given the animation wraps onto `rows` rows of `cols` frames (boss only, one file per animation). `anchor` is the feet / floor contact point as a fraction of the frame (put it on the arena floor line). Enemies face left, the Pilgrim faces right. `loop: false` animations hold their last frame.",
+    "pilgrim": {
+      "name": "The Pilgrim",
+      "facing": "right",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.461,
+        0.922
+      ],
+      "sheet": "char/char_pilgrim_body.png",
+      "sheetSize": [
+        1536,
+        1536
+      ],
+      "overlays": {
+        "staff": "char/char_pilgrim_weapon_staff.png",
+        "copper": "char/char_pilgrim_weapon_copper.png",
+        "iron": "char/char_pilgrim_weapon_iron.png",
+        "steel": "char/char_pilgrim_weapon_steel.png"
+      },
+      "overlayRule": "Draw the body, then ONE weapon overlay with the same frame: staff when no weapon is equipped, else copper / iron / steel by the weapon id prefix. The overlay also contains the swing trails.",
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        },
+        "cleave": {
+          "row": 2,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        },
+        "hit": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        "defeat": {
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        "victory": {
+          "row": 5,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "imp": {
+      "name": "Imp",
+      "faction": "demon",
+      "facing": "left",
+      "frame": [
+        192,
+        192
+      ],
+      "anchor": [
+        0.5,
+        0.938
+      ],
+      "sheet": "enemies/enemy_imp.png",
+      "sheetSize": [
+        768,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    "cinder_hound": {
+      "name": "Cinder Hound",
+      "faction": "demon",
+      "facing": "left",
+      "frame": [
+        256,
+        192
+      ],
+      "anchor": [
+        0.508,
+        0.927
+      ],
+      "sheet": "enemies/enemy_cinder_hound.png",
+      "sheetSize": [
+        1024,
+        576
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    "halo_sentinel": {
+      "name": "Halo Sentinel",
+      "faction": "angel",
+      "facing": "left",
+      "frame": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "sheet": "enemies/enemy_halo_sentinel.png",
+      "sheetSize": [
+        1024,
+        960
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    "wrath_fiend": {
+      "name": "Wrath Fiend",
+      "faction": "demon",
+      "facing": "left",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.508,
+        0.945
+      ],
+      "sheet": "enemies/enemy_wrath_fiend.png",
+      "sheetSize": [
+        1024,
+        768
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        "death": {
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      }
+    },
+    "seraph_herald": {
+      "name": "Seraph Herald",
+      "faction": "angel",
+      "boss": true,
+      "facing": "left",
+      "frame": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.961
+      ],
+      "anims": {
+        "idle": {
+          "file": "enemies/enemy_seraph_herald_idle.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cols": 4,
+          "rows": 2
+        },
+        "attack": {
+          "file": "enemies/enemy_seraph_herald_attack.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        },
+        "judgement": {
+          "file": "enemies/enemy_seraph_herald_judgement.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        },
+        "death": {
+          "file": "enemies/enemy_seraph_herald_death.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        }
+      }
+    },
+    "training_dummy": {
+      "name": "Training dummy",
+      "facing": "front",
+      "frame": [
+        192,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.953
+      ],
+      "sheet": "arena/arena_dummy.png",
+      "sheetSize": [
+        384,
+        512
+      ],
+      "anims": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": true
+        },
+        "hit": {
+          "row": 1,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        }
+      }
+    }
+  },
+  "items": {
+    "note": "Coloured item art, not tinted. 192 px (96 on screen), transparent, drawn for a dark panel. Keys are item / material ids from data/tier1/items.json.",
+    "copper_blade": {
+      "svg": "items/item_copper_blade.svg",
+      "png": "items/item_copper_blade.png",
+      "metal": "copper"
+    },
+    "iron_sword": {
+      "svg": "items/item_iron_sword.svg",
+      "png": "items/item_iron_sword.png",
+      "metal": "iron"
+    },
+    "steel_glaive": {
+      "svg": "items/item_steel_glaive.svg",
+      "png": "items/item_steel_glaive.png",
+      "metal": "steel"
+    },
+    "copper_mail": {
+      "svg": "items/item_copper_mail.svg",
+      "png": "items/item_copper_mail.png",
+      "metal": "copper"
+    },
+    "iron_plate": {
+      "svg": "items/item_iron_plate.svg",
+      "png": "items/item_iron_plate.png",
+      "metal": "iron"
+    },
+    "steel_aegis": {
+      "svg": "items/item_steel_aegis.svg",
+      "png": "items/item_steel_aegis.png",
+      "metal": "steel"
+    },
+    "copper_ward": {
+      "svg": "items/item_copper_ward.svg",
+      "png": "items/item_copper_ward.png",
+      "metal": "copper"
+    },
+    "iron_ward": {
+      "svg": "items/item_iron_ward.svg",
+      "png": "items/item_iron_ward.png",
+      "metal": "iron"
+    },
+    "steel_halo": {
+      "svg": "items/item_steel_halo.svg",
+      "png": "items/item_steel_halo.png",
+      "metal": "steel"
+    },
+    "ingot_copper": {
+      "svg": "items/item_ingot_copper.svg",
+      "png": "items/item_ingot_copper.png",
+      "metal": "copper"
+    },
+    "ingot_iron": {
+      "svg": "items/item_ingot_iron.svg",
+      "png": "items/item_ingot_iron.png",
+      "metal": "iron"
+    },
+    "ingot_steel": {
+      "svg": "items/item_ingot_steel.svg",
+      "png": "items/item_ingot_steel.png",
+      "metal": "steel"
+    }
+  },
+  "portrait": {
+    "svg": "char/char_pilgrim_portrait.svg",
+    "png": "char/char_pilgrim_portrait.png",
+    "size": 256,
+    "pngSize": 512,
+    "note": "Opaque square with its own dark background and gold frame line."
+  },
+  "arena": {
+    "file": "arena/arena_bg.jpg",
+    "size": [
+      1920,
+      720
+    ],
+    "groundY": 572,
+    "pilgrimX": 560,
+    "foeX": [
+      1180,
+      1380,
+      1560
+    ],
+    "bossX": 1400,
+    "note": "Opaque 2x background (960 x 360 on screen). Positions are file px: put sprite anchors on groundY. Scale everything with the background (cover, centred on the floor)."
+  },
+  "forgeUi": {
+    "heatBar": {
+      "size": [
+        480,
+        48
+      ],
+      "track": "ui/ui_heat_track.svg",
+      "fill": "ui/ui_heat_fill.svg",
+      "overlay": "ui/ui_heat_overlay.svg",
+      "needle": "ui/ui_heat_needle.svg",
+      "inner": [
+        10,
+        14,
+        470,
+        36
+      ],
+      "zonesPct": {
+        "sweet": [
+          70,
+          90
+        ],
+        "overheat": [
+          90,
+          100
+        ]
+      },
+      "note": "Stack track, fill (cropped to value: width = inner width x heat/max), overlay. The zone marks are baked at 70/90/100%; if config changes, use the CSS version (.mmg-heat in tier1-ui.css)."
+    },
+    "orderCard": {
+      "size": [
+        560,
+        144
+      ],
+      "file": "ui/ui_order_card.svg",
+      "slots": {
+        "ingotWell": [
+          70,
+          72,
+          46
+        ],
+        "text": [
+          136,
+          22,
+          352,
+          122
+        ],
+        "ring": [
+          398,
+          72,
+          30
+        ],
+        "button": [
+          444,
+          46,
+          548,
+          98
+        ]
+      },
+      "badge": "ui/ui_order_badge.svg",
+      "badgeSize": 40,
+      "note": "Slots are file px (2x): [cx, cy, r] for circles, [x0, y0, x1, y1] for boxes. The countdown arc is drawn by the game over the ring slot (see README)."
+    }
   }
 }

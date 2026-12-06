@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+<defs>
+<linearGradient id="gCoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A6452"/><stop offset="1" stop-color="#47372D"/></linearGradient>
+<linearGradient id="gCoatFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E4036"/><stop offset="1" stop-color="#2E251F"/></linearGradient>
+<linearGradient id="gTrousers" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#544A40"/><stop offset="1" stop-color="#352E29"/></linearGradient>
+<linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8AA88"/><stop offset="1" stop-color="#A87A60"/></linearGradient>
+<linearGradient id="gHood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#665343"/><stop offset="1" stop-color="#3B2F27"/></linearGradient>
+<linearGradient id="gScarf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4605A"/><stop offset="1" stop-color="#7A3634"/></linearGradient>
+<linearGradient id="g_copper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B184"/><stop offset="1" stop-color="#7A4226"/></linearGradient><linearGradient id="g_copper_v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B184"/><stop offset="1" stop-color="#7A4226"/></linearGradient><linearGradient id="g_copper_h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4226"/><stop offset="1" stop-color="#F2B184"/></linearGradient>
+<linearGradient id="g_iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C8F98"/><stop offset="1" stop-color="#3A3C44"/></linearGradient><linearGradient id="g_iron_v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C8F98"/><stop offset="1" stop-color="#3A3C44"/></linearGradient><linearGradient id="g_iron_h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A3C44"/><stop offset="1" stop-color="#8C8F98"/></linearGradient>
+<linearGradient id="g_steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FA6C4"/></linearGradient><linearGradient id="g_steel_v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#8FA6C4"/></linearGradient><linearGradient id="g_steel_h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA6C4"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<linearGradient id="gEmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#B3263A"/></linearGradient>
+<linearGradient id="gDemon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E1A26"/><stop offset="1" stop-color="#2A0A12"/></linearGradient>
+<linearGradient id="gDemonHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A2A34"/><stop offset="1" stop-color="#3A0E18"/></linearGradient>
+<linearGradient id="gHound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A2E"/><stop offset="1" stop-color="#141016"/></linearGradient>
+<linearGradient id="gDivine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8DC"/><stop offset="1" stop-color="#E8C46A"/></linearGradient>
+<linearGradient id="gDivineV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#B8923C"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6A44"/><stop offset="1" stop-color="#4E3A24"/></linearGradient>
+<linearGradient id="gStraw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B870"/><stop offset="1" stop-color="#8E7038"/></linearGradient>
+<linearGradient id="gSack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A08A68"/><stop offset="1" stop-color="#6A5A42"/></linearGradient>
+<radialGradient id="rGlowGold"><stop offset="0" stop-color="#FFF3C4" stop-opacity="0.9"/><stop offset="1" stop-color="#E8C46A" stop-opacity="0"/></radialGradient>
+<radialGradient id="rGlowEmber"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.9"/><stop offset="1" stop-color="#F0A040" stop-opacity="0"/></radialGradient>
+<radialGradient id="rGlowRed"><stop offset="0" stop-color="#FF6A4A" stop-opacity="0.8"/><stop offset="1" stop-color="#B3263A" stop-opacity="0"/></radialGradient>
+<radialGradient id="rGlowIvory"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient>
+<radialGradient id="rGlowBlue"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#8FB8E8" stop-opacity="0"/></radialGradient>
+<filter id="rim" x="-20%" y="-20%" width="140%" height="140%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="1" result="b"/>
+  <feFlood flood-color="#E8D9A8" flood-opacity=".32"/>
+  <feComposite in2="b" operator="in" result="r"/>
+  <feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="rimRed" x="-20%" y="-20%" width="140%" height="140%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
+  <feFlood flood-color="#FF5A3A" flood-opacity=".45"/>
+  <feComposite in2="b" operator="in" result="r"/>
+  <feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="rimGold" x="-20%" y="-20%" width="140%" height="140%">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="2" result="b"/>
+  <feFlood flood-color="#E8C46A" flood-opacity=".55"/>
+  <feComposite in2="b" operator="in" result="r"/>
+  <feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<filter id="soft6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<radialGradient id="iGlow_copper"><stop offset="0" stop-color="#F0A040" stop-opacity="0.18"/><stop offset="1" stop-color="#F0A040" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="96" cy="96" r="78" fill="url(#iGlow_copper)"/>
+<path d="M46 170a50 7 0 1 0 100 0a50 7 0 1 0 -100 0Z" fill="#000" opacity=".35"/>
+<g filter="url(#rim)"><g transform="translate(96 96) rotate(40) scale(2.3) translate(0 20)"><path d="M2.8 13L2.8 -2A2.8 2.8 0 0 0 -2.8 -2L-2.8 13A2.8 2.8 0 0 0 2.8 13Z" fill="#5A3A26"/><path d="M-3 10L3 8" fill="none" stroke="#8A6040" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-3 6L3 4" fill="none" stroke="#8A6040" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-3 2L3 0" fill="none" stroke="#8A6040" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-3.4 15a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="#7A4226"/><path d="M-7.5 -3.5a7.5 3 0 1 0 15 0a7.5 3 0 1 0 -15 0Z" fill="#7A4226" stroke="#4A2716" stroke-width="1"/><path d="M0 -5C-1.1 -5 -4.9 -13.5 -5.5 -16C-6.1 -18.5 -6.5 -26.6 -6 -30C-5.4 -33.4 -1.2 -50 0 -50C1.2 -50 5.5 -33.4 6 -30C6.6 -26.6 6.1 -18.5 5.5 -16C4.9 -13.5 1.1 -5 0 -5Z" fill="url(#g_copper)" stroke="#4A2716" stroke-width="1.2"/><path d="M0 -7L0 -44" fill="none" stroke="#4A2716" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><path d="M-2.5 -12Q-4.2 -26 -0.8 -44" fill="none" stroke="#FFD2A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></g></g>
+</svg>
