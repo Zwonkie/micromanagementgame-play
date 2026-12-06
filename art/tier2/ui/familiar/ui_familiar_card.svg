@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="128" viewBox="0 0 560 128">
+<defs>
+<linearGradient id="fc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2442"/><stop offset="1" stop-color="#1C1830"/></linearGradient>
+<filter id="fb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<path d="M18 4H542L556 18V110L542 124H18L4 110V18Z" fill="none" stroke="#B48CF0" stroke-width="6" opacity=".3" filter="url(#fb)"/>
+<path d="M18 4H542L556 18V110L542 124H18L4 110V18Z" fill="url(#fc)" stroke="#B48CF0" stroke-width="3"/>
+<path d="M20 9H540L551 20V108L540 119H20L9 108V20Z" fill="none" stroke="#FFF3C4" stroke-width="1" opacity=".35"/>
+<rect x="10" y="10" width="108" height="108" rx="6" fill="#0D0B16" stroke="#E8C46A" stroke-opacity="0.6" stroke-width="2"/>
+<path d="M132 58H548" stroke="#B48CF0" stroke-width="1" opacity=".45"/>
+</svg>

@@ -161,7 +161,9 @@
     "hallowed_might": "icons/icon_hallowed_might.svg",
     "hallowed_vigour": "icons/icon_hallowed_vigour.svg",
     "hallowed_ward": "icons/icon_hallowed_ward.svg",
-    "hallowed_haste": "icons/icon_hallowed_haste.svg"
+    "hallowed_haste": "icons/icon_hallowed_haste.svg",
+    "dock": "icons/icon_dock.svg",
+    "astrolabe": "icons/icon_astrolabe.svg"
   },
   "iconsNote": "Keys are node ids from data/tier2/nodes.json. The four Gateways share one icon, tinted by sector; so do the two Starpaths.",
   "materialIcons": {
@@ -260,6 +262,21 @@
       "svg": "items/item_ingot_starsilver.svg",
       "png": "items/item_ingot_starsilver.png",
       "metal": "starsilver"
+    },
+    "astral_glaive": {
+      "svg": "items/item_astral_glaive.svg",
+      "png": "items/item_astral_glaive.png",
+      "metal": "starsilver"
+    },
+    "astral_plate": {
+      "svg": "items/item_astral_plate.svg",
+      "png": "items/item_astral_plate.png",
+      "metal": "starsilver"
+    },
+    "astral_crown": {
+      "svg": "items/item_astral_crown.svg",
+      "png": "items/item_astral_crown.png",
+      "metal": "starsilver"
     }
   },
   "ui": {
@@ -268,7 +285,8 @@
   "sets": [
     "Set 1 (ZWO-53): palette additions, new node shapes and overlays, first-hour icons.",
     "Set 2 (ZWO-59): Hunting Grounds enemies, the travelling Pilgrim, ground backdrops, the Rally button, far-zoom badges, step-2 effects, icons #25-32, #36, #37, #43.",
-    "Set 3 (ZWO-64): Forge II icons #19-24; step 4 icons #9-12, #38-42, #44; the small Stance icons; the four Familiars (sprites and portraits)."
+    "Set 3 (ZWO-64): Forge II icons #19-24; step 4 icons #9-12, #38-42, #44 and the small Stance icons; the four Familiars (sprites, portraits); Astral gear and the Astral Glaive overlay; the cast pose, ability casts and Stance auras; the Familiar post card and the \"Familiar asleep\" badge; effects for Familiar bind and wake-up, Sunder, Warding Veil and Hallowed Brand.",
+    "Set 4 (ZWO-70): step 5 icons #13 Dock and #14 Astrolabe; the Seraph Arbiter and the Abyss Arbiter."
   ],
   "sprites": {
     "note": "Set 2 (ZWO-59). Same format as ../tier1/manifest.json `sprites`: PNG sheets drawn at 2x (show at 0.5 for the brief size, or at the arena layout scale); frames left to right; `row` = first row of an animation; `cols` wraps (boss only: one file per animation, each with its `file` and `sheetSize`); `anchor` = feet / floor point as a fraction of the frame. Enemies face left, the Pilgrim faces right. `loop: false` animations hold their last frame. Keys are enemy ids from data/tier2/combat.json.",
@@ -529,6 +547,146 @@
         }
       },
       "note": "One sheet with the pack, lantern and walking staff in it: no weapon overlay. Same size and anchor as the Tier 1 Pilgrim. Loop `walk` in place while a run travels, and move the sprite (or scroll the backdrop) at about 40 screen px per second at 100% so the feet do not slide. Reduce motion: hold frame 0 and move him without the loop."
+    },
+    "seraph_arbiter": {
+      "name": "Seraph Arbiter",
+      "faction": "angel",
+      "boss": true,
+      "facing": "left",
+      "frame": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.5,
+        0.961
+      ],
+      "anims": {
+        "idle": {
+          "file": "enemies/enemy_seraph_arbiter_idle.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "attack": {
+          "file": "enemies/enemy_seraph_arbiter_attack.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "heal": {
+          "file": "enemies/enemy_seraph_arbiter_heal.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "death": {
+          "file": "enemies/enemy_seraph_arbiter_death.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        }
+      },
+      "healAnim": "heal",
+      "note": "Set 4 (ZWO-70). A faceless spindle of gold whose drooping wings are the beam of a balance, a pan of light on three threads from each wing tip. `idle` tips the balance; `attack` lances light from its core and tips the front pan; play `heal` when its heal ticks matter to the player (e.g. every 3 s while an ally is below full HP), with the set-2 effect `chorister_beam` to the Abyss Arbiter if you want the link shown. It floats: the anchor is the pool of light under it."
+    },
+    "abyss_arbiter": {
+      "name": "Abyss Arbiter",
+      "faction": "demon",
+      "boss": true,
+      "facing": "left",
+      "frame": [
+        512,
+        512
+      ],
+      "anchor": [
+        0.527,
+        0.961
+      ],
+      "anims": {
+        "idle": {
+          "file": "enemies/enemy_abyss_arbiter_idle.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 6,
+          "loop": true,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "attack": {
+          "file": "enemies/enemy_abyss_arbiter_attack.png",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "windup": {
+          "file": "enemies/enemy_abyss_arbiter_windup.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        },
+        "death": {
+          "file": "enemies/enemy_abyss_arbiter_death.png",
+          "row": 0,
+          "frames": 8,
+          "fps": 8,
+          "loop": false,
+          "cols": 4,
+          "rows": 2,
+          "sheetSize": [
+            2048,
+            1024
+          ]
+        }
+      },
+      "windupAnim": "windup",
+      "note": "Set 4 (ZWO-70). The Seraph's dark twin: cracked obsidian, one long horn and one snapped stump, a huge arm swinging a burning pan on a chain, a broken wing with a snapped chain. `windup` is the tell before its big hit (ability `abyssal_blow`, every 12 s): frames 0-4 raise the pan over its shoulder while the fire heats to white, frame 5 swings, frame 6 is the impact. At 8 fps start it 0.75 s before the hit so frame 6 lands on it (the same timing as the Executioner), and play the set-2 effect `executioner_windup` on the Pilgrim at the same moment (it lines up). Use `attack` for its normal hits: a low sideways swing, no raise and no white heat, so the two read apart."
     }
   },
   "backdrops": {
@@ -607,7 +765,9 @@
     "size": 64,
     "showPx": 32,
     "rally_ready": "ui/badges/badge_rally_ready.svg",
-    "expedition_losing": "ui/badges/badge_expedition_losing.svg"
+    "expedition_losing": "ui/badges/badge_expedition_losing.svg",
+    "familiar_asleep": "ui/badges/badge_familiar_asleep.svg",
+    "familiarAsleepNote": "Set 3 (ZWO-64). On a Familiar node (and on the Summoning Circle node if any Familiar sleeps) while its upkeep is unpaid. A dashed diamond (the Familiar node shape), unlike the round seal and the pennant, with a closed eye and three violet motes."
   },
   "effects": {
     "note": "Set 2 (ZWO-59). Same sheet rules as ../tier1/manifest.json `effects` (2x frames, `row` / `cols` layout, one-shots end transparent, normal alpha blending). The two strip effects (512 x 128 frames) are stretched along a line: anchor at the left end, rotate to the target, scale x to the length.",
@@ -714,6 +874,240 @@
         "holdSec": 0.7,
         "fadeSec": 0.2,
         "note": "Hold the \"ring closed, blade over him\" frame until the hit; no motion."
+      }
+    },
+    "cast": {
+      "name": "Ability cast flourishes (Sunder, Warding Veil, Hallowed Brand)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.461,
+        0.922
+      ],
+      "sheet": "fx/fx_cast.png",
+      "sheetSize": [
+        1536,
+        768
+      ],
+      "anims": {
+        "sunder": {
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        },
+        "warding_veil": {
+          "row": 1,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        },
+        "hallowed_brand": {
+          "row": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      },
+      "where": "On the Pilgrim, same anchor and frame index as `pilgrimCast` (one row per ability id). Sunder: shards gather at the hand, then a jagged bolt runs forward to the front foe. Warding Veil: a line of light rises round him (start `veil.on` on frame 3). Hallowed Brand: a seal glows on the palm and flies forward as a burning disc (start `brand.stamp` on each foe on frame 4).",
+      "layer": "over the Pilgrim",
+      "reduceMotion": {
+        "frame": 3,
+        "holdSec": 0.25,
+        "fadeSec": 0.2
+      }
+    },
+    "familiar_bind": {
+      "name": "Familiar bind (the circle lights up)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_familiar_bind.png",
+      "sheetSize": [
+        1280,
+        512
+      ],
+      "anims": {
+        "bind": {
+          "row": 0,
+          "frames": 10,
+          "fps": 12,
+          "loop": false,
+          "cols": 5,
+          "rows": 2
+        }
+      },
+      "where": "Tree view, centred on the Familiar node when it is bought (bound), and in the Circle window over its portrait. A violet ring draws itself, six marks light one by one, the centre flares and closes. Ends transparent.",
+      "layer": "over the node",
+      "reduceMotion": {
+        "frame": 6,
+        "holdSec": 0.3,
+        "fadeSec": 0.3
+      }
+    },
+    "familiar_wake": {
+      "name": "Familiar wake-up",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.859
+      ],
+      "sheet": "fx/fx_familiar_wake.png",
+      "sheetSize": [
+        1024,
+        512
+      ],
+      "anims": {
+        "wake": {
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        }
+      },
+      "where": "On the Familiar sprite (anchor on its feet, at its sprite scale) when its upkeep is paid again and it leaves `sleep`, and over its card portrait at 0.5 scale. The three violet sleep motes rise and burst, a ring runs out on the ground, a flash at head height.",
+      "layer": "over the Familiar",
+      "reduceMotion": {
+        "frame": 4,
+        "holdSec": 0.2,
+        "fadeSec": 0.2
+      }
+    },
+    "sunder_crack": {
+      "name": "Sunder crack (armour broken)",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_sunder_crack.png",
+      "sheetSize": [
+        1024,
+        512
+      ],
+      "anims": {
+        "crack": {
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": false,
+          "cols": 4,
+          "rows": 2
+        }
+      },
+      "where": "On the foe hit by Sunder, centred on its body (as hit_spark). A plate of light cracks down the middle and falls apart in shards: the same broken plate as the Sunder icon.",
+      "layer": "over the sprites",
+      "reduceMotion": {
+        "frame": 3,
+        "holdSec": 0.2,
+        "fadeSec": 0.2
+      }
+    },
+    "veil": {
+      "name": "Warding Veil shield: on, hold, break",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.461,
+        0.922
+      ],
+      "sheet": "fx/fx_veil.png",
+      "sheetSize": [
+        2048,
+        768
+      ],
+      "anims": {
+        "on": {
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "cols": 8,
+          "rows": 1
+        },
+        "hold": {
+          "row": 1,
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cols": 8,
+          "rows": 1
+        },
+        "break": {
+          "row": 2,
+          "frames": 8,
+          "fps": 14,
+          "loop": false,
+          "cols": 8,
+          "rows": 1
+        }
+      },
+      "where": "On the Pilgrim (same anchor and scale as his sprite). Play `on`, then loop `hold` while the shield has points, then `break` when it is used up (or `on` reversed at 2x if it simply runs out). The Aegis Wisp shield can use the same sheet.",
+      "layer": "over the Pilgrim",
+      "reduceMotion": {
+        "frame": 0,
+        "holdSec": 0,
+        "fadeSec": 0,
+        "note": "Show `hold` frame 0 without looping; for `break` show frame 2 for 0.2 s."
+      }
+    },
+    "brand": {
+      "name": "Hallowed Brand: stamp, burn",
+      "frame": [
+        256,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "sheet": "fx/fx_brand.png",
+      "sheetSize": [
+        1536,
+        512
+      ],
+      "anims": {
+        "stamp": {
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false,
+          "cols": 6,
+          "rows": 1
+        },
+        "burn": {
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "cols": 6,
+          "rows": 1
+        }
+      },
+      "where": "On every foe Brand hits (target all), centred on its body. Play `stamp` once, then loop `burn` for the burn time (`burnSec`). The seal is the Brand icon's mark (a lozenge in a ring). Draw `burn` at alpha 0.6 while only the anti-heal is left (after the burn, up to `antiHealSec`).",
+      "layer": "over the sprites",
+      "reduceMotion": {
+        "frame": 1,
+        "holdSec": 0.2,
+        "fadeSec": 0.2,
+        "note": "For `burn`, hold frame 0."
       }
     }
   },
@@ -935,5 +1329,160 @@
       },
       "icon": "icons/icon_familiar_censer_moth.svg"
     }
+  },
+  "pilgrimOverlays": {
+    "note": "Set 3 (ZWO-64). The Astral Glaive weapon overlay for the Tier 1 `sprites.pilgrim` (../tier1/manifest.json): same grid, rows, frames and anchor as char_pilgrim_body.png. Pick it when the weapon is `astral_glaive` (prefix `astral`, metal `ingot_starsilver`), i.e. add `astral` next to staff / copper / iron / steel in the overlay lookup, with the path under art/tier2/.",
+    "astral": "char/char_pilgrim_weapon_astral.png",
+    "sheetSize": [
+      1536,
+      1536
+    ]
+  },
+  "pilgrimCast": {
+    "note": "Set 3 (ZWO-64). The cast pose (§6), shared by Sunder, Warding Veil and Hallowed Brand: one row of 6 frames on the Tier 1 Pilgrim grid (256 frames, same anchor). Play `body` plus the overlay for the equipped weapon (same rule as the Tier 1 overlays, plus `astral`), plus the matching row of `effects.cast` on top, all on the same frame index, when an ability fires. Then back to idle. `hands` = the far hand per frame (file px), where the cast effect starts. Reduce motion: skip the pose, show frame 3 of the cast effect for 0.25 s.",
+    "frame": [
+      256,
+      256
+    ],
+    "anchor": [
+      0.461,
+      0.922
+    ],
+    "fps": 10,
+    "frames": 6,
+    "body": "char/char_pilgrim_cast_body.png",
+    "overlays": {
+      "staff": "char/char_pilgrim_cast_weapon_staff.png",
+      "copper": "char/char_pilgrim_cast_weapon_copper.png",
+      "iron": "char/char_pilgrim_cast_weapon_iron.png",
+      "steel": "char/char_pilgrim_cast_weapon_steel.png",
+      "astral": "char/char_pilgrim_cast_weapon_astral.png"
+    },
+    "sheetSize": [
+      1536,
+      256
+    ],
+    "hands": [
+      [
+        124,
+        160
+      ],
+      [
+        112,
+        150
+      ],
+      [
+        164,
+        140
+      ],
+      [
+        166,
+        141
+      ],
+      [
+        140,
+        160
+      ],
+      [
+        110,
+        178
+      ]
+    ]
+  },
+  "stanceAuras": {
+    "note": "Set 3 (ZWO-64). Stance auras (§6): 4-frame loops on the Pilgrim grid (256 frames, same anchor as the Pilgrim), drawn BEHIND the body while that Stance is set, at alpha 0.85. Subtle by design. They read apart by shape: Zealot a forward-leaning glow with forward strokes, Bulwark a planted glow with a ground ring and two still side posts, Tempest wind lines circling him. Reduce motion: hold frame 0.",
+    "frame": [
+      256,
+      256
+    ],
+    "anchor": [
+      0.461,
+      0.922
+    ],
+    "sheet": "fx/fx_stance_auras.png",
+    "sheetSize": [
+      1024,
+      768
+    ],
+    "anims": {
+      "zealot": {
+        "row": 0,
+        "frames": 4,
+        "fps": 6,
+        "loop": true
+      },
+      "bulwark": {
+        "row": 1,
+        "frames": 4,
+        "fps": 6,
+        "loop": true
+      },
+      "tempest": {
+        "row": 2,
+        "frames": 4,
+        "fps": 6,
+        "loop": true
+      }
+    }
+  },
+  "familiarCard": {
+    "note": "Set 3 (ZWO-64). Familiar post card (§9), 280 x 64 on screen, files 560 x 128. Boxes are file px [x0, y0, x1, y1]. The game draws: the portrait (familiars.<id>.portrait.awake or .asleep) into `portrait`; the name in `name` (Cinzel 600, 15 px, ivory); the post mark (`marks.post_station` or `marks.post_pilgrim`, tinted ivory) in `postMark` and the post text in `post` (Inter 13 px, e.g. \"Smelter\" or \"With the Pilgrim\"); five Bond pips (pipOn up to the Bond level, then pipOff) centred at (cx0 + i * dx, cy), 22 file px each. Use `asleep` while the upkeep is unpaid: dashed border, dim plate, and a closed-eye mark baked in at `asleepMark` (write \"Asleep: pay N ingots\" in `post`).",
+    "size": [
+      560,
+      128
+    ],
+    "showPx": [
+      280,
+      64
+    ],
+    "awake": "ui/familiar/ui_familiar_card.svg",
+    "asleep": "ui/familiar/ui_familiar_card_asleep.svg",
+    "pipOn": "ui/familiar/ui_bond_pip_on.svg",
+    "pipOff": "ui/familiar/ui_bond_pip_off.svg",
+    "slots": {
+      "portrait": [
+        12,
+        12,
+        116,
+        116
+      ],
+      "name": [
+        132,
+        12,
+        396,
+        54
+      ],
+      "postMark": [
+        132,
+        68,
+        172,
+        108
+      ],
+      "post": [
+        180,
+        62,
+        470,
+        112
+      ],
+      "pips": {
+        "cx0": 414,
+        "cy": 34,
+        "dx": 30,
+        "n": 5,
+        "size": 22
+      },
+      "asleepMark": [
+        484,
+        66,
+        548,
+        114
+      ]
+    },
+    "marks": {
+      "post_station": "icons/ui/icon_post_station_20.svg",
+      "post_pilgrim": "icons/ui/icon_post_pilgrim_20.svg",
+      "asleep": "icons/ui/icon_asleep_20.svg"
+    },
+    "marksNote": "20 px on screen (40 px files, 24 grid), white: tint them. `asleep` is the same closed-eye mark for lists and the Circle window."
   }
 }

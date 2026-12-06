@@ -187,3 +187,45 @@ Sources: `art-src/tier2/set3/familiars.mjs`, written by `build-set3.mjs` (after 
 **One family, two factions.** Faction rules are the Tier 1 ones (demons ember and smoke, angels gold light and no face), but all four carry a faint **Bond-violet rim light**, so a Familiar never reads as an enemy of its faction.
 
 **Asleep reads without colour:** eyes shut (or the light banked low on the ground), lying or settled down, the glow dimmed, and three small violet motes drifting up over it (no letters). The asleep portrait adds a dashed ring.
+
+## Part 4: Astral gear, casts, auras, the post card, the badge and the step-4 effects
+
+Sources: `art-src/tier2/set3/gear.mjs`, `fx.mjs`, `ui.mjs`, written by `build-set3.mjs`. Contact sheet: `preview-set3.html` (`node art-src/tier2/preview-set3.mjs`). `build.mjs` now keeps the item keys that later sets add to `manifest.items`.
+
+### Astral gear (`manifest.items`, `manifest.pilgrimOverlays`)
+
+- `items/item_astral_{glaive,plate,crown}.svg` (+ `.png`), 192 px (96 on screen), the same ground ellipse as the Tier 1 items.
+- **Starsilver vs Steel by shape, not only colour:** Steel is polished curves, sheen bands and fine engraving. Starsilver is **faceted planes** (a light and a dark half on every part), a **star cut right through** the main plate, and a faint starfield of specks. In greyscale the three Astral items still differ from the Steel ones (see the contact sheet).
+- **Astral Glaive:** a long leaf blade of two facets with a star cut through it, a violet-white gem in the socket, two prongs swept *down* along the shaft (no crossguard), a mote that floats off the tip. Its swing trail sheds small stars.
+- **Astral Plate:** an angular cuirass of facets, stepped shard shoulder plates, a star cut through the chest boss.
+- **Astral Crown:** a circlet seen in three-quarter view (an object, not a halo, and not on a head), five tines rising from its front rim, three small gems, a star held over the front.
+- `char/char_pilgrim_weapon_astral.png`: the weapon overlay on the Tier 1 Pilgrim grid (same 6 rows, frames and anchor as `char_pilgrim_body.png`). Pick it for `astral_glaive` (prefix `astral`).
+
+### Casts and Stance auras (`manifest.pilgrimCast`, `manifest.stanceAuras`, `effects.cast`)
+
+- **One cast pose** for all three autocast abilities (the brief allowed this): he plants his feet, lifts the weapon and thrusts the open far hand forward. `char/char_pilgrim_cast_body.png` plus one cast overlay per weapon (`char_pilgrim_cast_weapon_{staff,copper,iron,steel,astral}.png`), 6 frames.
+- `fx/fx_cast.png`: one row per ability, on the same grid and frame index. Each has its own colour **and** shape: **Sunder** ivory and cold lilac, a jagged bolt and angular shards; **Warding Veil** ivory and gold, one smooth oval line rising round him; **Hallowed Brand** a white-gold seal (a lozenge in a ring) that flies off the palm as a burning disc.
+- `fx/fx_stance_auras.png`: 4-frame loops behind the body, alpha 0.85, subtle. **Zealot:** a forward-leaning red-brown glow with forward strokes. **Bulwark:** a planted steel-grey glow with a ground ring and two still side posts. **Tempest:** wind lines circling him. They differ by shape, not only colour.
+
+### Effects (`manifest.effects`)
+
+| Key | Frames | Where |
+|---|---|---|
+| `familiar_bind` | 10 | Tree: on the Familiar node when it is bound. A violet ring draws itself, six marks light in turn, the centre flares and closes. |
+| `familiar_wake` | 8 | On the Familiar sprite (its feet) when the upkeep is paid again: the sleep motes rise and burst, a ring runs out on the ground, a flash at head height. |
+| `sunder_crack` | 8 | On the foe hit by Sunder: a plate of light cracks down the middle (the icon's broken plate) and falls apart in shards. |
+| `veil` | on 6, hold 4 (loop), break 8 | On the Pilgrim: the shell rises from his feet, shimmers while it lasts, cracks and falls away in shards. |
+| `brand` | stamp 6, burn 4 (loop) | On every foe Brand hits: the seal slams on and flares, then small white-gold flames burn round it. |
+
+### Familiar post card and badge (`manifest.familiarCard`, `farBadges.familiar_asleep`)
+
+- `ui/familiar/ui_familiar_card.svg` and `_asleep.svg`, 560 x 128 (280 x 64 on screen), with slots for the portrait, name, post mark and text, and five Bond pips (`ui_bond_pip_on.svg` / `_off.svg`: filled vs open lozenges). Asleep differs by a dashed border, a dim plate and a baked-in closed-eye mark.
+- Marks (20 px, white, tint them): `icons/ui/icon_post_station_20.svg` (an anvil on its block), `icon_post_pilgrim_20.svg` (the walking figure with a staff), `icon_asleep_20.svg` (the closed eye).
+- `ui/badges/badge_familiar_asleep.svg` (64, shown at 32): a **dashed diamond** (the Familiar node's shape) with a closed eye and three violet motes, so it differs from the round Rally seal and the losing pennant by outline.
+
+## Checks done (set 3)
+
+- **Every file in the manifest** (170, Tier 2 sets 1-3) exists and decodes in headless Chromium at the size the manifest gives (`sheetSize` matches for every sheet).
+- **Contact sheet** (`preview-set3.html`): every icon at 48 and 24 px in ivory, sector tint and locked grey; every frame of every new sheet; the Astral overlay over every Tier 1 body row; the cast with each weapon; the auras behind the body; the Veil on the Pilgrim; a scene on the Bastion Steps backdrop at the arena scale; four post cards filled in the way the game would; the badges at 32, 22 px and in greyscale; the Astral gear next to Steel in colour and greyscale.
+- The game cannot show any step 4 art yet (step 4 is not built). The Astral overlay and cast sheets share the Tier 1 Pilgrim grid, so they line up with the body frame for frame (checked in the contact sheet).
+- **Avoid list:** no crossguards (the Glaive's prongs sweep down along the shaft), no halo (the Crown is an object in perspective; the Wisp's ring goes round its whole body), no pentagram or hexagram (the Summoning Circle has six *different* marks between two rings), no crescent moon on the sleep marks (closed eyes and motes instead), no eye-spots on the Moth (lozenges).
