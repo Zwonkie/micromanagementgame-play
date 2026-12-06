@@ -1,0 +1,374 @@
+{
+ "saveVersion": 3,
+ "savedAt": 1796558400000,
+ "seed": 3,
+ "createdAt": 1796553599000,
+ "timeMs": 4801000,
+ "coin": "150000",
+ "insight": "2738.299999999817",
+ "materials": {
+  "ore_copper": 33,
+  "ore_iron": 47,
+  "ingot_copper": 27,
+  "ingot_iron": 86,
+  "ingot_steel": 36,
+  "ore_astral": 60,
+  "ingot_starsilver": 150
+ },
+ "priceLevel": {
+  "ingot_copper": 1,
+  "ingot_iron": 1,
+  "ingot_steel": 1,
+  "ingot_starsilver": 1
+ },
+ "heat": 72,
+ "pumpReadyAtMs": 4792250,
+ "blessedFireEndsAtMs": 4752000,
+ "blessedFireReadyAtMs": 4817000,
+ "order": null,
+ "nextOrderAtMs": 4814000,
+ "ordersCreated": 48,
+ "smelterSlots": [
+  {
+   "recipe": "smelt_copper",
+   "progress": 0.2800000000012668,
+   "loaded": true
+  },
+  {
+   "recipe": "smelt_iron",
+   "progress": 0.32000000000063356,
+   "loaded": true
+  },
+  {
+   "recipe": "smelt_iron",
+   "progress": 0.48000000000060883,
+   "loaded": true
+  }
+ ],
+ "crucible": {
+  "on": true,
+  "progress": 0.8133333333335715,
+  "loaded": true,
+  "extra": []
+ },
+ "nodes": {
+  "root": 1,
+  "purse": 1,
+  "settings": 1,
+  "chronicle": 1,
+  "steady_hands": 2,
+  "small_fortune": 2,
+  "hm_east": 1,
+  "lens": 1,
+  "lodestar": 1,
+  "constellation": 1,
+  "long_vigil": 1,
+  "hm_south_a": 1,
+  "prosperity": 5,
+  "stone_south": 1,
+  "hm_north": 1,
+  "clockwork": 1,
+  "cogwork": 3,
+  "quick_gears": 3,
+  "gauges": 1,
+  "levers": 1,
+  "stone_north": 1,
+  "forge": 1,
+  "ore_cart": 1,
+  "smelter": 1,
+  "trade_post": 1,
+  "stockpile": 1,
+  "bigger_cart": 3,
+  "bigger_bins": 3,
+  "haggler": 5,
+  "merchant_bell": 1,
+  "wider_trade": 1,
+  "bellows": 2,
+  "hotter_coals": 7,
+  "banked_fire": 2,
+  "second_hearth": 1,
+  "blessed_fire": 1,
+  "iron_vein": 1,
+  "fm_b": 1,
+  "third_hearth": 1,
+  "crucible": 1,
+  "flux": 3,
+  "stone_east": 1,
+  "cm_path": 1,
+  "pilgrim": 1,
+  "anvil": 1,
+  "vitality": 7,
+  "might": 7,
+  "armour_stand": 1,
+  "guard": 5,
+  "reliquary": 1,
+  "swiftness": 3,
+  "cleave": 1,
+  "second_wind": 1,
+  "cm_a": 1,
+  "cm_b": 1,
+  "stone_west": 1,
+  "gate_south": 1,
+  "scriptorium": 1,
+  "lectern": 1,
+  "aether_lens": 1,
+  "gate_east": 1,
+  "white_coals": 1,
+  "gate_west": 1,
+  "gate_north": 1,
+  "hunting_grounds": 1,
+  "hunting_post": 1,
+  "gilded_rookery": 1,
+  "rally_horn": 1,
+  "starsilver_smelting": 1
+ },
+ "rolls": {
+  "hm_east": {
+   "stat": "coin.perSec",
+   "op": "add",
+   "value": 0.5,
+   "poolVersion": 1
+  },
+  "hm_south_a": {
+   "stat": "forge.sellPct",
+   "op": "pct",
+   "value": 0.03,
+   "poolVersion": 1
+  },
+  "hm_north": {
+   "stat": "coin.perSec",
+   "op": "add",
+   "value": 0.4,
+   "poolVersion": 1
+  },
+  "am_a": {
+   "stat": "forge.oreBatch",
+   "op": "add",
+   "value": 2,
+   "poolVersion": 1
+  },
+  "fm_a": {
+   "stat": "forge.sellPct",
+   "op": "pct",
+   "value": 0.04,
+   "poolVersion": 1
+  },
+  "fm_c": {
+   "stat": "forge.oreCostPct",
+   "op": "pct",
+   "value": -0.03,
+   "poolVersion": 1
+  },
+  "fm_b": {
+   "stat": "forge.sellPct",
+   "op": "pct",
+   "value": 0.02,
+   "poolVersion": 1
+  },
+  "cm_path": {
+   "stat": "char.atkPct",
+   "op": "pct",
+   "value": 0.05,
+   "poolVersion": 1
+  },
+  "cm_a": {
+   "stat": "char.atkPct",
+   "op": "pct",
+   "value": 0.05,
+   "poolVersion": 1
+  },
+  "cm_b": {
+   "stat": "char.hpPct",
+   "op": "pct",
+   "value": 0.06,
+   "poolVersion": 1
+  }
+ },
+ "revealed": true,
+ "equipment": {
+  "weapon": {
+   "itemId": "steel_glaive",
+   "refine": 2
+  },
+  "armour": {
+   "itemId": "steel_aegis",
+   "refine": 2
+  },
+  "charm": {
+   "itemId": "steel_halo",
+   "refine": 1
+  }
+ },
+ "rules": [
+  {
+   "id": "r1",
+   "node": "ore_cart",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "lte",
+   "value": 15,
+   "action": "buyOre",
+   "params": {
+    "item": "ore_copper",
+    "keep": 0
+   },
+   "sourceParam": "ore_copper",
+   "lastFiredMs": 4800000,
+   "lastSkip": {
+    "reason": "noCoin",
+    "atMs": 856000
+   }
+  },
+  {
+   "id": "r2",
+   "node": "ore_cart",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "lte",
+   "value": 20,
+   "action": "buyOre",
+   "params": {
+    "item": "ore_iron",
+    "keep": 0
+   },
+   "sourceParam": "ore_iron",
+   "lastSkip": {
+    "reason": "noCoin",
+    "atMs": 1036000
+   },
+   "lastFiredMs": 1056000
+  },
+  {
+   "id": "r3",
+   "node": "ore_cart",
+   "enabled": true,
+   "source": "stock",
+   "cmp": "lte",
+   "value": 40,
+   "action": "buyOre",
+   "params": {
+    "item": "ore_iron",
+    "keep": 0
+   },
+   "sourceParam": "ore_iron",
+   "lastSkip": {
+    "reason": "noCoin",
+    "atMs": 2059000
+   },
+   "lastFiredMs": 4793000
+  }
+ ],
+ "nextRuleNo": 4,
+ "autoTimerMs": 500,
+ "pins": [
+  {
+   "nodeId": "purse",
+   "x": 16,
+   "y": 16,
+   "fresh": true
+  },
+  {
+   "nodeId": "lens",
+   "x": 16,
+   "y": 16,
+   "fresh": true
+  }
+ ],
+ "autoPinned": [
+  "purse",
+  "lens"
+ ],
+ "hintsDone": [
+  "tierOpen:trial_1",
+  "tierIntro:2",
+  "oath:stone_south",
+  "oath:stone_east"
+ ],
+ "lifetime": {
+  "coinEarned": "310750.6945400267",
+  "autoUnits": 12684,
+  "vowClicks": 63,
+  "made": {
+   "ore_copper": 0,
+   "ore_iron": 0,
+   "ingot_copper": 7889,
+   "ingot_iron": 5948,
+   "ingot_steel": 1557,
+   "ore_astral": 1100,
+   "ingot_starsilver": 1000
+  },
+  "aether": 12000,
+  "expeditionWins": 520,
+  "binds": 0,
+  "t2StationRuleActions": 0
+ },
+ "challenges": {
+  "trial_1": {
+   "attempts": 1,
+   "won": true,
+   "wonAtMs": 4800000,
+   "lastDefeat": null
+  },
+  "ground_rookery": {
+   "attempts": 0,
+   "won": false,
+   "wonAtMs": null,
+   "lastDefeat": null
+  },
+  "ground_bastion": {
+   "attempts": 0,
+   "won": false,
+   "wonAtMs": null,
+   "lastDefeat": null
+  },
+  "ground_cloister": {
+   "attempts": 0,
+   "won": false,
+   "wonAtMs": null,
+   "lastDefeat": null
+  }
+ },
+ "aether": "8000",
+ "lecterns": [
+  {
+   "recipe": "inscribe_iron",
+   "keep": 40,
+   "progress": 0,
+   "loaded": false,
+   "aligned": false,
+   "waitingSinceMs": null
+  }
+ ],
+ "alignClockMs": 0,
+ "align": null,
+ "oaths": {
+  "stone_south": "guild_charter",
+  "stone_east": "deep_furnace"
+ },
+ "expedition": {
+  "ground": null,
+  "phase": "travel",
+  "endsAtMs": -1,
+  "runIndex": 0,
+  "fight": null,
+  "rallyReadyAtMs": 0,
+  "queued": 0,
+  "winRates": {},
+  "last": null,
+  "stats": {}
+ },
+ "metEnemies": [
+  "cherub",
+  "ash_imp"
+ ],
+ "starHearth": [],
+ "settings": {
+  "numberFormat": "standard",
+  "uiScale": 1,
+  "reduceMotion": false,
+  "damageNumbers": true,
+  "hotkeys": true
+ },
+ "camera": null,
+ "notice": null
+}
