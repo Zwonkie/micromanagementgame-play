@@ -329,6 +329,33 @@
       }
     }
   },
+  "ring2": {
+    "note": "Milestone 3 \"Beyond the Altar\" art part 1 (ZWO-156, M3 plan §6 on ZWO-148). Ring 2 tint = #B48CF0, the existing violet (Tier 2 Bond violet, Tier 3 West jump tint; \"Astral violet\" in the plan): not a new colour. Reuse, not redrawn: enemy tokens, corruption overlays and pips, fog veil, secured rim, sign frames, fx_*.",
+    "tint": "#B48CF0",
+    "icons": {
+      "note": "48 grid, white, tint like any Tier 1 node icon (Ring 2 tint #B48CF0, or ivory). Shape marks so they read apart in greyscale: Bastion Barracks = gatehouse with three banners, the middle (third) one largest; Drill Yard = two crossed padded staves over a ring; Star Forge = anvil with a large four-point star spark; Rookery Loft = slim tower loft with a bird leaving it and a fleck; Choir Bells = two bells swinging apart under a round arch; Hollow Crown (stronghold) = a split crown over an empty pit.",
+      "size": 48,
+      "bastion_barracks": "icons/icon_bastion_barracks.svg",
+      "drill_yard": "icons/icon_drill_yard.svg",
+      "star_forge": "icons/icon_star_forge.svg",
+      "rookery_loft": "icons/icon_rookery_loft.svg",
+      "choir_bells": "icons/icon_choir_bells.svg",
+      "hollow_crown": "icons/icon_hollow_crown.svg"
+    },
+    "campBadge": {
+      "note": "As campBadges: top-right of a camp node, file 64, show 32 px, coloured (no tint). Palisade tent outline. Mark = a broken ring (gap at the upper right, two chipped shards). `held` = blood border, violet mark, palisade stakes; `freed` = gold border, ivory mark, gold star on the roof. The Crown (stronghold) uses this badge too.",
+      "size": 64,
+      "showPx": 32,
+      "held": "badges/badge_camp_ring2.svg",
+      "freed": "badges/badge_camp_ring2_freed.svg",
+      "byCamp": {
+        "brimstone_ford": "ring2",
+        "sunken_choir": "ring2",
+        "hollow_crown": "ring2",
+        "note": "Camp ids are provisional until the M3 data lands; match by camp."
+      }
+    }
+  },
   "files": [
     "icons/icon_rampart.svg",
     "badges/badge_camp_east.svg",
@@ -389,6 +416,14 @@
     "signs/icon_sign_bright_hands.svg",
     "signs/icon_sign_old_lore.svg",
     "signs/icon_sign_second_banner.svg",
-    "signs/arc_star_signs.svg"
+    "signs/arc_star_signs.svg",
+    "icons/icon_bastion_barracks.svg",
+    "icons/icon_drill_yard.svg",
+    "icons/icon_star_forge.svg",
+    "icons/icon_rookery_loft.svg",
+    "icons/icon_choir_bells.svg",
+    "icons/icon_hollow_crown.svg",
+    "badges/badge_camp_ring2.svg",
+    "badges/badge_camp_ring2_freed.svg"
   ]
 }

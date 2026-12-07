@@ -12,7 +12,7 @@ Art for the 2-branch Tabletop-Tree vertical slice, from slice-spec §5.5 (ZWO-10
 node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 ```
 
-## Files (60 SVG)
+## Files (68 SVG)
 
 | # | Item | Files | Use |
 |---|---|---|---|
@@ -32,6 +32,7 @@ node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 | 14 | Fly icons (ZWO-121) | `ui/icon_coin_fly.svg`, `ui/icon_astral_fly.svg` | 32 file, 16 px, coloured. New: no coloured top-bar icon existed at this size. |
 | 15 | Star Sign icons (ZWO-134) | `signs/icon_sign_vanguard.svg`, `signs/icon_sign_bright_hands.svg`, `signs/icon_sign_old_lore.svg`, `signs/icon_sign_second_banner.svg` | 48 grid, white, on the Tier 3 `node_constellation_*` frames (tint `#F4B8D8` or ivory). Vanguard: spear + swallowtail pennant under a star. Bright Hands: open hand with spark flecks. Old Lore: book with a shield crest. Second Banner: two flags on crossed poles. Purse and Hearth reuse `tier3/icons/icon_dawn_purse.svg` and `icon_kept_hearths.svg`. |
 | 16 | Star Signs arc (ZWO-134) | `signs/arc_star_signs.svg` (810 x 1200, 405 x 600 px) | Replaces `ring_star_signs.svg`. Faint dotted open arc Purse → Vanguard → Hearth → Hands → Lore → Banner, glints at each node edge, fading tails at both ends. Top-left at grid (−3.6, −4.3). White, transparent: tint and set alpha. Lines stop 37 css px from each anchor (the frames sit on top). Anchors and order in `manifest.json` → `signs.arc`. |
+| 17 | Ring 2 icons + camp badge (ZWO-156, M3 plan §6) | `icons/icon_bastion_barracks.svg`, `icons/icon_drill_yard.svg`, `icons/icon_star_forge.svg`, `icons/icon_rookery_loft.svg`, `icons/icon_choir_bells.svg`, `icons/icon_hollow_crown.svg`, `badges/badge_camp_ring2.svg`, `badges/badge_camp_ring2_freed.svg` | Icons: 48 grid, white, tint with the Ring 2 tint `#B48CF0` (the existing Bond / West violet, "Astral violet" in the plan; not a new colour) or ivory. Bastion Barracks: gatehouse with three banners, the middle one largest. Drill Yard: crossed padded staves over a ring. Star Forge: anvil with a big star spark. Rookery Loft: tower loft, a bird leaving, a fleck. Choir Bells: two bells under an arch. Hollow Crown (stronghold): a split crown over an empty pit. Badge: as row 2, mark = a broken ring with two chips; held = blood border + violet mark + stakes, freed = gold border + ivory mark + star. Brimstone Ford, Sunken Choir and the Crown all use it. Sources: `art-src/slice/ring2.mjs`. |
 
 ## Not in this set
 
