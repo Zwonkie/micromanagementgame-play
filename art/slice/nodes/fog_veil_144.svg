@@ -8,7 +8,4 @@
 <path d="M-60.3 25.41C-32.87 19.41 -5.45 30.41 31.12 23.41" fill="none" stroke="#B8AFD8" stroke-width="2.79" stroke-linecap="round" opacity="0.39"/>
 <path d="M-64.82 46C-32.57 40 -0.31 51 42.7 44" fill="none" stroke="#B8AFD8" stroke-width="1.94" stroke-linecap="round" opacity="0.3"/>
 <path d="M-54.28 0A54.28 54.28 0 1 0 54.28 0A54.28 54.28 0 1 0 -54.28 0Z" fill="none" stroke="#B8AFD8" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".3"/>
-<circle cx="-12.39" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
-<circle cx="0" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
-<circle cx="12.39" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
 </svg>
