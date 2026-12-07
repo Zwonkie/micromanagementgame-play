@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="-72 -72 144 144">
+<defs><radialGradient id="fog144" cx="0" cy="0" r="72" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#342D52" stop-opacity=".96"/><stop offset="0.74" stop-color="#342D52" stop-opacity=".9"/><stop offset="1" stop-color="#342D52" stop-opacity="0"/></radialGradient></defs>
+<circle r="72" fill="url(#fog144)"/>
+<path d="M-68.57 -43.74C-35.22 -49.74 -1.87 -38.74 42.59 -45.74" fill="none" stroke="#B8AFD8" stroke-width="1.75" stroke-linecap="round" opacity="0.29"/>
+<path d="M-24.39 -26.32C-3.19 -32.32 18.01 -21.32 46.27 -28.32" fill="none" stroke="#B8AFD8" stroke-width="2.91" stroke-linecap="round" opacity="0.38"/>
+<path d="M-42.64 -8.8C-22 -14.8 -1.36 -3.8 26.16 -10.8" fill="none" stroke="#B8AFD8" stroke-width="1.88" stroke-linecap="round" opacity="0.41"/>
+<path d="M-40.06 9.8C-12.85 3.8 14.36 14.8 50.64 7.8" fill="none" stroke="#B8AFD8" stroke-width="2" stroke-linecap="round" opacity="0.29"/>
+<path d="M-60.3 25.41C-32.87 19.41 -5.45 30.41 31.12 23.41" fill="none" stroke="#B8AFD8" stroke-width="2.79" stroke-linecap="round" opacity="0.39"/>
+<path d="M-64.82 46C-32.57 40 -0.31 51 42.7 44" fill="none" stroke="#B8AFD8" stroke-width="1.94" stroke-linecap="round" opacity="0.3"/>
+<path d="M-54.28 0A54.28 54.28 0 1 0 54.28 0A54.28 54.28 0 1 0 -54.28 0Z" fill="none" stroke="#B8AFD8" stroke-width="1.2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".3"/>
+<circle cx="-12.39" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
+<circle cx="0" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
+<circle cx="12.39" cy="2.95" r="3.25" fill="#B8AFD8" opacity=".45"/>
+</svg>

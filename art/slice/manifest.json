@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "set": "Slice (ZWO-107): Tabletop-Tree vertical slice, slice-spec §5.5. Art only; not wired into code.",
+  "style": "Celestial ritual (art brief, tier3-art-needs \"Rules for every set\"). No new palette colours.",
+  "base": "Paths are relative to this folder (art/slice/). Reused, not redrawn: Tier 1-2 node shapes and icons (art/tier1, art/tier2), the Tier 2 grounds and far badges, the 5 enemy sprites, the Alert Pill and jump buttons (art/tier3/ui/helpbar), and the fx_* effects.",
+  "scale": "As Tiers 1-3: drawn at 2x, show at 0.5 scale for 100% zoom. Node overlays are centred on the node (anchor 0.5). UI files are 2x of the css size given.",
+  "icons": {
+    "note": "48 grid, white, tint like any Tier 1 node icon (hub tint #E8D9A8 on the Rampart). The Rampart node uses Tier 1 node type `utility` (120) unless the engineer prefers another hub type.",
+    "rampart": "icons/icon_rampart.svg"
+  },
+  "campBadges": {
+    "note": "Top-right of a camp node, like the Tier 2 far badges: file 64, show 32 px, coloured (no tint). Outline = a palisade tent (not the round seal or the pennant). `held` = enemy camp: blood border, branch mark in the branch tint, palisade stakes at the foot. `freed` = gold border, ivory mark, gold star on the roof. East (Cinder Ridge, Ashen Pass): twin peaks with an ember. South (Weeping Cloister, Gilded Rookery): an arch with a falling drop. The Altar of Ash (stronghold) can use the East badge until it gets its own. The camp node itself: any Tier 1 node shape (suggest `key`, 144) with the Tier 2 ground backdrop in the battle view.",
+    "size": 64,
+    "showPx": 32,
+    "east": {
+      "held": "badges/badge_camp_east.svg",
+      "freed": "badges/badge_camp_east_freed.svg"
+    },
+    "south": {
+      "held": "badges/badge_camp_south.svg",
+      "freed": "badges/badge_camp_south_freed.svg"
+    },
+    "byCamp": {
+      "cinder_ridge": "east",
+      "ashen_pass": "east",
+      "altar_of_ash": "east",
+      "weeping_cloister": "south",
+      "gilded_rookery": "south"
+    }
+  },
+  "tokens": {
+    "note": "Unit pips in the squad chips: file 64, show 32 px (24 px also reads), centred, coloured. Told apart by outline AND mark: Militia = round, pitchfork (hub pale gold); Shieldwall = shield, three shields in a row (East ember); Mage = lozenge, star staff (South teal). Routed = the `routed` file (locked grey, crack, red seal with a broken falling arrow). If you prefer one overlay: draw the normal token at alpha 0.5 and put `routedOverlay` over it. Dismiss x goes on the top-right corner of a pip during Plan (see ui.dismiss).",
+    "size": 64,
+    "showPx": 32,
+    "militia": {
+      "normal": "tokens/token_militia.svg",
+      "routed": "tokens/token_militia_routed.svg"
+    },
+    "shieldwall": {
+      "normal": "tokens/token_shieldwall.svg",
+      "routed": "tokens/token_shieldwall_routed.svg"
+    },
+    "mage": {
+      "normal": "tokens/token_mage.svg",
+      "routed": "tokens/token_mage_routed.svg"
+    },
+    "routedOverlay": "tokens/token_routed_overlay.svg"
+  },
+  "overlays": {
+    "note": "Node overlays, one file per node canvas (Tier 1: 96 bonus/random/unlock/ability, 120 display/utility/station, 144 key/ritual). Coloured, no tint. Centre on the node, scale 0.5. `radius` = the node body radius used (as art/tier3 overlays.remembered).",
+    "radius": {
+      "96": 40,
+      "120": 52,
+      "144": 59
+    },
+    "fog": {
+      "files": {
+        "96": "nodes/fog_veil_96.svg",
+        "120": "nodes/fog_veil_120.svg",
+        "144": "nodes/fog_veil_144.svg"
+      },
+      "layer": "Instead of the node layers, or over them at full alpha: it hides the node. Show only on unrevealed nodes (spec §1.2); fade out over ~0.4 s when the camp is freed (no fade with Reduce motion). Do not draw links into fogged nodes, or draw them at alpha 0.25."
+    },
+    "corruption": {
+      "files": {
+        "96": "nodes/corruption_96.svg",
+        "120": "nodes/corruption_120.svg",
+        "144": "nodes/corruption_144.svg"
+      },
+      "layer": "Over the state layer, under the icon. The icon stays clear (the veins stop short of the centre). Optional slow alpha pulse 0.8-1.0 (none with Reduce motion)."
+    },
+    "corruptionPip": {
+      "files": {
+        "1": "nodes/pip_corruption_1.svg",
+        "2": "nodes/pip_corruption_2.svg",
+        "3": "nodes/pip_corruption_3.svg"
+      },
+      "size": 48,
+      "showPx": 24,
+      "place": "Bottom-right of a corrupted node, on the rim (as the far badges sit top-right). File N = N waves left before it spreads (spec §3.5): lit ring segments = waves left, the numeral is drawn (no font). At 1 the seal has thorns (urgent, reads apart by outline)."
+    },
+    "secured": {
+      "files": {
+        "96": "nodes/secured_rim_96.svg",
+        "120": "nodes/secured_rim_120.svg",
+        "144": "nodes/secured_rim_144.svg"
+      },
+      "layer": "Over the state layer, under the icon and pips. On every node of a Secured branch (spec §3.6), or only on its camps if that is too busy. Solid gold double ring with four small shields on the diagonals (the remembered ring is dotted)."
+    },
+    "securedBadge": {
+      "file": "badges/badge_secured.svg",
+      "size": 64,
+      "showPx": 32,
+      "place": "On the branch chip or at the branch's first camp: a gold shield seal with a wall and gate."
+    }
+  },
+  "cards": {
+    "note": "Order Card faces: file 192 x 256, show 96 x 128 px. The frame is the same for all four; the emblem tells them apart. The game writes the card name in the `title` ribbon (Cinzel 600, ~9 px css, ivory, centred) and draws the chosen branch chip in the `socket` (Hold Branch and Press Frontier only; the others have a star there). Overlays: `selected` over the card of the squad being set; `locked` over Regroup at Root (until Clockwork Mind) and Intercept Threat (until Signal Levers).",
+    "size": [
+      192,
+      256
+    ],
+    "showPx": [
+      96,
+      128
+    ],
+    "slots": {
+      "title": {
+        "x": 96,
+        "y": 184,
+        "w": 148,
+        "h": 26
+      },
+      "socket": {
+        "x": 96,
+        "y": 228,
+        "r": 15
+      }
+    },
+    "faces": {
+      "hold_branch": "cards/card_hold_branch.svg",
+      "press_frontier": "cards/card_press_frontier.svg",
+      "regroup_root": "cards/card_regroup_root.svg",
+      "intercept_threat": "cards/card_intercept_threat.svg"
+    },
+    "selected": "cards/card_selected.svg",
+    "locked": "cards/card_locked.svg"
+  },
+  "ui": {
+    "forecastBands": {
+      "note": "Forecast chip per raid (Likely win / Even / Likely loss), no numbers. 9-slice chip (file 96 x 48, slice 24 file px, border 12 css px: 24 px tall, round ends, centre filled) + a 20 px mark (file 40) at the left, then the label text (Inter 600, 11 px, ivory). Win = gold line, rising chevrons; Even = grey line, balance beam; Loss = red double line, falling chevrons.",
+      "w": 96,
+      "h": 48,
+      "slice": 24,
+      "borderPx": 12,
+      "heightPx": 24,
+      "markPx": 20,
+      "win": {
+        "chip": "ui/chip_band_win.svg",
+        "mark": "ui/mark_band_win.svg"
+      },
+      "even": {
+        "chip": "ui/chip_band_even.svg",
+        "mark": "ui/mark_band_even.svg"
+      },
+      "loss": {
+        "chip": "ui/chip_band_loss.svg",
+        "mark": "ui/mark_band_loss.svg"
+      }
+    },
+    "dismiss": {
+      "note": "Dismiss x on a unit pip during Plan: file 32, show 16 px, top-right corner of the pip. Hide it on the last unit (spec §1.4).",
+      "size": 32,
+      "showPx": 16,
+      "normal": "ui/ui_dismiss.svg",
+      "hover": "ui/ui_dismiss_hover.svg"
+    },
+    "tradeToggle": {
+      "note": "Sell / Hoard toggle on the Trade Post node face: file 96 x 48, show 48 x 24 px, just under the node (centre x, top at the node bottom - 4 px css). Click flips the file. The chosen half is the gold-edged plate: Sell = coin and an outgoing arrow; Hoard = ingots under a lid.",
+      "size": [
+        96,
+        48
+      ],
+      "showPx": [
+        48,
+        24
+      ],
+      "sell": "ui/toggle_trade_sell.svg",
+      "hoard": "ui/toggle_trade_hoard.svg"
+    },
+    "speed": {
+      "note": "Clash speed button: file 64, show 32 px. Show the file of the current speed; click flips it. 2x has a gold double frame so the faster setting reads apart by shape. Hover: brightness 1.15.",
+      "size": 64,
+      "showPx": 32,
+      "1x": "ui/ui_speed_1x.svg",
+      "2x": "ui/ui_speed_2x.svg"
+    }
+  },
+  "files": [
+    "icons/icon_rampart.svg",
+    "badges/badge_camp_east.svg",
+    "badges/badge_camp_east_freed.svg",
+    "badges/badge_camp_south.svg",
+    "badges/badge_camp_south_freed.svg",
+    "tokens/token_militia.svg",
+    "tokens/token_militia_routed.svg",
+    "tokens/token_shieldwall.svg",
+    "tokens/token_shieldwall_routed.svg",
+    "tokens/token_mage.svg",
+    "tokens/token_mage_routed.svg",
+    "tokens/token_routed_overlay.svg",
+    "nodes/fog_veil_96.svg",
+    "nodes/fog_veil_120.svg",
+    "nodes/fog_veil_144.svg",
+    "nodes/corruption_96.svg",
+    "nodes/corruption_120.svg",
+    "nodes/corruption_144.svg",
+    "nodes/pip_corruption_3.svg",
+    "nodes/pip_corruption_2.svg",
+    "nodes/pip_corruption_1.svg",
+    "nodes/secured_rim_96.svg",
+    "nodes/secured_rim_120.svg",
+    "nodes/secured_rim_144.svg",
+    "badges/badge_secured.svg",
+    "cards/card_hold_branch.svg",
+    "cards/card_press_frontier.svg",
+    "cards/card_regroup_root.svg",
+    "cards/card_intercept_threat.svg",
+    "cards/card_selected.svg",
+    "cards/card_locked.svg",
+    "ui/chip_band_win.svg",
+    "ui/mark_band_win.svg",
+    "ui/chip_band_even.svg",
+    "ui/mark_band_even.svg",
+    "ui/chip_band_loss.svg",
+    "ui/mark_band_loss.svg",
+    "ui/ui_dismiss.svg",
+    "ui/ui_dismiss_hover.svg",
+    "ui/toggle_trade_sell.svg",
+    "ui/toggle_trade_hoard.svg",
+    "ui/ui_speed_1x.svg",
+    "ui/ui_speed_2x.svg"
+  ]
+}
