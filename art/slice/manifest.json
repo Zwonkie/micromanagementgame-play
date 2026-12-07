@@ -354,6 +354,112 @@
         "hollow_crown": "ring2",
         "note": "Camp ids are provisional until the M3 data lands; match by camp."
       }
+    },
+    "bastion": {
+      "note": "Forward Bastion node overlays (ZWO-157). Node canvas 144 (Tier 1 `key`), coloured, no tint, centred, scale 0.5, radius as overlays.radius[144]. Layer order: state layer -> frame (or unlinked) -> corruption_144 -> besieged -> icon -> pips / badges. The towers sit on the diagonals: a corruption pip (bottom-right) covers one tower; that is fine.",
+      "size": 144,
+      "showPx": 72,
+      "frame": {
+        "file": "nodes/bastion_frame_144.svg",
+        "use": "Bastion linked: gold wall ring with merlons on the outer edge and four round corner towers (the secured rim is a plain double ring with shields, so they read apart by outline)."
+      },
+      "unlinked": {
+        "file": "nodes/bastion_unlinked_144.svg",
+        "use": "Bastion cut off from the Root (no link path): the same rim, dashed and locked grey #8C82AC, with a broken chain on a dark plate at the bottom. Use instead of `frame`."
+      },
+      "besieged": {
+        "file": "nodes/bastion_besieged_144.svg",
+        "use": "Bastion under siege: eight red spear points around the rim, pointing in, and a faint dotted blood ring. Draw with corruption_144 under it, over frame or unlinked."
+      }
+    },
+    "laneDeep": {
+      "note": "Raid lane into the Bastion (ZWO-157). File 256 x 32, show 128 x 16 css. Horizontal 3-slice: left 32 file px = tail stud, right 64 = double chevron head, middle 32..192 = five 32-px dash cells (repeat `round` so dashes stay whole; `stretch` also works). CSS: border-image: url(lane_deep_arrow.svg) 0 64 0 32 fill / 0 32px 0 16px round; rotate the strip along the lane, head at the Bastion. Shaft 8 file px = 4 css, the Plan arrow weight. Coloured: Ring 2 violet with a dark halo; the double chevron head tells it apart from single-headed arrows in greyscale.",
+      "file": "ui/lane_deep_arrow.svg",
+      "size": [
+        256,
+        32
+      ],
+      "showPx": [
+        128,
+        16
+      ],
+      "slice": {
+        "left": 32,
+        "right": 64
+      },
+      "cell": 32
+    },
+    "signs": {
+      "note": "Ring 2 Star Signs (ZWO-157). Same as signs.icons: 48 grid, white, on the Tier 3 node_constellation_* frames, tint #F4B8D8 or ivory. Bastion Road = a road narrowing to a small crenellated fort, star over it. Deep Lore = the Old Lore book with a broken-ring crest (Old Lore has a shield). Third Banner = three banners fanned from one foot, the middle one a hanging banner (Second Banner is two crossed flags).",
+      "icons": {
+        "bastion_road": "signs/icon_sign_bastion_road.svg",
+        "deep_lore": "signs/icon_sign_deep_lore.svg",
+        "third_banner": "signs/icon_sign_third_banner.svg",
+        "size": 48
+      },
+      "arc": {
+        "file": "signs/arc_star_signs_ring2.svg",
+        "continues": "signs.arc (arc_star_signs.svg) from Second Banner; the first arc file is unchanged",
+        "size": [
+          900,
+          300
+        ],
+        "showPx": [
+          450,
+          150
+        ],
+        "gridBox": {
+          "x0": -0.9,
+          "y0": -5,
+          "x1": 2.1,
+          "y1": -4
+        },
+        "place": "Top-left corner at grid (-0.9, -5.0) (GRID 150 css px), size 450 x 150 css. Same layer, tint and alpha as signs.arc. The first segment starts at Second Banner (outside this box, bottom-left) and is cut by the canvas edge; a fading tail past Third Banner keeps the arc open. Anchors are in grid units from the box top-left (Second Banner is outside the box on purpose).",
+        "anchors": {
+          "second_banner": [
+            -0.4,
+            1.1
+          ],
+          "bastion_road": [
+            0.5,
+            0.6
+          ],
+          "deep_lore": [
+            1.5,
+            0.4
+          ],
+          "third_banner": [
+            2.5,
+            0.6
+          ]
+        },
+        "order": [
+          "second_banner",
+          "bastion_road",
+          "deep_lore",
+          "third_banner"
+        ],
+        "clearRadius": {
+          "filePx": 74,
+          "note": "No line within this radius of an anchor: the node frames sit on top."
+        }
+      }
+    },
+    "squadBanner3": {
+      "file": "tokens/squad_banner_3.svg",
+      "size": [
+        32,
+        48
+      ],
+      "showPx": [
+        16,
+        24
+      ],
+      "why": "The game draws squad_banner.svg as a CSS mask, so squads 1 and 2 differ by colour only (gold #E8C46A vs lilac #B9A8F0, close in greyscale). Squad 3 gets its own silhouette: a three-tailed flag with a lozenge finial. Tint it the same way (mask + backgroundColor). Suggested colour: ivory #FFF3C4 (palette colour, the lightest of the three in greyscale). Same anchor as clash.squadBanner.",
+      "anchor": {
+        "x": 6.5,
+        "y": 46
+      }
     }
   },
   "files": [
@@ -424,6 +530,15 @@
     "icons/icon_choir_bells.svg",
     "icons/icon_hollow_crown.svg",
     "badges/badge_camp_ring2.svg",
-    "badges/badge_camp_ring2_freed.svg"
+    "badges/badge_camp_ring2_freed.svg",
+    "nodes/bastion_frame_144.svg",
+    "nodes/bastion_unlinked_144.svg",
+    "nodes/bastion_besieged_144.svg",
+    "ui/lane_deep_arrow.svg",
+    "signs/icon_sign_bastion_road.svg",
+    "signs/icon_sign_deep_lore.svg",
+    "signs/icon_sign_third_banner.svg",
+    "signs/arc_star_signs_ring2.svg",
+    "tokens/squad_banner_3.svg"
   ]
 }
