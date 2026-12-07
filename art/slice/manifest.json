@@ -176,6 +176,90 @@
       "2x": "ui/ui_speed_2x.svg"
     }
   },
+  "clash": {
+    "note": "March & Clash visuals (ZWO-121, slice-tuning Part 3 on ZWO-117). Drawn at 2x: show every file at half its file size. All centred (anchor 0.5) except the banner. Coloured, no tint, except the banner (white, tint it).",
+    "enemyTokens": {
+      "note": "Raid tokens on the map. Blood-red rim on all three; the plate outline also tells them apart (not colour alone): swarm = small round plate, ash-imp head with two faded imps behind (\"small, many\"); armoured = chamfered square, steel helm with a shield (\"heavy, few\"); brute = spiked ring, the largest and darkest, hooded executioner with an axe (Altar garrison).",
+      "swarm": {
+        "file": "tokens/token_enemy_swarm.svg",
+        "size": 44,
+        "showPx": 22
+      },
+      "armoured": {
+        "file": "tokens/token_enemy_armoured.svg",
+        "size": 56,
+        "showPx": 28
+      },
+      "brute": {
+        "file": "tokens/token_enemy_brute.svg",
+        "size": 72,
+        "showPx": 36
+      }
+    },
+    "squadBanner": {
+      "file": "tokens/squad_banner.svg",
+      "size": [
+        32,
+        48
+      ],
+      "showPx": [
+        16,
+        24
+      ],
+      "tint": "White art with a dark outline: tint with the squad colour (multiply tint keeps the outline dark).",
+      "anchor": {
+        "x": 6.5,
+        "y": 46,
+        "note": "file px: the foot of the pole; in normalised terms (0.2, 0.96)"
+      }
+    },
+    "fx": {
+      "note": "One-shot effects, centred. Suggested motion: scale 0.6 -> 1.0 and fade out over 0.3-0.5 s (spark and poof quicker, burst/crack/freed slower). With Reduce motion: show at full size and fade only.",
+      "clashSpark": {
+        "file": "fx/fx_clash_spark.svg",
+        "size": 64,
+        "showPx": 32,
+        "use": "Where a squad and a raid meet: crossed white blades on a gold spark star."
+      },
+      "enemyPoof": {
+        "file": "fx/fx_enemy_poof.svg",
+        "size": 64,
+        "showPx": 32,
+        "use": "A defeated enemy token: grey-ash smoke puff with ash flecks."
+      },
+      "routDust": {
+        "file": "fx/fx_rout_dust.svg",
+        "size": 64,
+        "showPx": 32,
+        "use": "A knocked-back (Routed) squad: low brown dust kick; the puffs sit in the bottom half, so put the centre on the token centre."
+      },
+      "corruptBurst": {
+        "file": "fx/fx_corrupt_burst.svg",
+        "size": 192,
+        "showPx": 96,
+        "use": "A node turns Corrupted: purple-black blot with tendrils, over the node (fits the 96 px node canvas)."
+      },
+      "breachCrack": {
+        "file": "fx/fx_breach_crack.svg",
+        "size": 256,
+        "showPx": 128,
+        "use": "The Root is breached: red crack lines from the centre, over the Root."
+      },
+      "campFreed": {
+        "file": "fx/fx_camp_freed.svg",
+        "size": 288,
+        "showPx": 144,
+        "use": "A camp is freed: gold ray burst; the centre (r 40 file px) is left clear for the camp badge."
+      }
+    },
+    "flyIcons": {
+      "note": "Fly-to-counter icons: file 32, show 16 px, coloured. New art: the top bar shows no coloured coin / astral icon at this size (set 4 icon_coin_16 is white line art; astral has none). Coin keeps the set 4 coin mark (ring + lozenge).",
+      "coin": "ui/icon_coin_fly.svg",
+      "astral": "ui/icon_astral_fly.svg",
+      "size": 32,
+      "showPx": 16
+    }
+  },
   "files": [
     "icons/icon_rampart.svg",
     "badges/badge_camp_east.svg",
@@ -219,6 +303,18 @@
     "ui/toggle_trade_sell.svg",
     "ui/toggle_trade_hoard.svg",
     "ui/ui_speed_1x.svg",
-    "ui/ui_speed_2x.svg"
+    "ui/ui_speed_2x.svg",
+    "tokens/token_enemy_swarm.svg",
+    "tokens/token_enemy_armoured.svg",
+    "tokens/token_enemy_brute.svg",
+    "tokens/squad_banner.svg",
+    "fx/fx_clash_spark.svg",
+    "fx/fx_enemy_poof.svg",
+    "fx/fx_rout_dust.svg",
+    "fx/fx_corrupt_burst.svg",
+    "fx/fx_breach_crack.svg",
+    "fx/fx_camp_freed.svg",
+    "ui/icon_coin_fly.svg",
+    "ui/icon_astral_fly.svg"
   ]
 }

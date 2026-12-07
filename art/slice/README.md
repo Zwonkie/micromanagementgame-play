@@ -12,7 +12,7 @@ Art for the 2-branch Tabletop-Tree vertical slice, from slice-spec §5.5 (ZWO-10
 node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 ```
 
-## Files (43 SVG)
+## Files (55 SVG)
 
 | # | Item | Files | Use |
 |---|---|---|---|
@@ -27,6 +27,9 @@ node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 | 9 | Dismiss × | `ui/ui_dismiss.svg`, `ui/ui_dismiss_hover.svg` | 32 file, 16 px, top-right of a pip during Plan. Hide it on the last unit. |
 | 10 | Sell / Hoard toggle | `ui/toggle_trade_sell.svg`, `ui/toggle_trade_hoard.svg` | 96 x 48 file, 48 x 24 px, under the Trade Post node. A click flips the file. The chosen half is the gold-edged plate: Sell is a coin with an arrow out, Hoard is ingots under a lid. |
 | 11 | 1× / 2× speed | `ui/ui_speed_1x.svg`, `ui/ui_speed_2x.svg` | 64 file, 32 px. Show the current speed. 2x has two triangles, two dots and a gold double frame. |
+| 12 | March & Clash tokens (ZWO-121) | `tokens/token_enemy_swarm.svg` (44, 22 px), `tokens/token_enemy_armoured.svg` (56, 28 px), `tokens/token_enemy_brute.svg` (72, 36 px), `tokens/squad_banner.svg` (32 x 48, 16 x 24 px) | Raid tokens: blood rim on all; the plate outline tells them apart (swarm round, ash imps; armoured chamfered square, steel helm + shield; brute spiked ring, hooded executioner + axe). The banner is white with a dark outline: tint it with the squad colour; anchor at the pole foot. |
+| 13 | March & Clash fx (ZWO-121) | `fx/fx_clash_spark.svg`, `fx/fx_enemy_poof.svg`, `fx/fx_rout_dust.svg` (64, 32 px), `fx/fx_corrupt_burst.svg` (192, 96 px), `fx/fx_breach_crack.svg` (256, 128 px), `fx/fx_camp_freed.svg` (288, 144 px) | Centred one-shots: crossed blades on a gold star; grey-ash puff; low brown dust kick; purple-black blot with tendrils (over a node); red cracks from the centre (over the Root); gold ray burst with a clear centre for the camp badge. |
+| 14 | Fly icons (ZWO-121) | `ui/icon_coin_fly.svg`, `ui/icon_astral_fly.svg` | 32 file, 16 px, coloured. New: no coloured top-bar icon existed at this size. |
 
 ## Not in this set
 
