@@ -557,7 +557,28 @@
     "icons/icon_star_chart.svg",
     "icons/icon_candle_vigil.svg",
     "badges/badge_camp_side.svg",
-    "badges/badge_camp_side_freed.svg"
+    "badges/badge_camp_side_freed.svg",
+    "icons/icon_iron_bloomery.svg",
+    "icons/icon_star_crucible.svg",
+    "icons/icon_armoury.svg",
+    "icons/icon_master_smith.svg",
+    "icons/icon_market.svg",
+    "icons/icon_archive.svg",
+    "icons/icon_spell_sunder_armour.svg",
+    "icons/icon_spell_warding_circle.svg",
+    "icons/icon_spell_mend.svg",
+    "ui/spellbook_panel.svg",
+    "tokens/tier_pip_copper.svg",
+    "tokens/tier_pip_iron.svg",
+    "tokens/tier_pip_starsilver.svg",
+    "nodes/watchtower_96.svg",
+    "nodes/watchtower_120.svg",
+    "nodes/watchtower_144.svg",
+    "nodes/watchtower_silent_96.svg",
+    "nodes/watchtower_silent_120.svg",
+    "nodes/watchtower_silent_144.svg",
+    "fx/fx_tower_call.svg",
+    "fx/fx_vein_discovered.svg"
   ],
   "expansion": {
     "note": "ZWO-179 node expansion art (ZWO-188, node-spec §3 on ZWO-179). No new palette colours.",
@@ -591,6 +612,95 @@
         "smoke_hollow": "side",
         "bone_orchard": "side",
         "note": "Camp ids are provisional until the ZWO-179 data lands; match by camp."
+      }
+    }
+  },
+  "townLibrary": {
+    "note": "\"The Town and the Library\" (ZWO-223, plan §5 on ZWO-211). No new palette colours. District tints: Town (East) ember #F0A040, Library (South) astral violet #B48CF0 (the Ring 2 violet). Reused, not redrawn: the Copper / Iron / Starsilver ingot icons art/tier1/icons/ui/icon_ingot_copper_16.svg, icon_ingot_iron_16.svg, art/tier2/icons/ui/icon_ingot_starsilver_16.svg (+ _24 and items/item_ingot_*.svg); the tier pips take their colours from those sets.",
+    "tints": {
+      "town": "#F0A040",
+      "library": "#B48CF0"
+    },
+    "metals": {
+      "copper": "#E0915A",
+      "iron": "#A4A8B2",
+      "starsilver": "#DCD8FF"
+    },
+    "icons": {
+      "note": "48 grid, white, tint like any Tier 1 node icon (Town = ember #F0A040, Library = violet #B48CF0, or ivory). Shape marks for greyscale: Iron Bloomery = clay beehive furnace with a glowing arched mouth, bellows nozzle, heat wisps; Star Crucible = tapered crucible with a pouring lip and a big four-point shine over it (replaces icon_star_forge.svg on that node; Star Forge is anvil + star); Armoury = rack with two lozenge-headed spears and a kite shield; Master Smith = anvil with a raised hammer and strike lines; Market = stall with a scalloped awning and hanging scales; Archive (was Ink Well) = bookcase, three rows of scroll ends.",
+      "size": 48,
+      "iron_bloomery": "icons/icon_iron_bloomery.svg",
+      "star_crucible": "icons/icon_star_crucible.svg",
+      "armoury": "icons/icon_armoury.svg",
+      "master_smith": "icons/icon_master_smith.svg",
+      "market": "icons/icon_market.svg",
+      "archive": "icons/icon_archive.svg"
+    },
+    "spells": {
+      "note": "Spell button icons: 48 grid, white, tint Library violet #B48CF0 (ivory when the spell is armed / chosen for the next clash, locked grey #8C82AC when unaffordable or already cast this wave). Show at 24-32 px in a round or square button. Sunder Armour = a helm split by a crack with a star at the strike; Warding Circle = double ring (inner dashed), four lozenge studs, star in the middle; Mend = a banner whose broken pole is bound with three wraps, a rising chevron.",
+      "size": 48,
+      "sunder_armour": "icons/icon_spell_sunder_armour.svg",
+      "warding_circle": "icons/icon_spell_warding_circle.svg",
+      "mend": "icons/icon_spell_mend.svg"
+    },
+    "spellbookPanel": {
+      "note": "Spellbook frame, 9-slice. File 192 x 192, slice 48 file px = border 24 css px; centre filled (dark plate). CSS: border-image: url(spellbook_panel.svg) 48 fill / 24px stretch. Corners: violet stars at the top, gold clasps at the bottom; edge middles are plain lines, so any size works (min 48 x 48 css). Put the title (Cinzel, ivory) inside the top border area or just under it.",
+      "file": "ui/spellbook_panel.svg",
+      "size": [
+        192,
+        192
+      ],
+      "slice": 48,
+      "borderPx": 24
+    },
+    "tierPips": {
+      "note": "Unit tier pips on the squad banner / chip: file 20, show 10 px, coloured, dark outline, centred. One pip per unit type in the squad, the file of its highest tier. Told apart by shape AND colour: copper = round disc, iron = lozenge, starsilver = four-point star. Put them in a row beside the banner, 2 px apart.",
+      "size": 20,
+      "showPx": 10,
+      "copper": "tokens/tier_pip_copper.svg",
+      "iron": "tokens/tier_pip_iron.svg",
+      "starsilver": "tokens/tier_pip_starsilver.svg"
+    },
+    "watchtower": {
+      "note": "Watchtower node art: REPLACES the node layers (shape, state ring and icon) of a towered node; draw it instead of them. Canvas 96 / 120 / 144 like the node it replaces, coloured, no tint, centred, scale 0.5; `radius` as overlays.radius. The tower stands on a stone footing in the node circle and its merlons break out above the rim (they use the canvas margin), so the node reads as \"became a tower\". Lit: gold rim, ember-lit beacon window, gold pennant. Silent (corrupted, not yet cleansed): grey stone, dashed blood rim, dark window with a red slash, a crack, a broken merlon, no pennant, thorned rot veins at the foot. corruption_* and the countdown pip can still go over the silent tower; the selection / hover ring as for any node.",
+      "radius": {
+        "96": 40,
+        "120": 52,
+        "144": 59
+      },
+      "lit": {
+        "96": "nodes/watchtower_96.svg",
+        "120": "nodes/watchtower_120.svg",
+        "144": "nodes/watchtower_144.svg"
+      },
+      "silent": {
+        "96": "nodes/watchtower_silent_96.svg",
+        "120": "nodes/watchtower_silent_120.svg",
+        "144": "nodes/watchtower_silent_144.svg"
+      },
+      "towerable": {
+        "iron_stakes": "town",
+        "banked_coals": "town",
+        "stone_litany": "library",
+        "candle_vigil": "library",
+        "rookery_loft": "library",
+        "choir_bells": "deep",
+        "note": "Use the canvas size of the node type the node already has."
+      }
+    },
+    "fx": {
+      "note": "One-shot effects, centred. Same motion as clash.fx (scale 0.6 -> 1.0 and fade over 0.4-0.6 s; with Reduce motion: full size, fade only).",
+      "towerCall": {
+        "file": "fx/fx_tower_call.svg",
+        "size": 96,
+        "showPx": 48,
+        "use": "A Watchtower calls a squad (at Launch): a gold signal horn with sound arcs and an arrowhead. Drawn pointing RIGHT (+x): rotate it toward the called squad, centre on the tower node (or nudge it ~20 css px out along the angle)."
+      },
+      "veinDiscovered": {
+        "file": "fx/fx_vein_discovered.svg",
+        "size": 64,
+        "showPx": 32,
+        "use": "Glint on the \"New vein discovered\" toast (left of the text) or over the new Metals chip: a rock with a vein seam and a large four-point glint. White: use as is, or tint (mask + backgroundColor) with the metal colour (copper #E0915A, iron #A4A8B2, starsilver #DCD8FF)."
       }
     }
   }
