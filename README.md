@@ -3,4 +3,4 @@
 Play: https://zwonkie.github.io/micromanagementgame-play/
 
 This repository holds only the built game files. The source code is in a private repository.
-Build: `bcc2905`
+Build: `8b68c9b`
