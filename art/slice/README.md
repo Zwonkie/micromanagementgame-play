@@ -12,7 +12,7 @@ Art for the 2-branch Tabletop-Tree vertical slice, from slice-spec §5.5 (ZWO-10
 node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 ```
 
-## Files (55 SVG)
+## Files (60 SVG)
 
 | # | Item | Files | Use |
 |---|---|---|---|
@@ -30,6 +30,8 @@ node art-src/slice/build.mjs && node art-src/slice/preview.mjs
 | 12 | March & Clash tokens (ZWO-121) | `tokens/token_enemy_swarm.svg` (44, 22 px), `tokens/token_enemy_armoured.svg` (56, 28 px), `tokens/token_enemy_brute.svg` (72, 36 px), `tokens/squad_banner.svg` (32 x 48, 16 x 24 px) | Raid tokens: blood rim on all; the plate outline tells them apart (swarm round, ash imps; armoured chamfered square, steel helm + shield; brute spiked ring, hooded executioner + axe). The banner is white with a dark outline: tint it with the squad colour; anchor at the pole foot. |
 | 13 | March & Clash fx (ZWO-121) | `fx/fx_clash_spark.svg`, `fx/fx_enemy_poof.svg`, `fx/fx_rout_dust.svg` (64, 32 px), `fx/fx_corrupt_burst.svg` (192, 96 px), `fx/fx_breach_crack.svg` (256, 128 px), `fx/fx_camp_freed.svg` (288, 144 px) | Centred one-shots: crossed blades on a gold star; grey-ash puff; low brown dust kick; purple-black blot with tendrils (over a node); red cracks from the centre (over the Root); gold ray burst with a clear centre for the camp badge. |
 | 14 | Fly icons (ZWO-121) | `ui/icon_coin_fly.svg`, `ui/icon_astral_fly.svg` | 32 file, 16 px, coloured. New: no coloured top-bar icon existed at this size. |
+| 15 | Star Sign icons (ZWO-134) | `signs/icon_sign_vanguard.svg`, `signs/icon_sign_bright_hands.svg`, `signs/icon_sign_old_lore.svg`, `signs/icon_sign_second_banner.svg` | 48 grid, white, on the Tier 3 `node_constellation_*` frames (tint `#F4B8D8` or ivory). Vanguard: spear + swallowtail pennant under a star. Bright Hands: open hand with spark flecks. Old Lore: book with a shield crest. Second Banner: two flags on crossed poles. Purse and Hearth reuse `tier3/icons/icon_dawn_purse.svg` and `icon_kept_hearths.svg`. |
+| 16 | Star Signs arc (ZWO-134) | `signs/arc_star_signs.svg` (810 x 1200, 405 x 600 px) | Replaces `ring_star_signs.svg`. Faint dotted open arc Purse → Vanguard → Hearth → Hands → Lore → Banner, glints at each node edge, fading tails at both ends. Top-left at grid (−3.6, −4.3). White, transparent: tint and set alpha. Lines stop 37 css px from each anchor (the frames sit on top). Anchors and order in `manifest.json` → `signs.arc`. |
 
 ## Not in this set
 

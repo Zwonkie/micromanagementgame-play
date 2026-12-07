@@ -260,6 +260,75 @@
       "showPx": 16
     }
   },
+  "signs": {
+    "note": "Campaign Loop Star Signs (ZWO-134, post-slice-plan v2 on ZWO-126). Each sign node = the Tier 3 constellation frames (art/tier3/nodes/node_constellation_*) + an icon. Icons: 48 grid, white, tint like any Tier 1 node icon (constellation tint #F4B8D8, or ivory). Purse and Hearth reuse art/tier3/icons/icon_dawn_purse.svg and icon_kept_hearths.svg. Starlight reuses art/tier3/items/item_starlight.svg; Eclipse reuses art/tier3/icons/icon_eclipse.svg and fx/fx_eclipse_sweep.png, fx_relight_pop.png.",
+    "icons": {
+      "purse": "../tier3/icons/icon_dawn_purse.svg",
+      "vanguard": "signs/icon_sign_vanguard.svg",
+      "hearth": "../tier3/icons/icon_kept_hearths.svg",
+      "hands": "signs/icon_sign_bright_hands.svg",
+      "lore": "signs/icon_sign_old_lore.svg",
+      "banner": "signs/icon_sign_second_banner.svg",
+      "size": 48
+    },
+    "arc": {
+      "file": "signs/arc_star_signs.svg",
+      "replaces": "ring_star_signs.svg (no longer a closed ring around The Vow)",
+      "size": [
+        810,
+        1200
+      ],
+      "showPx": [
+        405,
+        600
+      ],
+      "gridBox": {
+        "x0": -3.6,
+        "y0": -4.3,
+        "x1": -0.9,
+        "y1": -0.3
+      },
+      "place": "Put the top-left corner at grid (-3.6, -4.3) (GRID 150 css px), size 405 x 600 css. Under the sign nodes, over the board background. White: tint it (constellation #F4B8D8 or ivory) and set alpha to taste; the lines are already faint (dots at 0.6, glow at 0.07).",
+      "anchors": {
+        "purse": [
+          1.6,
+          3.6
+        ],
+        "vanguard": [
+          0.8,
+          3
+        ],
+        "hearth": [
+          0.4,
+          2.1
+        ],
+        "hands": [
+          0.5,
+          1.1
+        ],
+        "lore": [
+          1.3,
+          0.5
+        ],
+        "banner": [
+          2.3,
+          0.4
+        ]
+      },
+      "order": [
+        "purse",
+        "vanguard",
+        "hearth",
+        "hands",
+        "lore",
+        "banner"
+      ],
+      "clearRadius": {
+        "filePx": 74,
+        "note": "No line within this radius of an anchor: the node frames sit on top."
+      }
+    }
+  },
   "files": [
     "icons/icon_rampart.svg",
     "badges/badge_camp_east.svg",
@@ -315,6 +384,11 @@
     "fx/fx_breach_crack.svg",
     "fx/fx_camp_freed.svg",
     "ui/icon_coin_fly.svg",
-    "ui/icon_astral_fly.svg"
+    "ui/icon_astral_fly.svg",
+    "signs/icon_sign_vanguard.svg",
+    "signs/icon_sign_bright_hands.svg",
+    "signs/icon_sign_old_lore.svg",
+    "signs/icon_sign_second_banner.svg",
+    "signs/arc_star_signs.svg"
   ]
 }
