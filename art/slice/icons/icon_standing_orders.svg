@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+<defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><circle cx="34" cy="34" r="13" fill="#000"/></mask></defs>
+<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g mask="url(#m)"><path d="M9 7V39M33 7V39" stroke-width="3"/><path d="M5 6H37M5 40H37"/><path d="M14 15H28M14 21H28M14 27H24" stroke-width="2.4"/></g><path fill="#fff" stroke="none" fill-rule="evenodd" d="M41.066 31.202L44.261 31.774L44.261 36.226L41.066 36.798L40.975 37.018L42.83 39.682L39.682 42.83L37.018 40.975L36.798 41.066L36.226 44.261L31.774 44.261L31.202 41.066L30.982 40.975L28.318 42.83L25.17 39.682L27.025 37.018L26.934 36.798L23.739 36.226L23.739 31.774L26.934 31.202L27.025 30.982L25.17 28.318L28.318 25.17L30.982 27.025L31.202 26.934L31.774 23.739L36.226 23.739L36.798 26.934L37.018 27.025L39.682 25.17L42.83 28.318L40.975 30.982ZM37.2 34A3.2 3.2 0 1 0 30.8 34A3.2 3.2 0 1 0 37.2 34Z"/>
+</g>
+</svg>

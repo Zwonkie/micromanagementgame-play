@@ -539,6 +539,59 @@
     "signs/icon_sign_deep_lore.svg",
     "signs/icon_sign_third_banner.svg",
     "signs/arc_star_signs_ring2.svg",
-    "tokens/squad_banner_3.svg"
-  ]
+    "tokens/squad_banner_3.svg",
+    "icons/icon_lookout.svg",
+    "icons/icon_signal_fires.svg",
+    "icons/icon_far_scouts.svg",
+    "icons/icon_road_wardens.svg",
+    "icons/icon_field_surgeons.svg",
+    "icons/icon_standing_orders.svg",
+    "icons/icon_quick_tongs.svg",
+    "icons/icon_kindling_rack.svg",
+    "icons/icon_banked_coals.svg",
+    "icons/icon_plunder_carts.svg",
+    "icons/icon_iron_stakes.svg",
+    "icons/icon_stone_litany.svg",
+    "icons/icon_blessed_ground.svg",
+    "icons/icon_relic_hunters.svg",
+    "icons/icon_star_chart.svg",
+    "icons/icon_candle_vigil.svg",
+    "badges/badge_camp_side.svg",
+    "badges/badge_camp_side_freed.svg"
+  ],
+  "expansion": {
+    "note": "ZWO-179 node expansion art (ZWO-188, node-spec §3 on ZWO-179). No new palette colours.",
+    "icons": {
+      "note": "48 grid, white, tint like any Tier 1 node icon (branch tint or ivory). Shape marks so they read apart in greyscale: Lookout = watchtower with an eye in the cabin; Signal Fires = crescent moon over a brazier flame; Far Scouts = three boot prints and an onward arrow; Road Wardens = boot with speed lines by a milestone; Field Surgeons = bandage roll with a herb sprig (no cross: the brief bans religious marks and a red/plus cross is a protected emblem); Standing Orders = scroll sealed with a gear; Quick Tongs = open smith's tongs gripping a star spark; Kindling Rack = log-end pile under a tall flame; Banked Coals = low coal heap with heat wisps, no flame; Plunder Carts = cart with a coin sack and coins; Iron Stakes = three iron-tipped stakes on a beam; Stone Litany = standing stone with a carved star and invented runes; Blessed Ground = sprout in a ring of light over soil; Relic Hunters = lidded star urn and a spade; Star Chart = unrolled sky chart, dots leading to a big spark; Candle Vigil = candle with a halo ring round the flame.",
+      "size": 48,
+      "lookout": "icons/icon_lookout.svg",
+      "signal_fires": "icons/icon_signal_fires.svg",
+      "far_scouts": "icons/icon_far_scouts.svg",
+      "road_wardens": "icons/icon_road_wardens.svg",
+      "field_surgeons": "icons/icon_field_surgeons.svg",
+      "standing_orders": "icons/icon_standing_orders.svg",
+      "quick_tongs": "icons/icon_quick_tongs.svg",
+      "kindling_rack": "icons/icon_kindling_rack.svg",
+      "banked_coals": "icons/icon_banked_coals.svg",
+      "plunder_carts": "icons/icon_plunder_carts.svg",
+      "iron_stakes": "icons/icon_iron_stakes.svg",
+      "stone_litany": "icons/icon_stone_litany.svg",
+      "blessed_ground": "icons/icon_blessed_ground.svg",
+      "relic_hunters": "icons/icon_relic_hunters.svg",
+      "star_chart": "icons/icon_star_chart.svg",
+      "candle_vigil": "icons/icon_candle_vigil.svg"
+    },
+    "campBadge": {
+      "note": "Optional side camps (Smoke Hollow, Bone Orchard). As campBadges: top-right of a camp node, file 64, show 32 px, coloured (no tint), same canvas. Told apart from the main-path badges by a SMALLER, DASHED palisade tent (main-path badges are full size, solid). Mark = a straight road with a dashed detour branching off to a dot (\"off the main path\"), hub pale gold #E8D9A8. `held` = blood dashed border + palisade stakes; `freed` = gold dashed border, ivory mark, gold star on the roof.",
+      "size": 64,
+      "showPx": 32,
+      "held": "badges/badge_camp_side.svg",
+      "freed": "badges/badge_camp_side_freed.svg",
+      "byCamp": {
+        "smoke_hollow": "side",
+        "bone_orchard": "side",
+        "note": "Camp ids are provisional until the ZWO-179 data lands; match by camp."
+      }
+    }
+  }
 }
